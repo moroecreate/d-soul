@@ -1,0 +1,12 @@
+name: 値や決まりへの反対、論文の紹介
+description: 仮の値91個は、反対を待っている数です
+labels: ["決まり"]
+body:
+  - type: input
+    id: rule
+    attributes: { label: 決まりの番号, placeholder: LAY-4 }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: 合わなかった場面、または根拠, description: 論文はDOIと、関わる数字だけ。本文や図は貼らない }
+    validations: { required: true }

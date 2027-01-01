@@ -1,0 +1,63 @@
+/* @@NAME@@ @@VERSION@@ 部品セット。MIT License, Copyright (c) @@YEAR@@ @@HOLDER@@。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
+@@TOK@@
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;background:var(--g0)}
+body{margin:0;background:var(--g0);color:var(--ink);font:400 1rem/1.7 var(--f);-webkit-font-smoothing:antialiased}
+:root{--fs-sub:.875rem;--fs-body:1rem;--fs-read:1.0625rem;--fs-h:1.5rem;--tap:44px;--main-h:56px;--row:44px}
+/* 高齢者、揺れる所、据え置きの大きさは uiPlan() の css を、この下に貼る */
+body,.btn,input,textarea,select{font-size:var(--fs-body)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:var(--fs-h);line-height:1.4;font-weight:600;word-break:auto-phrase}h2{font-size:1.125rem;line-height:1.4;font-weight:600}h3{font-size:var(--fs-body);line-height:1.4;font-weight:600}
+.sub{font-size:var(--fs-sub);line-height:1.5;color:var(--sub)}.num{font-variant-numeric:tabular-nums}.two{display:grid;gap:16px 32px}@media (min-width:1008px){.two{grid-template-columns:1fr 1fr}}.read{max-width:35em;font-size:var(--fs-read);line-height:1.8}
+.big{font-size:10.500rem;line-height:1;overflow-wrap:anywhere;font-weight:600;color:var(--main);font-variant-numeric:tabular-nums}.big small{font-size:.17em;font-weight:500;margin-inline-start:.25em;color:var(--ink)}.say{font-size:5.5rem;line-height:1.1;font-weight:600;color:var(--main);overflow-wrap:anywhere}
+.say--long,.big--long{font-size:2.75rem}@media (max-width:380px){.say{font-size:4rem}.big{font-size:8rem}.say--long,.big--long{font-size:2.25rem}}
+@media (min-width:641px){.say{font-size:10rem}.big{font-size:14rem}.say--long,.big--long{font-size:5rem}}@media (min-width:1008px){.say{font-size:16rem}.big{font-size:20rem}.say--long,.big--long{font-size:8rem}}
+@media (min-width:1008px){:root{--fs-read:1.125rem}}a{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* 押す所。縁か塗りが手がかり。光と影は数えない */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);min-width:var(--tap);padding:8px 16px;border:1px solid var(--edge);border-radius:999px;background:transparent;color:var(--ink);font-family:inherit;font-weight:600;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:transform var(--t-tap) var(--e-in),background-color var(--t-tap) linear}
+.btn{word-break:auto-phrase}.btn--main{min-height:var(--main-h);padding-inline:24px;background:var(--main);border-color:var(--main);color:var(--on-main)}
+.btn:hover{background:var(--g3)}.btn--main:hover{background:var(--main);transform:translateY(-1px)}.btn:active{transform:scale(.96)}.btn[disabled]{background:transparent;color:var(--sub);border:1px dashed var(--edge);cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts--danger{margin-top:24px}.btn[disabled]:hover{background:transparent;transform:none}.btn[disabled]:active{transform:none}
+/* 受ける・断る。同じ大きさの枠で、先頭が進む側 */
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:8px}.choice .btn{min-height:var(--main-h)}
+/* 取り消せない2択は24px離す。data-stay は、片手の時に画面の下へ留める */
+.choice[data-danger]{gap:24px}@media (max-width:1007px){.choice[data-stay]{position:sticky;bottom:0;z-index:2;padding-block:12px;background:inherit}.open:has([data-stay]){padding-bottom:8px}.open>[data-stay]{background:var(--g2)}}
+/* 選ぶ。選んだ物は、面と左の線と太さで示す */
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick .btn{border-radius:16px}.btn[aria-pressed=true],.btn[aria-current=true]{background:var(--g3);box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
+/* 一覧。行は押せるので縁を付ける。押せない行は .line を使う */
+.rows{display:grid;gap:8px}.rowb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:var(--row);padding:8px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--g1);color:var(--ink);font:inherit;line-height:1.4;text-align:start;cursor:pointer}.rowb:hover{background:var(--g2)}.rowb[aria-current=true]{background:var(--g3);box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
+.rows[data-dense=mouse] .rowb{min-height:36px;padding-block:5px}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--hair);line-height:1.5}
+.rows>.line{padding-inline:15px}.line:not(:has(>.ring)),.rowb:not(:has(>.ring)){grid-template-columns:minmax(0,1fr) auto}.line:has(>.btn){display:flex;flex-wrap:wrap}.line:has(>.btn)>span:first-of-type{flex:1 1 6em}
+.open{display:grid;gap:12px;padding:20px;border-radius:var(--r);scroll-margin-top:16px;background:var(--g2)}
+/* 面、札、数字。どれも押せない。縁も半円も付けない */
+.card{display:grid;gap:12px;align-content:start;padding:20px;border-radius:var(--r);background:var(--g1)}.card .card{border-radius:calc(var(--r) - 20px);background:var(--g2)}
+.label{font-size:var(--fs-sub);line-height:1.5;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6rem,100%),1fr));gap:12px}.stats>div{border-top:1px solid var(--hair);padding-top:8px}.stats dt{font-size:var(--fs-sub);color:var(--sub);line-height:1.5}.stats dd{font-size:1.125rem;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.pairs>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--hair)}.pairs>div:first-child{border-top:4px solid var(--ink)}.pairs dt{color:var(--sub);font-size:var(--fs-sub);line-height:1.9}
+/* 入力。欄の名前は上、形の例は下、誤りは欄のすぐ下 */
+.field{display:grid;gap:6px}.field label{font-weight:600;line-height:1.5}.field input,.field textarea,.field select{width:100%;min-height:max(48px,var(--tap));padding:10px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--g1);color:var(--ink);font-family:inherit;line-height:1.5}.field input::placeholder{color:var(--sub);opacity:1}
+.field [aria-invalid=true]{border:2px solid var(--ng)}.error{display:flex;gap:8px;align-items:flex-start;color:var(--ng);font-weight:600;line-height:1.5}
+/* 状態。色を消しても、輪の形で分かれる */
+.state{display:inline-flex;gap:8px;align-items:center;line-height:1.5}.ring{width:20px;height:20px;flex:none;overflow:visible;color:var(--sub)}.ring circle{fill:none;stroke:currentColor;stroke-width:2.5;transform-origin:12px 12px}.ring .c1{r:9px}.ring .c2{r:0;fill:currentColor;stroke:none}.ring path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:0}
+.ring[data-s=run]{color:var(--acc)}.ring[data-s=run] .c1{stroke-dasharray:30 70;animation:rot 1100ms linear infinite}.ring[data-s=sync]{color:var(--ink)}.ring[data-s=sync] .c1{stroke-dasharray:32 18 32 18;animation:rot 2200ms linear infinite}.ring[data-s=no] .c1{stroke-dasharray:100 0}.ring[data-s=done]{color:var(--ok)}.ring[data-s=done] .c2{r:4.5px}.ring[data-s=wait]{color:var(--warn)}.ring[data-s=wait] .c1{stroke-dasharray:4 8.5}.ring[data-s=wait] .c2{r:2.5px}.ring[data-s=stop]{color:var(--ng)}.ring[data-s=stop] .c1{stroke-dasharray:70 30;transform:rotate(-36deg)}.ring[data-s=stop] path{opacity:1}.ring[data-s=none] .c1{stroke-dasharray:1.5 11}
+@keyframes rot{to{transform:rotate(1turn)}}
+.bar{height:8px;border-radius:4px;background:var(--g3);overflow:hidden}.bar i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:4px;background:var(--acc)}
+/* ガラス。操作だけに、2枚まで。中身の面には使わない */
+.glass{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:var(--r);background-color:rgb(var(--gl-rgb)/var(--gl-a));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat)) contrast(var(--gl-con)) brightness(var(--gl-cap));backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat)) contrast(var(--gl-con)) brightness(var(--gl-cap));box-shadow:inset 0 0 0 1px var(--gbd),var(--sh)}.glass .btn:not(.btn--main){border-color:var(--gbd)}.glass .sub{color:var(--gsub)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g2)}}
+/* 最後の確認。取り消せない操作の前だけ */
+dialog{width:min(26rem,calc(100% - 32px));padding:24px;border:1px solid var(--hair);border-radius:var(--r);background:var(--g2);color:var(--ink)}dialog::backdrop{background:rgb(4 8 12/.6)}dialog[open]{display:grid;gap:16px}
+/* 表。1列目を見出しに、字と線の間は8px */
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.table caption{text-align:start;font-weight:600;padding-bottom:8px}.table th,.table td{text-align:start;padding:8px 12px 8px 0;border-bottom:1px solid var(--hair);font-weight:400;line-height:1.5}.table thead th{font-size:var(--fs-sub);color:var(--sub)}.scroll{overflow-x:auto}
+/* 骨格ごとの並べ方 */
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.500rem,100%),1fr));gap:8px;grid-auto-flow:dense}.cells .rowb{min-height:88px;grid-template-columns:auto 1fr;align-content:start}.cells .open{grid-column:1/-1}@media (min-width:641px){.cells .open{grid-column:span 2;grid-row:span 2}}
+.axis>li{display:grid;grid-template-columns:22% minmax(0,1fr);gap:16px;padding:10px 0;line-height:1.5}.axis>li>*:last-child{border-inline-start:2px solid var(--hair);padding-inline-start:16px}.axis>[aria-current]{font-size:1.5rem;font-weight:600}.axis>[aria-current]>*:last-child{border-color:var(--acc)}
+.steps>li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;padding:10px 0;line-height:1.5}.steps>[aria-current] b{font-size:2rem;line-height:1.2;display:block}@media (min-width:1008px){.steps>[aria-current] b{font-size:3rem}}
+ins{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em;text-decoration-color:var(--acc)}del{color:var(--sub)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@@FRAME@@
+/* 設定を変えた人の画面 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}[data-motion=reduce] *{animation:none!important;transition:none!important}
+@media (prefers-reduced-transparency:reduce){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}}[data-glass=solid] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}
+@media (forced-colors:active){.btn,.rowb,.card,.glass,.open{border:1px solid}.ring{forced-color-adjust:auto}}
+@media print{.glass{position:static}}

@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- D-Soulの指針と部品だけを渡されたAIが作った画面。依頼文と条件は docs/evidence.md。人、店、中身は全部作り話 -->
+<html lang="ja" data-audience="expert" data-device="phone" data-posture="one_hand" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>返事の下書きを確かめる</title>
+<link rel="stylesheet" href="../../d-soul/kit.css">
+<style>
+/* uiPlan() のスマホの仕様の css(そのまま) */
+:root{--tap:44px;--row:44px;--main-h:56px;--fs-sub:.875rem;--fs-body:1rem;--fs-read:1.0625rem}
+/* ここから下は部品セットに無かった分。値は部品セットの変数と、8・24px(LAY-2、TCH-2)だけ */
+.part{display:grid;gap:8px;margin-top:12px}                     /* .open のすき間12 + 12 = 仲間の間24 */
+.acts[data-apart]{gap:24px}                                     /* 取り消せない操作の隣は24px */
+.line>.error{flex:1 0 100%}
+.open[data-new]{animation:open var(--t-move) var(--e-in)}
+@keyframes open{from{transform:translateY(-8px);opacity:.4}}
+@media (min-width:1008px){[data-slot=head]{position:sticky;top:28px;align-self:start}}  /* 題と、まとめて送るボタンを動かさない(FRM-4) */
+</style>
+</head>
+<body>
+<main class="frame" data-frame="F10" data-nomain="送ると送らないを、同じ重さで選ぶ画面">
+  <!-- 題と、残りの件数。最後に、まとめて送るボタンと明暗の切り替え -->
+  <section data-slot="head" aria-label="残りと、まとめて送る">
+    <h1 tabindex="-1" id="title">返事の下書き</h1>
+    <dl class="stats" id="stats"></dl>
+    <p id="why"></p>
+    <div class="acts" data-apart>
+      <button type="button" class="btn" id="go" data-danger aria-describedby="why" disabled>まとめて送る</button>
+      <button type="button" class="btn" data-theme-btn>明るい地</button>
+    </div>
+    <p class="vh" role="status" id="live"></p>
+  </section>
+  <!-- 行の一覧。1行だけ開き、その中に問い合わせ、下書き、2つのボタン -->
+  <section data-slot="queue" aria-label="下書きの一覧"><ul class="rows" id="rows"></ul><noscript><p>この画面は、JavaScriptを使える設定で開いてください。</p></noscript></section>
+</main>
+
+<!-- 最後の確認。送る前に1回だけ -->
+<dialog data-dialog="confirm" id="ask" aria-labelledby="ask-t" aria-describedby="ask-p">
+  <h2 tabindex="-1" id="ask-t">返事を送りますか</h2>
+  <p id="ask-p">押すとすぐにお客さんへ届き、取り消せません。</p>
+  <dl class="pairs"><div><dt>送る</dt><dd id="ask-yes">0件</dd></div><div><dt>宛先</dt><dd id="ask-to">なし</dd></div><div><dt>送らない</dt><dd id="ask-no">0件</dd></div></dl>
+  <div class="choice" data-danger><button type="button" class="btn" data-choice="accept" id="ask-go">送る</button><button type="button" class="btn" data-choice="decline" id="ask-back">送らずに戻る</button></div>
+</dialog>
+
+<script>
+/* 見本の18件。人も店も、作り物 */
+const MAIL=[
+["佐藤 美咲","返金の時期","2月3日 9:12","misaki.sato","先週返品したマグカップの返金は、いつになりますか。カードで払いました。",["お問い合わせありがとうございます。返品の品は、2月1日に受け取りました。","返金の手続きは2月2日に終えています。カード会社により、明細に出るまで2週間ほどかかることがあります。"]],
+["高橋 健","届け先の変更","2月3日 9:20","ken.takahashi","注文した棚の届け先を、実家から今の家に変えたいです。まだ間に合いますか。",["ご連絡ありがとうございます。棚はまだ発送していないので、変更できます。","新しい郵便番号、住所、電話番号を、このメールへの返信でお知らせください。2月5日の正午までにいただければ、予定どおりの日に届きます。"]],
+["鈴木 彩","色ちがいの在庫","2月3日 9:41","aya.suzuki","ブランケットの緑は、もう入荷しませんか。",["お問い合わせありがとうございます。緑は2月20日に入荷する予定です。","商品のページで「入荷を知らせる」を押していただくと、入荷した日にメールでお知らせします。"]],
+["田中 修","領収書の宛名","2月3日 10:02","osamu.tanaka","領収書の宛名を会社名にしてほしいです。「田中設計」でお願いします。",["ご連絡ありがとうございます。宛名を「田中設計」に直した領収書を用意しました。","注文の記録のページから、何度でも取り出せます。前の領収書は、破棄をお願いします。"]],
+["伊藤 直子","割れていた皿と、返品の送料","2月3日 10:15","naoko.ito","届いた皿が2枚割れていました。交換できますか。それから、返品の送料はどちらが払いますか。",["ご不便をおかけして申し訳ありません。割れていた2枚は、新しい品と交換します。","2月6日に発送します。割れた皿の写真を1枚、このメールへの返信でお送りください。"]],
+["渡辺 翔","会員の退会","2月3日 10:33","sho.watanabe","会員をやめたいのですが、やり方が分かりません。",["ご連絡ありがとうございます。「会員の情報」のいちばん下にある「退会する」から手続きできます。","残っているポイント320点は、退会と同時に消えます。ご確認のうえ、お手続きください。"]],
+["山本 由紀","ギフト包装","2月3日 10:48","yuki.yamamoto","母への贈り物です。包装と、手書きのカードは付けられますか。",["お問い合わせありがとうございます。包装は330円で承ります。","カードは印刷のみで、手書きには対応していません。文は60字まで、注文の画面で入力できます。"]],
+["中村 大輔","組み立ての手順","2月3日 11:05","daisuke.nakamura","椅子の脚が1本だけ入りません。説明書の4番で止まっています。",["ご不便をおかけしています。4番では、ねじを4本とも半分まで入れてから、順に締めると入ります。","それでも入らない時は、脚の穴が見える写真をお送りください。部品の交換をご案内します。"]],
+["小林 恵","届く時刻","2月3日 11:21","megumi.kobayashi","今日届くはずの荷物は、何時ごろになりますか。",["お問い合わせありがとうございます。お荷物は、本日14時から16時の間に届く予定です。","変わった時は、運送会社からお知らせが届きます。"]],
+["加藤 誠","まとめ買いの値引き","2月3日 11:40","makoto.kato","同じ椅子を12脚買います。安くなりますか。",["お問い合わせありがとうございます。12脚のご注文なら、合計から15%をお引きします。","このメールを受け取った日から30日間、この値段でお求めいただけます。"]],
+["吉田 千夏","洗濯のしかた","2月3日 12:08","chinatsu.yoshida","買ったラグは、家の洗濯機で洗えますか。",["お問い合わせありがとうございます。ご購入のラグは、家庭の洗濯機で洗えます。","30度以下の水で、ネットに入れ、弱い水流で洗ってください。乾燥機は縮むので、陰干しをお願いします。"]],
+["山田 隆","注文の取り消し","2月3日 12:30","takashi.yamada","さっき注文した机を取り消したいです。サイズを間違えました。",["ご連絡ありがとうございます。机のご注文は、発送前なので取り消せます。","このメールに「取り消しでよい」と返信してください。確かめた後に手続きし、代金は全額お返しします。"]],
+["佐々木 蓮","ログインできない","2月3日 12:52","ren.sasaki","パスワードを何度入れてもログインできません。",["ご不便をおかけしています。続けて5回まちがえると、30分のあいだログインできなくなります。","30分たってから、ログイン画面の「パスワードを忘れた」を押し、新しいパスワードを決めてください。"]],
+["山口 真理","海外への発送","2月3日 13:10","mari.yamaguchi","台湾に住む友人へ直接送れますか。",["お問い合わせありがとうございます。申し訳ありませんが、海外への発送は行っていません。","国内のご住所へお届けし、お客さまから送っていただく形になります。"]],
+["松本 亮","保証の期間","2月3日 13:27","ryo.matsumoto","2年前に買ったランプが点かなくなりました。保証は使えますか。",["ご連絡ありがとうございます。ランプの保証は、お買い上げから3年間です。","注文の番号と、点かない様子の分かる写真をお送りください。修理か交換かを、3営業日以内にお返事します。"]],
+["井上 香織","ポイントの付き忘れ","2月3日 13:45","kaori.inoue","1月の買い物のポイントが付いていません。",["お問い合わせありがとうございます。1月18日のお買い物の分、84点がまだ付いていませんでした。","本日付けました。会員の情報のページでご確認ください。お手数をおかけしました。"]],
+["木村 拓","材料について","2月3日 14:02","taku.kimura","まな板に使っている木の種類と、塗ってある物を教えてください。子どもにアレルギーがあります。",["お問い合わせありがとうございます。まな板の木は、ひのきです。","表面には何も塗っていません。くるみなどの木の実の油も使っていません。ご心配が残る時は、かかりつけの医師にご相談ください。"]],
+["林 さくら","定期便の休み","2月3日 14:18","sakura.hayashi","来月だけ、定期便のコーヒー豆を休みたいです。",["ご連絡ありがとうございます。3月の定期便を1回お休みにしました。","次は4月10日に届きます。休みをやめる時は、2月25日までにお知らせください。"]]
+];
+/* s: todo まだ / yes 送ると決めた / no 送らない / run 送っている途中 / sent 送った / fail 送れなかった */
+const $=q=>document.querySelector(q),scene=new URLSearchParams(location.search).get("scene");
+let items=scene==="empty"?[]:MAIL.map(([name,title,at,to,ask,draft],i)=>({id:i,name:name+"様",title,at,to:to+"@example.com",ask,draft,s:"todo"}));
+let cur=items.length?0:-1,sending=false,looked=false,failOnce=scene==="fail",shownAt=0;
+const n=s=>items.filter(x=>x.s===s).length;
+const ring=s=>`<svg class="ring" data-s="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg>`;
+const SAY={yes:["none","送る"],no:["no","送らない"],run:["run","送っています"],sent:["done","送った"],fail:["stop","送れなかった"]};
+const btn=(act,id,word,of="")=>`<button type="button" class="btn" data-act="${act}" data-id="${id}">${word}${of&&`<span class="vh">(${of})</span>`}</button>`;
+
+function row(x,fresh){
+  const name=`<span>${x.name} ${x.title}</span>`;
+  if(x.s==="todo"&&x.id===cur)return `<li class="open" data-row="${x.id}"${fresh?" data-new":""}><h2 tabindex="-1">${x.name} ${x.title}</h2>
+<p class="sub num">${x.id+1}件目 / ${items.length}件。あと${n("todo")}件</p><p class="sub num">${x.at}に届いた。返事の宛先 ${x.to.replace("@","<wbr>@")}</p>
+<div class="part"><h3>問い合わせ</h3><p class="read">${x.ask}</p></div>
+<div class="part"><h3>返事の下書き</h3><p class="read">${x.name}</p>${x.draft.map(t=>`<p class="read">${t}</p>`).join("")}</div>
+<div class="choice" data-stay><button type="button" class="btn" data-choice="accept" data-act="yes" data-id="${x.id}"${sending?" disabled":""}>送ると決める</button><button type="button" class="btn" data-choice="decline" data-act="no" data-id="${x.id}"${sending?" disabled":""}>送らない</button></div></li>`;
+  if(x.s==="todo")return `<li data-row="${x.id}"><button type="button" class="rowb" data-act="open" data-id="${x.id}"${sending?" disabled":""}>${ring("wait")}${name}<span class="sub">まだ</span></button></li>`;
+  const [r,word]=SAY[x.s],back=!sending&&["yes","no","fail"].includes(x.s);
+  return `<li class="line" data-row="${x.id}">${ring(r)}${name}<span class="sub">${word}</span>${x.s==="fail"&&!sending?btn("again",x.id,"もう一度送る",x.name):""}${back?btn("undo",x.id,"元に戻す",x.name):""}${x.s==="fail"?`<p class="error">相手のメールサーバーが応答せず、まだ届いていません。</p>`:""}</li>`;
+}
+/* いまの場面から、題、理由の文、headのボタンを1つに決める */
+function head(){
+  const t=n("todo"),y=n("yes"),f=n("fail"),s=n("sent");
+  if(sending)return{title:"返事を送っています",why:`${s}件を送りました。あと${y+n("run")}件です。`,go:"送っています",act:"",off:true};
+  if(!items.length||looked&&!t&&!y&&!f)return{title:"新しい下書きは無い",why:"新しい問い合わせが、まだ届いていません。届くと、AIの下書きがここに並びます。",go:"新しい下書きを探す",act:"look"};
+  if(t)return{title:"返事の下書き",why:`決めるだけでは、まだ送られません。あと${t}件を決めると、まとめて送れます。`,go:"まとめて送る",act:"",off:true};
+  if(y)return{title:"全部決めた",why:`${y}件がお客さんに届きます。送った後は、取り消せません。`,go:y>1?`${y}件をまとめて送る`:"1件を送る",act:"ask"};
+  if(f)return{title:`${f}件が送れなかった`,why:"ほかの返事は届いています。送れなかった下書きは、そのまま残っています。",go:`${f}件をもう一度送る`,act:"againAll"};
+  return{title:s?"送り終えた":"全部決めた",why:(s?`${s}件を送りました。`:"送る返事は0件です。")+(n("no")?`送らない${n("no")}件は、下書きのまま残っています。`:""),go:"新しい下書きを探す",act:"look"};
+}
+function draw(fresh){
+  const h=head(),go=$("#go");
+  $("#title").textContent=h.title;$("#why").textContent=h.why;go.textContent=h.go;go.disabled=!!h.off;go.dataset.act=h.act;
+  const cells=[["残り",n("todo")],["送る",n("yes")+n("run")+n("fail")],["送らない",n("no")]];if(n("sent"))cells.push(["送った",n("sent")]);
+  $("#stats").hidden=!items.length;$("#stats").innerHTML=cells.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}件</dd></div>`).join("");
+  $("#rows").innerHTML=items.map(x=>row(x,fresh)).join("");
+}
+const tell=t=>{$("#live").textContent=t};
+const top0=()=>{$("#title").focus({preventScroll:true});$("main").scrollIntoView({block:"start"})};
+/* 開いた行を、いつも同じ高さへ。直前に決めた行がすぐ上なら、その「元に戻す」も見えるよう1行上から見せる */
+function show(after){
+  const el=$(`[data-row="${cur}"]`),up=after===cur-1&&$(`[data-row="${after}"]`);
+  el.querySelector("h2").focus({preventScroll:true});(up||el).scrollIntoView({block:"start"});
+}
+function decide(id,s){
+  const x=items.find(x=>x.id===id);if(!x||x.s!=="todo"||sending)return;
+  x.s=s;const next=items.find(y=>y.s==="todo"&&y.id>id)||items.find(y=>y.s==="todo");
+  cur=next?next.id:-1;draw(true);
+  tell(`${x.name}を、${s==="yes"?"送ると決めました":"送らないにしました"}。`+(next?`あと${n("todo")}件です。`:"全部決めました。まだ送っていません。"));
+  next?show(id):top0();
+}
+function back(id){const x=items.find(x=>x.id===id);if(!x||sending||!["yes","no","fail"].includes(x.s))return;x.s="todo";looked=false;cur=id;draw(true);tell(`${x.name}を、決める前に戻しました。`);show()}
+function ask(){
+  const y=items.filter(x=>x.s==="yes");if(!y.length||n("todo")||sending)return;
+  $("#ask-t").textContent=`${y.length}件の返事を送りますか`;$("#ask-yes").textContent=y.length+"件";$("#ask-no").textContent=n("no")+"件。下書きのまま残る";
+  $("#ask-to").textContent=y[0].name+(y.length>1?` ほか${y.length-1}人`:"");$("#ask-go").textContent=y.length+"件を送る";
+  $("#ask").showModal();$("#ask-t").focus();shownAt=performance.now();
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* 見本なので、本当には送らない。つなぐ時は、この中の wait を送る命令に替える */
+async function send(list){
+  if(sending||!list.length)return;sending=true;list.forEach(x=>x.s="yes");draw();top0();tell(`${list.length}件を送っています。`);
+  for(const [i,x] of list.entries()){x.s="run";draw();await wait(500);const bad=failOnce&&i===Math.min(2,list.length-1);if(bad)failOnce=false;x.s=bad?"fail":"sent"}
+  sending=false;draw();const h=head();tell(h.title+"。"+h.why);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  const a=b.dataset.act,id=+b.dataset.id;
+  if(e.detail>1&&(a==="yes"||a==="no"||a==="ask"))return;              /* 2度押しで、読んでいない次の件まで決めない */
+  if(a==="open"){cur=id;draw(true);show()}
+  if(a==="yes"||a==="no")decide(id,a);
+  if(a==="undo")back(id);
+  if(a==="ask")ask();
+  if(a==="again")send(items.filter(x=>x.id===id&&x.s==="fail"));
+  if(a==="againAll")send(items.filter(x=>x.s==="fail"));
+  if(a==="look"){items=items.filter(x=>x.s!=="sent");items.forEach((x,i)=>x.id=i);cur=-1;looked=true;draw();tell("探しました。新しい下書きは、まだありません。");top0()}
+});
+$("#ask-go").addEventListener("click",()=>{if(sending||performance.now()-shownAt<500)return;$("#ask").close();send(items.filter(x=>x.s==="yes"))});
+$("#ask-back").addEventListener("click",()=>$("#ask").close());
+/* 矢印で、一覧の押す所を順に移る。Enterで押す。Escは確認の窓を閉じる(ブラウザの働き) */
+$("#rows").addEventListener("keydown",e=>{
+  const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d||!e.target.matches("button"))return;
+  const all=[...$("#rows").querySelectorAll("button:not(:disabled)")],to=all[all.indexOf(e.target)+d];if(to){e.preventDefault();to.focus()}
+});
+/* 明暗の切り替え。指針4章のコードのまま */
+{const R=document.documentElement,B=document.querySelector("[data-theme-btn]"),say=()=>B.textContent=R.dataset.theme==="light"?"暗い地":"明るい地";
+try{R.dataset.theme=localStorage.getItem("theme")||R.dataset.theme||"dark"}catch{} say();
+B.onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("theme",R.dataset.theme)}catch{} say()};}
+draw();
+</script>
+</body>
+</html>

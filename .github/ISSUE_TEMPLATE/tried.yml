@@ -1,0 +1,26 @@
+name: 試した結果
+description: うまくいった、いかなかった、どちらも歓迎
+labels: ["試した結果"]
+body:
+  - type: input
+    id: job
+    attributes: { label: 誰が、何を終える画面か, placeholder: 受付の人が、届いた注文を1件ずつ確かめる }
+    validations: { required: true }
+  - type: input
+    id: who
+    attributes: { label: 試した人数と端末, placeholder: 5人、iPhoneとWindowsのEdge }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: 起きた事, description: 見落とし、誤り、時間など。数が無ければ、見たままで }
+    validations: { required: true }
+  - type: input
+    id: rule
+    attributes: { label: 関わる決まりの番号(分かれば), placeholder: TCH-1 }
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: 送る前に
+      options:
+        - label: 個人の情報と、社外に出せない物は入っていない
+          required: true

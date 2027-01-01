@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F01 大きな文字は1行だけ</title>
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F01">
+  <!-- 大きい1行。4字まで。5〜8字は .say--long -->
+  <section data-slot="say"><p class="sub">今日の残り</p><h1 class="say">あと3件</h1></section>
+  <!-- 進むボタン1つ -->
+  <section data-slot="act"><div class="acts"><button type="button" class="btn btn--main" data-priority=main>最初の1件を開く</button></div></section>
+  <!-- 残りの一覧。3件まで -->
+  <section data-slot="list"><ul><li class="line"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>本文の直し</span><span class="sub num">5分</span></li><li class="line"><svg class="ring" data-s="stop" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>英語版の翻訳</span><span class="sub num">3分</span></li><li class="line"><svg class="ring" data-s="run" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>表紙の画像</span><span class="sub num">自動</span></li></ul></section>
+</main>
+</body>
+</html>

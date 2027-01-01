@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- D-Soulの指針と部品だけを渡されたAIが作った画面。依頼文と条件は docs/evidence.md。人、店、中身は全部作り話 -->
+<html lang="ja" data-audience="expert" data-device="phone" data-posture="one_hand" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>返事の下書きを確かめる</title>
+<link rel="stylesheet" href="../../d-soul/kit.css">
+<style>
+/* uiPlan() のスマホの仕様の css */
+:root{--tap:44px;--row:44px;--main-h:56px;--fs-sub:.875rem;--fs-body:1rem;--fs-read:1.0625rem}
+/* ここから下は部品セットに無かった物。値は部品セットの値だけを使う */
+.duo{display:grid;gap:24px}.duo>div{display:grid;gap:12px;align-content:start}
+.duo>.card{border-radius:calc(var(--r) - 20px)}
+.rows:has(>.open){padding-bottom:60dvh}
+#main{min-height:var(--main-h)}
+.open{animation:hiraku var(--t-move) var(--e-in)}
+@keyframes hiraku{from{clip-path:inset(0 0 60% 0 round var(--r))}to{clip-path:inset(0 0 0 0 round var(--r))}}
+@media (min-width:1008px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frame>[data-slot=head]{position:sticky;top:28px;align-self:start}}
+</style>
+</head>
+<body>
+<main class="frame" data-frame="F10">
+  <section data-slot="head">
+    <h1 id="title" tabindex="-1">返事の下書き</h1>
+    <dl class="stats" id="stats"><div><dt>残り</dt><dd id="nLeft">0件</dd></div><div><dt id="tSend">送る予定</dt><dd id="nSend">0件</dd></div><div><dt>送らない</dt><dd id="nNo">0件</dd></div></dl>
+    <p class="sub" id="hint" hidden>1件ずつ決めて、最後に1回でまとめて送ります。一覧は上下の矢印キーでも移れます。</p>
+    <div class="bar" id="bar" role="progressbar" aria-label="送信の進み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+    <p id="why"></p>
+    <div class="acts"><button type="button" class="btn" id="main" aria-describedby="why" disabled>まとめて送る</button><button type="button" class="btn" data-theme-btn>明るい地</button></div>
+  </section>
+  <section data-slot="queue" id="queue" aria-label="下書きの一覧"></section>
+</main>
+
+<dialog data-dialog="confirm" id="ask" aria-labelledby="askTitle" aria-describedby="askText">
+  <h2 id="askTitle" tabindex="-1">お客さんに送りますか</h2>
+  <p id="askText">送った後は取り消せません。</p>
+  <dl class="pairs"><div><dt>送る</dt><dd id="askSend">0件</dd></div><div><dt>送らない</dt><dd id="askNo">0件</dd></div><div><dt>宛先</dt><dd id="askTo">なし</dd></div></dl>
+  <div class="choice" data-danger><button type="button" class="btn" data-choice="accept" id="askYes">まとめて送る</button><button type="button" class="btn" data-choice="decline" id="askBack">送らずに戻る</button></div>
+</dialog>
+<p class="vh" role="status" id="live"></p>
+
+<script>
+/* 見本の18件。会社、人、中身は全部作り物。本番では load() と sendOne() をつなぎ替える */
+const SAMPLE=[
+["高瀬","届いた椅子のねじが足りない","1月5日 9:12","事務椅子を組み立てたら、袋のねじが1本足りません。座面がぐらつくので、今日は使えていません。どうすればいいですか。","ご不便をおかけして申し訳ありません。足りないねじを、本日中に無料でお送りします。1月7日までに届く予定です。\n届くまでは、座面が外れるおそれがあるので、お使いにならないでください。","組み立て説明書の部品表、配送の目安","本日中に出せるか。届く日は1月7日でよいか"],
+["森","請求書の宛名を変えたい","1月5日 9:40","先月分の請求書の宛名を、部署名入りに変えてもらえますか。経理から差し戻されてしまいました。","請求書の宛名は変更できます。入れたい部署名を、このメールへの返信で教えてください。\n確かめた後、1営業日以内に直した請求書をお送りします。","請求書の手引き","先月分は締めた後でも直せるか"],
+["井口","注文を取り消したい","1月5日 10:05","昨日の夜に注文した書類棚を取り消したいです。まだ発送前だと思います。","ご注文の書類棚は発送前でしたので、取り消しを承りました。\nお支払いの24,800円は、カード会社を通じてお返しします。","注文の記録、返金の手引き","もう発送していないか。金額は24,800円で合っているか"],
+["大西","領収書がほしい","1月5日 10:31","12月に買ったプリンター用紙の領収書をください。","領収書は、購入履歴の「領収書を出す」から、ご自分で保存できます。\n画面で見つからない時は、注文番号を返信で教えてください。","領収書の手引き","案内したボタンの名前が、今の画面と同じか"],
+["小田切","机の天板に傷がある","1月5日 11:02","届いた机の天板に、10cmくらいの傷がありました。写真を付けます。交換できますか。","傷のある机をお届けし、申し訳ありません。新しい天板と無料で交換します。\n1月9日か1月10日のお届けで、ご都合のよい日をお知らせください。傷のある天板は、その時に引き取ります。","交換の手引き、付いていた写真1枚","天板だけの在庫があるか。AIは在庫を見られなかった"],
+["三輪","まとめ買いの値引き","1月5日 11:20","同じ椅子を30脚買う予定です。値引きはありますか。","30脚のご注文には、10%の値引きを使えます。\n納期も合わせて見積書を作りますので、届け先の住所をお知らせください。","数量割引の表","値引きは10%でよいか。約束した後は変えにくい"],
+["黒川","届く時間を変えたい","1月5日 13:08","明日届く予定のロッカーを、午後に変えられますか。午前は誰もいません。","明日のお届けを、14時から16時に変更しました。\n当日、配送の担当者から、お届けの前にお電話します。","配送の記録","変更が本当に済んでいるか。AIは変更の操作をしていない"],
+["西尾","会員の登録を消したい","1月5日 13:45","もう使わないので、会員の登録を消してください。","退会は、会員の画面の「登録を消す」からできます。消すと、購入履歴も見られなくなります。\n領収書が必要な時は、先に保存してください。","退会の手引き","こちらで消してほしい、という意味ではないか"],
+["柴崎","インクの型番を知りたい","1月5日 14:10","去年買ったプリンターに合うインクが分かりません。型番を教えてください。","去年の4月にご購入のプリンターには、インク「M-21」が合います。黒とカラーの2種類があります。","注文の記録、対応表","プリンターを2台以上買っていないか"],
+["野々村","返金がまだ来ない","1月5日 14:36","12月20日に返品したのに、まだ返金されていません。いつになりますか。","お待たせして申し訳ありません。返金の手続きは12月26日に終わっています。\nカード会社の締め日により、明細に出るまで1か月ほどかかることがあります。","返金の記録","手続きの日は12月26日で合っているか"],
+["安西","見積書の期限を延ばしたい","1月5日 15:02","もらった見積書の期限が今週末です。社内の決裁が間に合わないので、延ばせますか。","見積書の期限を、1月31日まで延ばします。金額は変わりません。\n新しい期限を入れた見積書を、このメールに付けました。","見積書の記録","見積書が付いていない。AIは付ける操作ができない"],
+["藤代","組み立てを頼みたい","1月5日 15:27","棚を4台買いました。組み立ても頼めますか。費用も知りたいです。","組み立ては1台3,300円で承ります。4台で13,200円です。\nご希望の日を2つほどお知らせください。","組み立ての料金表","届け先が、組み立てに行ける地域か"],
+["榎本","別の人の注文が届いた","1月5日 15:50","うちのではない荷物が届きました。宛名は別の会社です。どうしたらいいですか。","ご迷惑をおかけして申し訳ありません。荷物は開けずに、そのまま保管をお願いします。\n明日、配送の担当者が無料で引き取りに伺います。","誤配送の手引き","引き取りの手配が済んでいるか。正しい届け先への連絡も要る"],
+["田所","椅子の保証は何年か","1月5日 16:14","3年前に買った椅子の肘掛けが割れました。保証で直せますか。","椅子の保証は5年です。3年前のご購入なので、無料で直せます。\n割れた所の写真を、返信に付けてお送りください。","保証書、注文の記録","肘掛けが保証に入るか。布と車輪は2年"],
+["片桐","支払い方法を変えたい","1月5日 16:40","次の注文から、カードではなく請求書払いにしたいです。","請求書払いには、会社の審査が必要です。申込書をお送りしますので、会社名と担当の方のお名前をお知らせください。\n審査は3営業日ほどで終わります。","支払いの手引き","審査の日数は3営業日でよいか"],
+["若松","色の違う物が届いた","1月5日 17:05","黒を頼んだのに、白い引き出しが届きました。","違う色をお届けし、申し訳ありません。黒の引き出しを1月8日にお届けします。\n白の引き出しは、その時に引き取ります。送料はかかりません。","注文の記録、交換の手引き","注文の記録は白になっている。入力の間違いかもしれない"],
+["清原","いつ入荷しますか","1月5日 17:22","品切れの昇降机は、いつ入りますか。","昇降机は、1月20日ごろに入荷する予定です。\n入荷したらメールでお知らせしますので、この返信に「希望」とお書きください。","入荷の予定表","予定表は12月の物。今も1月20日か"],
+["堀","対応へのお礼","1月5日 17:48","先日は早く直してもらって助かりました。また頼みます。","うれしいお言葉をありがとうございます。また何かありましたら、いつでもご連絡ください。","過去のやり取り","返事が要る用件か"]
+].map(([who,sub,at,ask,draft,base,check])=>({who,sub,at,ask,draft,base,check,pick:null,sent:null}));
+const CASE=new URLSearchParams(location.search).get("case"); // 見本の場面: ?case=empty(0件) ?case=fail(1件失敗)
+let loads=0;
+const load=()=>loads++||CASE==="empty"?[]:SAMPLE;                       // 本番: 新しい下書きを取ってくる
+const sendOne=(d,retry)=>new Promise((ok,ng)=>setTimeout(()=>CASE==="fail"&&d.who==="小田切"&&!retry?ng():ok(),200)); // 本番: 1件を送る
+
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ring=s=>`<svg class="ring" data-s="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg>`;
+const HOLD=500; // TCH-9 の値。2度押しで、次の件や送信まで進まないようにする
+let items=[],open=-1,phase="decide",pickedAt=-1e9,askedAt=0; // phase: decide → sending → failed / done、empty
+const left=()=>items.filter(d=>!d.pick),go=()=>items.filter(d=>d.pick==="send"),no=()=>items.filter(d=>d.pick==="no"),bad=()=>go().filter(d=>d.sent==="ng");
+
+function row(d,i){
+  const name=`<span>${esc(d.who)}様 ${esc(d.sub)}</span>`;
+  if(d.pick){
+    const [s,w]=d.pick==="no"?["no","送らない"]:{ok:["done","送った"],ng:["stop","送れなかった"],run:["run","送っています"]}[d.sent]||["none","送る予定"];
+    return `<li class="line">${ring(s)}${name}<span class="sub">${w}</span>${phase==="decide"?`<button type="button" class="btn" data-do="undo" data-i="${i}"><span class="vh">${esc(d.who)}様の件を</span>元に戻す</button>`:""}</li>`;
+  }
+  if(i!==open)return `<li><button type="button" class="rowb" data-do="open" data-i="${i}">${ring("wait")}${name}<span class="sub">まだ</span></button></li>`;
+  return `<li class="open" id="open"><h2 id="openTitle" tabindex="-1">${esc(d.who)}様 ${esc(d.sub)}</h2><p class="sub num">${items.length}件中の${i+1}件目。${esc(d.at)}に届いた</p>
+<div class="duo"><div><h3>問い合わせ</h3><p class="read">${esc(d.ask)}</p></div><div class="card"><h3>AIの下書き</h3>${d.draft.split("\n").map(t=>`<p class="read">${esc(t)}</p>`).join("")}</div></div>
+<dl class="pairs"><div><dt>確かめる所</dt><dd>${esc(d.check)}</dd></div><div><dt>AIが見た資料</dt><dd>${esc(d.base)}</dd></div></dl>
+<div class="choice" data-stay><button type="button" class="btn" data-choice="accept" data-do="send" data-i="${i}">送る予定にする</button><button type="button" class="btn" data-choice="decline" data-do="no" data-i="${i}">送らない</button></div></li>`;
+}
+function draw(){
+  const L=left().length,S=go().length,N=no().length,B=bad().length,ok=go().filter(d=>d.sent==="ok").length,m=$("main");
+  $("stats").hidden=phase==="empty";$("nLeft").textContent=L+"件";$("nNo").textContent=N+"件";
+  $("tSend").textContent=phase==="decide"?"送る予定":"送った";$("nSend").textContent=(phase==="decide"?S:ok)+"件";
+  $("bar").hidden=phase!=="sending";if(S){const v=Math.round(ok/S*100);$("bar").style.setProperty("--v",v);$("bar").setAttribute("aria-valuenow",v)}
+  m.disabled=phase==="sending"||phase==="decide"&&L>0;
+  m.classList.toggle("btn--main",!m.disabled);m.disabled?delete m.dataset.priority:m.dataset.priority="main"; // 塗るのは、次に押す所になった時だけ
+  const [t,w,b]=phase==="empty"?["下書きはありません","新しい問い合わせが届くと、AIの下書きがここに並びます。","新しい下書きを探す"]
+    :phase==="sending"?["送っています",`${S}件中の${ok}件を送りました。`,"送っています"]
+    :phase==="failed"?[`${B}件を送れなかった`,"通信が切れました。下書きは残っています。",`${B}件をもう一度送る`]
+    :phase==="done"?["全部終わった",S?`お客さん${S}人に送りました。`:"どの件も送りませんでした。","新しい下書きを探す"]
+    :L?["返事の下書き",`残り${L}件を決めると、送れます。送った後は取り消せません。`,"まとめて送る"]
+    :S?["全部決めた","送った後は取り消せません。",`${S}件をまとめて送る`]
+    :["全部決めた","送る件はありません。","送らずに終える"];
+  $("title").textContent=t;$("why").textContent=w;m.textContent=b;
+  $("queue").innerHTML=items.length?`<ul class="rows">${items.map(row).join("")}</ul>`:"";
+}
+const toOpen=()=>{$("openTitle")?.focus({preventScroll:true});$("open")?.scrollIntoView({block:"start"})};
+const toHead=()=>{$("title").focus({preventScroll:true});scrollTo(0,0)};
+const tell=s=>$("live").textContent=s;
+function choose(i,pick){
+  if(performance.now()-pickedAt<HOLD)return;
+  pickedAt=performance.now();items[i].pick=pick;
+  const next=items.findIndex((d,j)=>j>i&&!d.pick);open=next>=0?next:items.findIndex(d=>!d.pick);
+  draw();tell(`${items[i].who}様の件は、${pick==="send"?"送る予定":"送らない"}。残り${left().length}件`);
+  open<0?toHead():toOpen();
+}
+async function sendAll(retry){
+  const list=retry?bad():go();phase="sending";open=-1;draw();toHead();
+  for(const d of list){d.sent="run";draw();try{await sendOne(d,retry);d.sent="ok"}catch{d.sent="ng"}draw()}
+  phase=bad().length?"failed":"done";draw();tell($("title").textContent+"。"+$("why").textContent);toHead();
+}
+function start(){items=load();phase=items.length?"decide":"empty";open=items.length?0:-1;draw()}
+
+$("queue").addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b||phase!=="decide")return;const i=+b.dataset.i,a=b.dataset.do;
+  if(a==="open"){open=i;draw();toOpen()}
+  else if(a==="undo"){items[i].pick=null;open=i;draw();tell(`${items[i].who}様の件を戻しました。残り${left().length}件`);toOpen()}
+  else choose(i,a)});
+/* 上下の矢印で、一覧の押せる所を移る。開いた行の中では、読むための送りを邪魔しない */
+$("queue").addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||!e.target.matches(".rowb,.line .btn"))return;
+  const all=[...$("queue").querySelectorAll(".rowb,.line .btn,#openTitle")],n=all[all.indexOf(e.target)+d];if(n){e.preventDefault();n.focus()}});
+$("main").addEventListener("click",()=>{
+  if(phase==="sending"||phase==="decide"&&left().length)return;
+  if(phase==="failed")return sendAll(true);
+  if(phase!=="decide"){start();toHead();return}
+  const S=go();if(!S.length){phase="done";draw();toHead();return}
+  $("askTitle").textContent=`${S.length}件をお客さんに送りますか`;$("askSend").textContent=S.length+"件";$("askNo").textContent=no().length+"件";
+  $("askTo").textContent=S.slice(0,3).map(d=>d.who+"様").join("、")+(S.length>3?`、ほか${S.length-3}人`:"");$("askYes").textContent=`${S.length}件を送る`;
+  $("ask").showModal();askedAt=performance.now();$("askTitle").focus()});
+$("askYes").addEventListener("click",()=>{if(!$("ask").open||phase!=="decide"||performance.now()-askedAt<HOLD)return;$("ask").close();sendAll(false)});
+$("askBack").addEventListener("click",()=>$("ask").close());
+
+/* 説明は、初めて開いた時に1行だけ */
+try{if(!localStorage.getItem("seen-drafts")){$("hint").hidden=false;localStorage.setItem("seen-drafts","1")}}catch{$("hint").hidden=false}
+/* 明暗の切り替え。次に開いた時も覚えている */
+const R=document.documentElement,B=document.querySelector("[data-theme-btn]"),say=()=>B.textContent=R.dataset.theme==="light"?"暗い地":"明るい地";
+try{R.dataset.theme=localStorage.getItem("theme")||R.dataset.theme||"dark"}catch{} say();
+B.onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("theme",R.dataset.theme)}catch{} say()};
+start();
+</script>
+</body>
+</html>

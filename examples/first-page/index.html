@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- 最初の1枚の例。骨格F02「数字を主役にする」。数は作り話。文と数を入れ替えて使う -->
+<html lang="ja" data-audience="general" data-device="phone" data-posture="seated">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今月読んだ本</title>
+<link rel="stylesheet" href="../../d-soul/kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F02">
+  <section data-slot="value">
+    <h1>今月読んだ本</h1>
+    <p class="big" aria-live="polite"><span id="n">7</span><small>冊</small></p>
+    <p id="left">目標の10冊まで、あと3冊です。</p>
+  </section>
+  <section data-slot="parts">
+    <h2>種類ごとの数</h2>
+    <dl class="stats"><div><dt>小説</dt><dd id="k0">4</dd></div><div><dt>実用</dt><dd id="k1">2</dd></div><div><dt>漫画</dt><dd id="k2">1</dd></div></dl>
+  </section>
+  <section data-slot="act">
+    <div class="pick" role="group" aria-label="足す本の種類"><button type="button" class="btn" data-k="0" aria-pressed="true">小説</button><button type="button" class="btn" data-k="1" aria-pressed="false">実用</button><button type="button" class="btn" data-k="2" aria-pressed="false">漫画</button></div>
+    <div class="acts"><button type="button" class="btn btn--main" data-priority="main" id="add">1冊足す</button><button type="button" class="btn" id="undo" hidden>元に戻す</button></div>
+  </section>
+</main>
+<script>
+/* 目標の数と、最初の数は、ここを変える。足した数は、この端末の中だけに残る */
+const GOAL = 10, FIRST = [4, 2, 1];
+const $ = i => document.getElementById(i);
+let n = FIRST, kind = 0, before = null;
+try { n = JSON.parse(localStorage.getItem("books")) || FIRST } catch {}
+function draw() {
+  const sum = n.reduce((a, b) => a + b);
+  $("n").textContent = sum;
+  n.forEach((v, i) => $("k" + i).textContent = v);
+  $("left").textContent = sum < GOAL ? `目標の${GOAL}冊まで、あと${GOAL - sum}冊です。` : `目標の${GOAL}冊に届きました。`;
+  $("undo").hidden = !before;
+  try { localStorage.setItem("books", JSON.stringify(n)) } catch {}
+}
+document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+  kind = +b.dataset.k;
+  document.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("add").onclick = () => { before = n; n = n.map((v, i) => v + (i === kind)); draw() };
+$("undo").onclick = () => { n = before; before = null; draw(); $("add").focus() };
+draw();
+</script>
+</body>
+</html>

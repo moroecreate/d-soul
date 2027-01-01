@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F11 横の一覧と作業面</title>
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F11">
+  <!-- 一覧。行は44px -->
+  <section data-slot="list"><h2>仕事</h2><ul class="rows"><li><button type="button" class="rowb"><svg class="ring" data-s="run" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>表紙の画像</span><span class="sub num">62%</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="run" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>第12回の音声</span><span class="sub num">7分</span></button></li><li><button type="button" class="rowb" aria-current=true><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>本文の直し</span><span class="sub num">5件</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="stop" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>英語版の翻訳</span><span class="sub num">3段落</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="done" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>見出しの案</span><span class="sub num">9:20</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="done" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>朝のまとめ</span><span class="sub num">8:05</span></button></li></ul></section>
+  <!-- 選んだ物の中身と、主役のボタン1つ -->
+  <section data-slot="work"><div class="card"><p><span class="state"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>返事を待っています</span></span></p><h1>本文の直し</h1><p class="read">5件の直しが届きました。言い切る形へそろえる直しが3件、数字の直しが2件です。</p><div class="acts"><button type="button" class="btn btn--main" data-priority=main>直しを1件ずつ見る</button><button type="button" class="btn">前の版と比べる</button></div></div></section>
+  <!-- 数字、履歴、根拠 -->
+  <section data-slot="side"><h2>数字と記録</h2><dl class="stats"><div><dt>残り</dt><dd>5件</dd></div><div><dt>使った枠</dt><dd>18</dd></div></dl><dl class="pairs"><div><dt>10:08</dt><dd>直しが届いた</dd></div><div><dt>9:42</dt><dd>版7を書いた</dd></div></dl></section>
+</main>
+</body>
+</html>

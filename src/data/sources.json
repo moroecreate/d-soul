@@ -1,0 +1,1150 @@
+{
+ "S-1.1.1": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.1.1 非テキストコンテンツ(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.1": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.1 色の使用(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.10": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.10 リフロー(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.11": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.11 非テキストのコントラスト(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.12": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.12 文字の間隔(AA)。行間1.5などに変えても崩れないこと",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.3": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.3 コントラスト(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.4": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.4 文字のサイズ変更(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-1.4.8": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準1.4.8 視覚的提示(AAA)。日本語などは1行40字以内",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.1.1": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.1.1 キーボード(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.2.4": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.2.4 割り込み(AAA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.3.1": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.3.1 3回の閃光、又は閾値以下(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.3.3": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.3.3 インタラクションによるアニメーション(AAA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.4.11": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.4.11 隠されないフォーカス(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.4.13": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.4.13 フォーカスの外観(AAA)。2px以上・3:1以上",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.4.7": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.4.7 フォーカスの可視化(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.5.5": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.5.5 ターゲットのサイズ(AAA)。44×44",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.5.7": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.5.7 ドラッグ動作(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-2.5.8": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準2.5.8 ターゲットのサイズ・最低限(AA)。24×24",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-3.2.3": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準3.2.3 一貫したナビゲーション(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-3.2.4": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準3.2.4 一貫した識別性(AA)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-3.3.1": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準3.3.1 エラーの特定(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-3.3.2": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "WCAG 2.2 達成基準3.3.2 ラベル又は説明(A)",
+  "read": "公式ページ",
+  "url": "https://www.w3.org/TR/WCAG22/"
+ },
+ "S-AND": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Android ユーザー補助ヘルプ。タッチ領域48×48dp、間隔8dp以上",
+  "read": "公式ページ",
+  "url": "https://support.google.com/accessibility/android/answer/7101858"
+ },
+ "S-APG": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う",
+  "read": "公式ページ",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/materials.md"
+ },
+ "S-DADS": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "デジタル庁デザインシステム タイポグラフィ。16px標準、14px未満は不可、行の高さ1.5以上",
+  "read": "公式ページ",
+  "url": "https://design.digital.go.jp/dads/foundations/typography/"
+ },
+ "S-HIG": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Apple Human Interface Guidelines:Buttons。44×44pt以上、目立つボタンは1画面に1〜2個",
+  "read": "公式ページ",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+ },
+ "S-MHLW": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "厚生労働省 情報機器作業における労働衛生管理のためのガイドライン。字の高さおおむね3mm以上、視距離おおむね40cm以上",
+  "read": "公式ページ",
+  "url": "https://www.mhlw.go.jp/content/000539604.pdf"
+ },
+ "S-MSA": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Microsoft Windowsアプリ: 動きの時間と緩急。83、167、250ms",
+  "read": "公式ページ",
+  "url": "https://learn.microsoft.com/windows/uwp/design/motion/timing-and-easing"
+ },
+ "S-MSB": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Microsoft Windowsアプリ: 画面の大きさと境目。640と1007",
+  "read": "公式ページ",
+  "url": "https://learn.microsoft.com/windows/uwp/design/layout/screen-sizes-and-breakpoints-for-responsive-design"
+ },
+ "S-MSD": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Microsoft Windowsアプリ: Dialog controls。進む操作は一番左、安全な操作は一番右",
+  "read": "公式ページ",
+  "url": "https://learn.microsoft.com/windows/apps/design/controls/dialogs-and-flyouts/dialogs"
+ },
+ "S-MSM": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Microsoft Windowsアプリ: マウスの指針。つまむ、回すなどの代わりに、＋と−などのボタンを出す",
+  "read": "公式ページ",
+  "url": "https://learn.microsoft.com/windows/uwp/input-and-devices/mouse-interactions"
+ },
+ "S-MST": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Microsoft Windowsアプリ: 押す所の指針。触れるなら一辺7.5mm前後",
+  "read": "公式ページ",
+  "url": "https://learn.microsoft.com/en-us/windows/uwp/design/input/guidelines-for-targeting"
+ },
+ "S-MTL": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Google Material 3: 動きの時間と緩急",
+  "read": "公式ページ(m3.material.io)",
+  "url": "https://m3.material.io/styles/motion/overview/specs"
+ },
+ "N01": {
+  "who": "Besnard, Cacitti",
+  "year": "2005",
+  "title": "操作画面の変更が事故を招く: 負の転移の実験",
+  "read": "本文で確認。リンク先は未確認",
+  "url": "https://doi.org/10.1016/j.ijhcs.2004.08.002"
+ },
+ "N02": {
+  "who": "秦华 ほか",
+  "year": "2024",
+  "title": "色の対比と情報密度が高齢者の視覚探索に与える影響(中国語)",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.3969/j.issn.1007-7375.230197"
+ },
+ "N03": {
+  "who": "Rello, Pielot, Marcos",
+  "year": "2016",
+  "title": "Make It Big! 文字サイズと行間が画面の読みやすさに与える影響",
+  "read": "著者のスライドで確認。リンク先は未確認",
+  "url": "https://doi.org/10.1145/2858036.2858204"
+ },
+ "N04": {
+  "who": "Parhi, Karlson, Bederson",
+  "year": "2006",
+  "title": "片手の親指で使う小さなタッチ画面の標的寸法",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.1145/1152215.1152260"
+ },
+ "N05": {
+  "who": "小林、新堀、川嶋",
+  "year": "2017",
+  "title": "文字配置と背景着色の工夫がもたらす日本語電子リーダーの読み速度向上",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.3169/itej.71.J241"
+ },
+ "N06": {
+  "who": "Vardar, Gümüş",
+  "year": "2026",
+  "title": "生成AIが設計した画面の視覚的複雑さと認知負荷",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.3390/electronics15153458"
+ },
+ "N07": {
+  "who": "Wang, Mathew",
+  "year": "2025",
+  "title": "スマートフォンのアイコンに触れる成績の体系的な測定",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.3390/tae1010006"
+ },
+ "N08": {
+  "who": "Gaver",
+  "year": "1991",
+  "title": "技術のアフォーダンス(見える、隠れた、偽の、の区別)",
+  "read": "本文。実験の無い、考え方の論文",
+  "url": "https://doi.org/10.1145/108844.108856"
+ },
+ "N09": {
+  "who": "Norman",
+  "year": "1999",
+  "title": "アフォーダンス、約束事、デザイン",
+  "read": "本文。実験の無い、考え方の論文",
+  "url": "https://doi.org/10.1145/301153.301168"
+ },
+ "N10": {
+  "who": "Norman",
+  "year": "2008",
+  "title": "アフォーダンスではなくシグニファイア",
+  "read": "著者のページの本文。実験の無い、考え方の論文",
+  "url": "https://doi.org/10.1145/1409040.1409044"
+ },
+ "N11": {
+  "who": "McGrenere, Ho",
+  "year": "2000",
+  "title": "アフォーダンス: 概念の整理と発展(使いやすさと、伝わりやすさの2軸)",
+  "read": "本文。実験の無い、考え方の論文",
+  "url": "https://doi.org/10.20380/GI2000.24"
+ },
+ "N12": {
+  "who": "Hartson",
+  "year": "2003",
+  "title": "操作設計の4つのアフォーダンス(認知、物理、感覚、機能)",
+  "read": "要旨",
+  "url": "https://doi.org/10.1080/01449290310001592587"
+ },
+ "N13": {
+  "who": "Vermeulen ほか",
+  "year": "2013",
+  "title": "フィードフォワードの正体(押すと何が起きるかの予告)",
+  "read": "本文。実験の無い、考え方の論文",
+  "url": "https://doi.org/10.1145/2470654.2466255"
+ },
+ "N14": {
+  "who": "Still, Dark",
+  "year": "2010",
+  "title": "記憶の負荷と、形の手がかり・覚えた約束の関係",
+  "read": "要旨と参加者の節。27名",
+  "url": "https://doi.org/10.1016/j.ijhcs.2010.03.003"
+ },
+ "N15": {
+  "who": "Lücken, Bruder, Steinicke",
+  "year": "2015",
+  "title": "フラットデザインでのボタンの評価(ドイツ語)",
+  "read": "本文。332名",
+  "url": "https://www.flatisbad.com/publications/Lucken-MC15.pdf"
+ },
+ "N16": {
+  "who": "Swearngin, Li",
+  "year": "2019",
+  "title": "スマホ画面の「押せそう」を、大勢の判断から予測する",
+  "read": "本文。743名、約2万個の部品",
+  "url": "https://doi.org/10.1145/3290605.3300305"
+ },
+ "N17": {
+  "who": "Schoop ほか",
+  "year": "2022",
+  "title": "スマホ画面の押せそうさの予測と説明",
+  "read": "本文。約1.9万個の部品を各5名",
+  "url": "https://doi.org/10.1145/3491102.3517497"
+ },
+ "N18": {
+  "who": "Urbano, Guerreiro, Nicolau",
+  "year": "2020",
+  "title": "立体風から平らなデザインへ: 年齢による成績と好みの差",
+  "read": "本文。若い人と高齢者の各20名",
+  "url": "https://doi.org/10.1080/0144929X.2020.1814867"
+ },
+ "N19": {
+  "who": "Chen, Huang, Zhou",
+  "year": "2020",
+  "title": "立体風と平らなアイコン、探しやすいのはどちらか",
+  "read": "本文。若い人と高齢者の各24名",
+  "url": "https://doi.org/10.1016/j.apergo.2020.103073"
+ },
+ "N20": {
+  "who": "Creager, Gillan",
+  "year": "2016",
+  "title": "ほぼ平らなデザインでの、陰の見つけやすさ",
+  "read": "本文。16名",
+  "url": "https://doi.org/10.1177/1541931213601077"
+ },
+ "N21": {
+  "who": "Mackamul, Casiez, Malacria",
+  "year": "2023",
+  "title": "その場で押す操作を伝える、しるしの特徴",
+  "read": "要旨。32名と24名",
+  "url": "https://doi.org/10.1145/3604257"
+ },
+ "N22": {
+  "who": "Pong, Malacria",
+  "year": "2019",
+  "title": "払うと出る隠れたボタンの、認知、利用、発見",
+  "read": "本文。28名と144名",
+  "url": "https://doi.org/10.1145/3343055.3359713"
+ },
+ "N23": {
+  "who": "Boy ほか",
+  "year": "2016",
+  "title": "触れる図だと伝える合図",
+  "read": "要旨と紹介資料。本文は読めていない",
+  "url": "https://doi.org/10.1109/TVCG.2015.2467201"
+ },
+ "N24": {
+  "who": "Zhou ほか",
+  "year": "2020",
+  "title": "重ねた時の見た目の違いと、押される割合",
+  "read": "要旨。人数は読めていない",
+  "url": "https://doi.org/10.1007/s12650-019-00603-3"
+ },
+ "N25": {
+  "who": "Obendorf, Weinreich",
+  "year": "2003",
+  "title": "リンクの目印の比較: 読み方の変化",
+  "read": "本文。12名と16名",
+  "url": "https://archives.iw3c2.org/www2003/cdrom/papers/refereed/p391/p391-obendorf.html"
+ },
+ "N26": {
+  "who": "Gagl",
+  "year": "2016",
+  "title": "青いリンクは良い設計か: 読みへの影響",
+  "read": "本文。40名",
+  "url": "https://doi.org/10.7717/peerj.2467"
+ },
+ "R001": {
+  "who": "Xinxin Wang",
+  "year": "2026",
+  "title": "雑然とした場面での視覚探索に空間配置が及ぼす段階別の効果",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/jemr19050106"
+ },
+ "R006": {
+  "who": "Yue Jiang",
+  "year": "2023",
+  "title": "UEyes: UIの種類ごとの視覚的顕著性を理解する",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3544548.3581096"
+ },
+ "R014": {
+  "who": "Luis A. Leiva",
+  "year": "2020",
+  "title": "モバイルUIの視覚的顕著性を理解する",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3379503.3403557"
+ },
+ "R018": {
+  "who": "Dmitry Lagun",
+  "year": "2014",
+  "title": "モバイル検索での注意と満足度をよりよく測る",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/2600428.2609631"
+ },
+ "R020": {
+  "who": "S. Djamasbi",
+  "year": "2011",
+  "title": "視覚的な階層と見る行動: 視線計測研究",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1007/978-3-642-21602-2_36"
+ },
+ "R043": {
+  "who": "Gonca Gokce Menekse Dalveren",
+  "year": "2021",
+  "title": "大学ウェブサイトのトップページの使いやすさ評価:視線計測による方法",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.31590/ejosat.915711"
+ },
+ "R047": {
+  "who": "Felicia Fang-Yi Tan",
+  "year": "2026",
+  "title": "待ち時間を数える:システムによる遅延中の時間表示が、その後の成績と待ち時間の体験に与える影響",
+  "read": "原典で確認",
+  "url": "https://doi.org/10.1145/3772318.3790475"
+ },
+ "R050": {
+  "who": "P. Hirsch",
+  "year": "2025",
+  "title": "作業中断に適した瞬間:中断のタイミング効果を支える認知の仕組み",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fpsyg.2024.1465323"
+ },
+ "R052": {
+  "who": "Yimeng Liu",
+  "year": "2025",
+  "title": "専門ソフトの学習と成績を高める足場かけ型インターフェースの設計",
+  "read": "原典で確認",
+  "url": "https://arxiv.org/pdf/2505.12101"
+ },
+ "R053": {
+  "who": "C. Liu",
+  "year": "2025",
+  "title": "モバイルニュースの画面の視覚要素が認知負荷に及ぼす影響：中国の高齢利用者の研究",
+  "read": "原典で確認",
+  "url": "https://doi.org/10.3390/bs16010032"
+ },
+ "R054": {
+  "who": "S. Morra",
+  "year": "2024",
+  "title": "作業記憶容量のモデル化:魔法の数は4か7か、それとも何を数えるかによるのか",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.5334/joc.387"
+ },
+ "R057": {
+  "who": "J. Pibernik",
+  "year": "2023",
+  "title": "モバイルアプリの読み込みアニメーションのデザインと実装の最適化",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.3390/app13020865"
+ },
+ "R058": {
+  "who": "Daniel Gaspar-Figueiredo",
+  "year": "2023",
+  "title": "脳波による適応型ユーザーインターフェースの体験測定:追試研究",
+  "read": "数値を原典と照合",
+  "url": "https://arxiv.org/pdf/2306.03525"
+ },
+ "R061": {
+  "who": "J. D. Upshaw",
+  "year": "2022",
+  "title": "スマートフォンの隠れたコスト:通知が認知制御に与える影響の行動・電気生理学的検討",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1371/journal.pone.0277220"
+ },
+ "R062": {
+  "who": "L. Zhang",
+  "year": "2022",
+  "title": "モバイルアプリ利用者の認知負荷の変化をMUSE 2とTobii Pro Nanoで捉える信頼性",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fnins.2022.1011475"
+ },
+ "R065": {
+  "who": "Wanyu Liu",
+  "year": "2020",
+  "title": "ヒックの法則はHCIにどれだけ関係するのか",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.1145/3313831.3376878"
+ },
+ "R067": {
+  "who": "D. Tao",
+  "year": "2019",
+  "title": "精神的作業負荷の生理指標に関する系統的レビュー",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/ijerph16152716"
+ },
+ "R068": {
+  "who": "Alexander Chernev",
+  "year": "2015",
+  "title": "品揃えが選択過多を招くとき:概念的レビューとメタ分析",
+  "read": "数値を要旨と照合",
+  "url": "https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/"
+ },
+ "R069": {
+  "who": "Q. Z. Wang",
+  "year": "2014",
+  "title": "認知負荷の観点からみたウェブサイト複雑さの視線計測研究",
+  "read": "要旨だけ。数値の照合は途中",
+  "url": "https://pure.eur.nl/en/publications/an-eye-tracking-study-of-website-complexity-from-cognitive-load-p/"
+ },
+ "R070": {
+  "who": "B. Scheibehenne",
+  "year": "2010",
+  "title": "選択肢が多すぎることはあるのか:選択過多のメタ分析",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1086/651235"
+ },
+ "R077": {
+  "who": "Raquel Ávila-Muñoz",
+  "year": "2026",
+  "title": "視覚デザインと使いやすさの設定:高齢者の技術受容における役割の探索的研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fcomm.2026.1808537"
+ },
+ "R078": {
+  "who": "L. Hou",
+  "year": "2026",
+  "title": "アイコンデザインの神経認知過程:様式と強調方法が視覚探索効率に与える影響の脳波研究",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1080/10447318.2026.2622574"
+ },
+ "R085": {
+  "who": "Shane Toyohara",
+  "year": "2023",
+  "title": "画像アイコン:学習管理システムの設計における物体認識・特徴認識・視野の影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.54941/ahfe1004259"
+ },
+ "R086": {
+  "who": "Celal Gungor",
+  "year": "2023",
+  "title": "繊維板工業の従業員における安全標識の理解度",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1016/j.heliyon.2023.e16744"
+ },
+ "R087": {
+  "who": "Samirah N. Abdu-Aguye",
+  "year": "2023",
+  "title": "ナイジェリア市民における標準的な医薬品ピクトグラムの推測しやすさ",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1016/j.rcsop.2023.100240"
+ },
+ "R089": {
+  "who": "Mengzhe Zhang",
+  "year": "2022",
+  "title": "地図アプリの案内アイコンで色分けと並べ方が探しやすさに与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fpsyg.2022.1040533"
+ },
+ "R092": {
+  "who": "Jianfeng Wu",
+  "year": "2022",
+  "title": "高齢者は視覚探索課題でアイコンをどう処理するか:アイコンの種類と認知加齢の複合的影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/ijerph19084525"
+ },
+ "R093": {
+  "who": "Cheyenne Dosso",
+  "year": "2021",
+  "title": "高齢者は操作課題でアイコンをどう処理するか:加齢、意味的距離、文字ラベルの影響",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1080/03601277.2021.1886634"
+ },
+ "R094": {
+  "who": "Shelley Feuer",
+  "year": "2021",
+  "title": "携帯調査画面におけるログアウトボタンの文言と配置",
+  "read": "数値を原典と照合",
+  "url": "https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Feuer_August2021.pdf"
+ },
+ "R095": {
+  "who": "Anna K. Trapp",
+  "year": "2018",
+  "title": "アプリアイコンの類似度が携帯タッチ機器での探しやすさに与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1186/s41235-018-0133-4"
+ },
+ "R097": {
+  "who": "K. Spiliotopoulos",
+  "year": "2018",
+  "title": "立体風デザインとフラットデザインのUXからの比較研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/mti2020031"
+ },
+ "R098": {
+  "who": "Qingchuan Li",
+  "year": "2017",
+  "title": "携帯画面のナビゲーションにおける若年者と高齢者の比較研究",
+  "read": "数値を原典と照合",
+  "url": "https://ira.lib.polyu.edu.hk/bitstream/10397/105126/1/achi_2017_6_10_20053.pdf"
+ },
+ "R100": {
+  "who": "Ivan Burmistrov",
+  "year": "2015",
+  "title": "フラットデザインと従来デザインの比較実験",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1007/978-3-319-22668-2_10"
+ },
+ "R102": {
+  "who": "Rock Leung",
+  "year": "2011",
+  "title": "携帯端末アイコンの初見での使いやすさにおける年齢差",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1080/01449290903171308"
+ },
+ "R104": {
+  "who": "北神慎司",
+  "year": "2023",
+  "title": "提示形式の違いがピクトグラムの視認性に与える影響の検討",
+  "read": "要旨。数値の照合は途中",
+  "url": "https://doi.org/10.15077/jjet.S47026"
+ },
+ "R105": {
+  "who": "時田春樹",
+  "year": "2022",
+  "title": "成人大学生におけるピクトグラムの視覚的認知度について",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.11477/mf.6001200360"
+ },
+ "R106": {
+  "who": "公益財団法人交通エコロジー・モビリティ財団",
+  "year": "2017",
+  "title": "公共施設等の案内用図記号等の検討事業 成果報告書",
+  "read": "数値を原典と照合",
+  "url": "https://fields.canpan.info/report/download?id=14759"
+ },
+ "R114": {
+  "who": "Aline Girardi Gobbi",
+  "year": "2021",
+  "title": "携帯端末の画面におけるアイコンの使用:ユニバーサルデザインの視点からの研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.5965/2316796310202021113"
+ },
+ "R121": {
+  "who": "Adriana Osmulska",
+  "year": "2022",
+  "title": "ユニバーサルデザインのための、図のボタンと文字のボタンを持つウェブアプリ画面の比較分析",
+  "read": "数値を原典と照合",
+  "url": "https://ph.pollub.pl/index.php/jcsi/article/download/2997/2960/15295"
+ },
+ "R124": {
+  "who": "Amit Zac",
+  "year": "2025",
+  "title": "ダークパターンと消費者の脆弱性",
+  "read": "原典で確認",
+  "url": "https://doi.org/10.1017/bpp.2024.49"
+ },
+ "R125": {
+  "who": "Jamie Luguri",
+  "year": "2021",
+  "title": "ダークパターンに光を当てる",
+  "read": "原典で確認",
+  "url": "https://doi.org/10.1093/jla/laaa006"
+ },
+ "R126": {
+  "who": "Diego Garaialde",
+  "year": "2020",
+  "title": "インターフェースの習慣ができる効果と壊れる影響を数値で測る",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1016/j.ijhcs.2020.102461"
+ },
+ "R128": {
+  "who": "Reyhaneh Raissi",
+  "year": "2020",
+  "title": "使い分ける画面の間で起きる逆向きの転移現象",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3313831.3376538"
+ },
+ "R131": {
+  "who": "Francesco Vitale",
+  "year": "2017",
+  "title": "高い負担と小さな利益: OS更新を利用者がどう経験するかの利用の場での調査",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.1145/3025453.3025509"
+ },
+ "R132": {
+  "who": "Silvia Heinz",
+  "year": "2017",
+  "title": "まだ期待した場所にあるか:主要な種類のウェブサイトで利用者が期待する要素の位置",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1093/iwc/iww012"
+ },
+ "R133": {
+  "who": "Joey Scarr",
+  "year": "2013",
+  "title": "位置が一貫した画面の頑健性と成績の検証",
+  "read": "要旨だけ。数値の照合は途中",
+  "url": "https://doi.org/10.1145/2470654.2466430"
+ },
+ "R134": {
+  "who": "John W. Satzinger",
+  "year": "1998",
+  "title": "利用者向けアプリ間の画面の一貫性:心的モデルへの影響",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.1080/07421222.1998.11518190"
+ },
+ "R137": {
+  "who": "W3C(WAI)",
+  "year": "2026",
+  "title": "達成基準1.4.3「コントラスト(最低限)」の解説",
+  "read": "数値を原典と照合",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+ },
+ "R138": {
+  "who": "Praphatson Sengsoon",
+  "year": "2025",
+  "title": "タブレット利用者の視覚疲労に対するライトモードとダークモードの即時効果",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/ijerph22040609"
+ },
+ "R140": {
+  "who": "Tobias Julien Ettling",
+  "year": "2025",
+  "title": "明暗テーマが利用者の成績と作業負荷に与える影響の視線計測研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3715669.3725879"
+ },
+ "R144": {
+  "who": "Zack While",
+  "year": "2024",
+  "title": "ダークモードかライトモードか:極性がグラフ読解の成績に与える影響の年齢層比較",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1109/VIS55277.2024.00050"
+ },
+ "R147": {
+  "who": "Yunhong Zhang",
+  "year": "2024",
+  "title": "色の強調機能は色覚特性のある人の体験を良くするか: スマートフォンでの実証研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fnins.2024.1366541"
+ },
+ "R148": {
+  "who": "Toshihisa Doi",
+  "year": "2023",
+  "title": "視覚的な情報探索におけるGUIの効果的な強調方法",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1007/s10209-021-00827-x"
+ },
+ "R150": {
+  "who": "Claudia Kawai",
+  "year": "2022",
+  "title": "良い、悪い、そして赤:文化間で比べた色と価値の潜在的な結びつき",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1007/s00426-022-01697-5"
+ },
+ "R152": {
+  "who": "D. Jonauskaite",
+  "year": "2020",
+  "title": "色と感情の結びつきの普遍的パターンは言語と地理の近さでさらに形づくられる",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1177/0956797620948810"
+ },
+ "R153": {
+  "who": "Danielle Albers Szafir",
+  "year": "2018",
+  "title": "可視化デザインのための色差モデル",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1109/TVCG.2017.2744359"
+ },
+ "R154": {
+  "who": "Jonathan Dobres",
+  "year": "2016",
+  "title": "年齢・書体・大きさ・表示極性が一瞥での読みやすさに与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1080/00140139.2015.1137637"
+ },
+ "R155": {
+  "who": "Katharina Reinecke",
+  "year": "2016",
+  "title": "利用者に見分けられない色を設計者が予測できるようにする",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/2858036.2858077"
+ },
+ "R156": {
+  "who": "Cosima Piepenbrock",
+  "year": "2014",
+  "title": "明るい地では暗い地より瞳孔が小さく、誤り探しの成績が良い",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1080/00140139.2014.948496"
+ },
+ "R157": {
+  "who": "Cosima Piepenbrock",
+  "year": "2013",
+  "title": "明るい地に暗い文字の表示は若年者にも高齢者にも有利",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1080/00140139.2013.790485"
+ },
+ "R158": {
+  "who": "Cosima Piepenbrock",
+  "year": "2013",
+  "title": "明るい地に暗い文字の表示は小さい文字で特に有利",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1177/0018720813515509"
+ },
+ "R167": {
+  "who": "Caterina Azzarello",
+  "year": "2026",
+  "title": "フォントはディスレクシアの子どもの読みを改善するか:ディスレクシア向けフォントのメタ分析",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1007/s11881-026-00389-8"
+ },
+ "R168": {
+  "who": "Brian Ho Sang",
+  "year": "2025",
+  "title": "書体の見かけを越えて:文字の見分けやすさと読みやすさに影響する設計要因の系統的レビュー",
+  "read": "原典で確認",
+  "url": "https://journals.uc.edu/index.php/vl/article/download/8855/7099/13208"
+ },
+ "R169": {
+  "who": "Shahar Dotan",
+  "year": "2025",
+  "title": "字間を広げることが低学年の画面での読解、自己評価、好みに与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/educsci15101306"
+ },
+ "R172": {
+  "who": "Florian Kutzner",
+  "year": "2024",
+  "title": "見出しの文言をボタンでそのまま繰り返すことがオンライン販売のクリック率に与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3389/fpsyg.2024.1187798"
+ },
+ "R173": {
+  "who": "A. Prinz-Weiß",
+  "year": "2023",
+  "title": "見出しをつけよう:見出しが文章からの学習に与える影響",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.1002/acp.4076"
+ },
+ "R174": {
+  "who": "Tzu-Yao Chiu",
+  "year": "2023",
+  "title": "読書中の目の動きにおける視覚的混み合いの役割:文字間と行間の影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3758/s13414-023-02787-1"
+ },
+ "R177": {
+  "who": "Shaun Wallace",
+  "year": "2022",
+  "title": "個人に合わせた読書体験へ:人によって読む速さが上がるフォントは異なる",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3502222"
+ },
+ "R179": {
+  "who": "Guanhua Hou",
+  "year": "2022",
+  "title": "高齢者向けの文字サイズをどう設計するか:携帯端末の系統的文献レビュー",
+  "read": "原典で確認",
+  "url": "https://doi.org/10.3389/fpsyg.2022.931646"
+ },
+ "R181": {
+  "who": "Adam J. Parker",
+  "year": "2021",
+  "title": "つづりの力は読みの初期の文字処理に影響する:次の行へ戻る目の動きからの証拠",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1177/1747021820949150"
+ },
+ "R182": {
+  "who": "Nilsu Atilgan",
+  "year": "2020",
+  "title": "読むときの文字サイズと表示サイズの制約を両立させる",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1073/pnas.2007514117"
+ },
+ "R189": {
+  "who": "Kenji Suzuki",
+  "year": "2025",
+  "title": "スマートフォンにおける読みやすい日本語文章の最適な文字数に関する調査",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.11247/jssd.72.0_190"
+ },
+ "R191": {
+  "who": "古川千咲",
+  "year": "2022",
+  "title": "フォントの違いと視認特性が可読性に及ぼす影響に関する研究―スマートフォンを用いたウェブアプローチ実験からの知見―",
+  "read": "数値の照合は途中",
+  "url": "https://www.kyokyo-u.ac.jp/Ccce/5a4d50f574a804f856144d4688595c932fece49d.pdf"
+ },
+ "R194": {
+  "who": "阿部晶子",
+  "year": "2021",
+  "title": "横書き文の読みにおける改行時の眼球運動:若年者と高齢者の差",
+  "read": "要旨。数値の照合は途中",
+  "url": "https://doi.org/10.4992/pacjpa.85.0_PI-008"
+ },
+ "R197": {
+  "who": "氏間和仁",
+  "year": "2017",
+  "title": "デジタル・リーディングにおける読速度:表示形式と文字サイズの効果",
+  "read": "数値を原典と照合",
+  "url": "https://home.hiroshima-u.ac.jp/ujima/src/file/dr2017ra.pdf"
+ },
+ "R198": {
+  "who": "大西まどか",
+  "year": "2017",
+  "title": "スタイルとウェイトが日本語フォントの読みやすさに与える影響―既存フォントを用いた読書評価による検討―",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.2150/jieij.101.474"
+ },
+ "R199": {
+  "who": "小林潤平",
+  "year": "2015",
+  "title": "文節間改行レイアウトを有する日本語リーダーの読み効率評価",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.1527/tjsai.30.479"
+ },
+ "R200": {
+  "who": "佐川賢",
+  "year": "2013",
+  "title": "高齢者でも読める文字サイズはどのように決定できるか―文字表示のアクセシブルデザイン技術とその標準化―",
+  "read": "数値を原典と照合",
+  "url": "https://www.aist.go.jp/pdf/aist_j/synthesiology/vol06_01/vol06_01_p34_p44.pdf"
+ },
+ "R201": {
+  "who": "阿久津洋巳",
+  "year": "2010",
+  "title": "文字の読みやすさ2:読みやすさと読みの速さの比較",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.9763/jjsse.14.26"
+ },
+ "R218": {
+  "who": "Martin Liebig",
+  "year": "2007",
+  "title": "ブラウザの文字組み:ウェブ上の文字の読みやすさに関する研究",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.17877/DE290R-7867"
+ },
+ "R222": {
+  "who": "Na Yu",
+  "year": "2022",
+  "title": "スマートホーム画面のタッチボタンの設計要素が若年者と高齢者の操作成績に与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/ijerph19042391"
+ },
+ "R227": {
+  "who": "Huy Viet Le",
+  "year": "2018",
+  "title": "片手でのスマートフォン操作における指の届く範囲と楽な範囲",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/3173574.3173605"
+ },
+ "R229": {
+  "who": "Marcel Lahaye",
+  "year": "2018",
+  "title": "曲面の携帯タッチ画面で親指が届く範囲のモデル化",
+  "read": "数値を原典と照合",
+  "url": "https://hci.rwth-aachen.de/publications/lahaye2019a.pdf"
+ },
+ "R231": {
+  "who": "Huseyin Avsar",
+  "year": "2015",
+  "title": "操縦室のタッチ表示装置における標的寸法の指針",
+  "read": "数値を原典と照合",
+  "url": "https://nottingham-repository.worktribe.com/OutputFile/757850"
+ },
+ "R232": {
+  "who": "Karen B. Chen",
+  "year": "2012",
+  "title": "運動制御障害のある人とない人のタッチスクリーン操作成績",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1016/j.apergo.2012.08.004"
+ },
+ "R233": {
+  "who": "Roxanne Leitão",
+  "year": "年不明",
+  "title": "高齢者向けスマートフォン画面の目標の大きさと間隔の設計パターン:利用者評価に基づくパターン集",
+  "read": "数値を原典と照合",
+  "url": "https://mural.maynoothuniversity.ie/6045/1/PS-Target-Spacing.pdf"
+ },
+ "R238": {
+  "who": "한영석",
+  "year": "2012",
+  "title": "高齢者のスマートフォンの使いやすさを高めるための研究",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.7838/jsebs.2012.17.1.039"
+ },
+ "R239": {
+  "who": "김희진",
+  "year": "2011",
+  "title": "タッチキーの大きさが車載情報システムの使いやすさと運転の安全性に与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://koreascience.kr/article/JAKO201116450096279.pdf"
+ },
+ "R240": {
+  "who": "Seung-Kweon Hong",
+  "year": "2010",
+  "title": "高齢者向けタッチ入力装置の設計のための操作成績の評価",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.5143/JESK.2010.29.4.605"
+ },
+ "R245": {
+  "who": "Ron Kohavi",
+  "year": "2026",
+  "title": "検出力分析は不可欠:高検出力の試験は、丸い形のクリック率への効果がほぼないことを示す",
+  "read": "数値を原典と照合",
+  "url": "https://sites.stat.columbia.edu/gelman/research/published/KohaviEtAlMarch2026.pdf"
+ },
+ "R246": {
+  "who": "Katharina Gleichauf",
+  "year": "2025",
+  "title": "視線計測によるボタン形状への視覚的注意の理解:実験的検討",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.3390/asi8020027"
+ },
+ "R247": {
+  "who": "Nicolas Louveton",
+  "year": "2024",
+  "title": "車載情報機器のタッチメニュー設計:階層の深さと広さ、課題の種類が視覚・手操作の注意散漫に与える影響",
+  "read": "数値を原典と照合",
+  "url": "https://arxiv.org/pdf/2404.11469"
+ },
+ "R248": {
+  "who": "Peter Zelchenko",
+  "year": "2024",
+  "title": "愚かな一貫性か:画面要素の整列は位置の記憶を妨げ、同じ列・行での誤りを招きうる",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.2139/ssrn.4856819"
+ },
+ "R249": {
+  "who": "Dipayan Biswas",
+  "year": "2024",
+  "title": "曲線的なデジタル広告デザイン:丸い形の画面要素はクリック率を高める",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.1093/jcr/ucad078"
+ },
+ "R251": {
+  "who": "Anna Sterzik",
+  "year": "2023",
+  "title": "可視化における線の属性の知覚",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1109/TVCG.2023.3326523"
+ },
+ "R252": {
+  "who": "Yong Feng Ji",
+  "year": "2023",
+  "title": "数値表の読み取り:見る人の行動と視覚的補助の効果",
+  "read": "数値の照合は途中",
+  "url": "https://dspace.library.uvic.ca/bitstreams/e9c15adc-478a-4dd4-aea4-050c3754bfa7/download"
+ },
+ "R253": {
+  "who": "Christopher Tensmeyer",
+  "year": "2023",
+  "title": "ウェブの表の書式は携帯端末での読みやすさに影響する",
+  "read": "要旨で確認",
+  "url": "https://doi.org/10.1145/3543507.3583506"
+ },
+ "R255": {
+  "who": "Tassilo Bouwman",
+  "year": "2020",
+  "title": "小型画面でのアイコン配置:六角形配置は探索成績を上げるか",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1177/1071181320641245"
+ },
+ "R257": {
+  "who": "Christine Utz",
+  "year": "2019",
+  "title": "(不)十分な同意:GDPRの同意通知の実地研究",
+  "read": "数値の照合は途中",
+  "url": "https://doi.org/10.1145/3319535.3354212"
+ },
+ "R261": {
+  "who": "Pietro Murano",
+  "year": "2015",
+  "title": "ウェブページのメニュー位置は重要か",
+  "read": "数値を原典と照合",
+  "url": "https://ftp.saiconference.com/Downloads/Volume6No4/Paper_19-Menu_Positioning_on_Web_Pages_Does_it_Matter.pdf"
+ },
+ "R262": {
+  "who": "Juhee Bae",
+  "year": "2014",
+  "title": "複雑な情報構造を伝えるための視覚的まとまりの手がかりの強化",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1109/TVCG.2014.2346998"
+ },
+ "R263": {
+  "who": "Mirjam Seckler",
+  "year": "2014",
+  "title": "使いやすいウェブフォームの設計:改善指針の実証的評価",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1145/2556288.2557265"
+ },
+ "R264": {
+  "who": "Constantinos K. Coursaris",
+  "year": "2012",
+  "title": "ウェブの美しさと使いやすさ: 余白の効果の実証研究",
+  "read": "数値を要旨と照合",
+  "url": "https://doi.org/10.4018/jebr.2012010103"
+ },
+ "R265": {
+  "who": "Lyn Bartram",
+  "year": "2011",
+  "title": "叫ばずささやく: グリッド線と透明度",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.1109/TVCG.2010.237"
+ },
+ "R266": {
+  "who": "James Kalbach",
+  "year": "2003",
+  "title": "ウェブページの構成: 左寄せと右寄せのサイトメニューの比較",
+  "read": "数値を原典と照合",
+  "url": "https://jodi-ojs-tdl.tdl.org/jodi/article/view/jodi-111/93"
+ }
+}

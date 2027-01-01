@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F09 2つに割って比べる</title>
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F09">
+  <!-- 前の版。変わった所に線 -->
+  <section data-slot="before"><article class="card"><h2>前の版</h2><p class="read">秋の新作を集めました。<del>さまざまな特徴があります</del>。</p><dl class="stats"><div><dt>字数</dt><dd>1,420</dd></div><div><dt>読む時間</dt><dd>4分</dd></div></dl></article></section>
+  <!-- 決めたい版。幅6割 -->
+  <section data-slot="after"><article class="card"><h1>今の版</h1><p class="read">今年の秋は、<ins>軽さで選ぶ</ins>。重さは去年の半分で、片手で持てます。</p><dl class="stats"><div><dt>字数</dt><dd>1,180</dd></div><div><dt>読む時間</dt><dd>3分</dd></div></dl></article></section>
+  <!-- 使う、使わない。同じ大きさ -->
+  <section data-slot="act"><div class="choice"><button type="button" class="btn" data-choice=accept>今の版を使う</button><button type="button" class="btn" data-choice=decline>今の版を使わない</button></div></section>
+</main>
+</body>
+</html>

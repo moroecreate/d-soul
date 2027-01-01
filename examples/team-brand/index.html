@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- チームで使う例。骨格F11「横の一覧と作業面」に、自社の色(brand.css)を当てた。会社、人、数は全部作り話 -->
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問い合わせの受付</title>
+<link rel="stylesheet" href="../../d-soul/kit.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<main class="frame" data-frame="F11">
+  <section data-slot="list"><h2>受付</h2><ul class="rows" id="rows"></ul><div class="acts"><button type="button" class="btn" data-theme-btn>明るい地</button></div></section>
+  <section data-slot="work"><div class="card" id="work"></div></section>
+  <section data-slot="side" id="side"></section>
+</main>
+<script>
+const ring = s => `<svg class="ring" data-s="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg>`;
+const WORD = { wait: "返事を待っています", run: "担当が動いています", stop: "止まっています", done: "終わりました" };
+const ITEMS = [
+  { s: "wait", t: "見積もりの出し直し", at: "9:12", x: "届け先が2か所に増えました。送料を足した見積もりを、今日の17時までに返します。", main: "見積もりを直す", n: [["残り", "5時間"], ["品目", "12"]], h: [["9:12", "届け先が増えた"], ["昨日", "最初の見積もりを送った"]] },
+  { s: "stop", t: "納品書の番号ちがい", at: "9:40", x: "納品書と注文の番号が合わず、出荷が止まっています。どちらが正しいかを倉庫に確かめます。", main: "倉庫に確かめる", n: [["止まって", "2時間"], ["箱", "8"]], h: [["9:40", "出荷が止まった"], ["8:55", "納品書を出した"]] },
+  { s: "run", t: "来月の予約の調整", at: "10:05", x: "3つの候補日を送りました。先方の返事を待たずに、仮の枠を押さえています。", main: "候補日を見る", n: [["候補", "3日"], ["人数", "24"]], h: [["10:05", "候補日を送った"], ["9:50", "空きを調べた"]] },
+  { s: "done", t: "請求先の変更", at: "10:31", x: "請求先を新しい部署に変えました。次の請求から、新しい宛名で出ます。", main: "次の請求を見る", n: [["次の請求", "1月末"], ["変えた所", "1"]], h: [["10:31", "変更を終えた"], ["10:20", "先方が承認した"]] }
+];
+let cur = 0;
+const $ = i => document.getElementById(i), stats = a => `<dl class="stats">${a.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+function draw() {
+  const d = ITEMS[cur];
+  $("rows").innerHTML = ITEMS.map((x, i) => `<li><button type="button" class="rowb" data-i="${i}" ${i === cur ? 'aria-current="true"' : ""}>${ring(x.s)}<span>${x.t}</span><span class="sub num">${x.at}</span></button></li>`).join("");
+  $("work").innerHTML = `<p><span class="state">${ring(d.s)}<span>${WORD[d.s]}</span></span></p><h1>${d.t}</h1><p class="read">${d.x}</p><div class="acts"><button type="button" class="btn btn--main" data-priority="main">${d.main}</button><button type="button" class="btn">担当を替える</button></div>`;
+  $("side").innerHTML = `<h2>数字と記録</h2>${stats(d.n)}<dl class="pairs">${d.h.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+}
+$("rows").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; cur = +b.dataset.i; draw(); $("rows").querySelector("[aria-current]").focus() };
+$("rows").onkeydown = e => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); cur = Math.max(0, Math.min(ITEMS.length - 1, cur + k)); draw(); $("rows").querySelector("[aria-current]").focus() };
+draw();
+/* 明暗の切り替え。次に開いた時も覚えている */
+const R = document.documentElement, B = document.querySelector("[data-theme-btn]"), say = () => B.textContent = R.dataset.theme === "light" ? "暗い地" : "明るい地";
+try { R.dataset.theme = localStorage.getItem("theme") || R.dataset.theme } catch {} say();
+B.onclick = () => { R.dataset.theme = R.dataset.theme === "light" ? "dark" : "light"; try { localStorage.setItem("theme", R.dataset.theme) } catch {} say() };
+</script>
+</body>
+</html>

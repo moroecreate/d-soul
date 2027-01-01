@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F15 提案を受ける・戻す</title>
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F15">
+  <!-- 本文。直しのある所に線 -->
+  <section data-slot="body"><h1>秋の新作</h1><p class="read">今年の秋は、<ins>軽さで選ぶ</ins>。重さは去年の半分。片手で持てるので、移動中も使えます。</p><p class="read">色は7色。<del>たぶん青が人気です</del>。青だけ、10日早く届きます。</p></section>
+  <!-- いまの直し1つと理由、同じ大きさの2つのボタン -->
+  <section data-slot="fix"><div class="card"><h2>直し 2 / 5</h2><p><del>たぶん青が人気です</del></p><p><ins>予約の38%が青です</ins></p><p class="sub">理由: 数字で言い切れるため。発表資料の4ページ</p><div class="choice"><button type="button" class="btn" data-choice=accept>受ける</button><button type="button" class="btn" data-choice=decline>断る</button></div></div></section>
+  <!-- 残りの直しの一覧 -->
+  <section data-slot="rest"><h2>残り</h2><ul><li class="line"><svg class="ring" data-s="done" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>見出しの言い切り</span><span class="sub num">受けた</span></li><li class="line"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>数字の単位</span><span class="sub num"></span></li><li class="line"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>結びの1文</span><span class="sub num"></span></li></ul></section>
+</main>
+</body>
+</html>

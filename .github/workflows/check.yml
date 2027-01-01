@@ -1,0 +1,11 @@
+name: 確かめる
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/build.py --check
+      - run: python3 src/check.py --release

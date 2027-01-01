@@ -1,0 +1,142 @@
+[
+ {
+  "kind": "動き",
+  "name": "--t-tap",
+  "value": "83ms",
+  "basis": "reference",
+  "why": "Windowsアプリ指針の公開値。一番短い段"
+ },
+ {
+  "kind": "動き",
+  "name": "--t-out",
+  "value": "167ms",
+  "basis": "reference",
+  "why": "Windowsアプリ指針の公開値。退場"
+ },
+ {
+  "kind": "動き",
+  "name": "--t-fx",
+  "value": "200ms",
+  "basis": "reference",
+  "why": "Material Design 3の公開値。色と濃さの変化"
+ },
+ {
+  "kind": "動き",
+  "name": "--t-move",
+  "value": "350ms",
+  "basis": "reference",
+  "why": "Material Design 3の公開値。速い位置の動き"
+ },
+ {
+  "kind": "動き",
+  "name": "--t-big",
+  "value": "500ms",
+  "basis": "reference",
+  "why": "Material Design 3の公開値。標準の位置の動き"
+ },
+ {
+  "kind": "動き",
+  "name": "--t-wave",
+  "value": "2800ms",
+  "basis": "init",
+  "why": "光の帯が渡る時間"
+ },
+ {
+  "kind": "緩急",
+  "name": "--e-in",
+  "value": "(0,0,0,1)",
+  "basis": "reference",
+  "why": "Windowsアプリ指針の公開値。入場"
+ },
+ {
+  "kind": "緩急",
+  "name": "--e-move",
+  "value": "(.27,1.06,.18,1)",
+  "basis": "reference",
+  "why": "Material Design 3の公開値。位置の動き"
+ },
+ {
+  "kind": "緩急",
+  "name": "--e-p2p",
+  "value": "(.55,.55,0,1)",
+  "basis": "reference",
+  "why": "Windowsアプリ指針の公開値。ある物の移動"
+ },
+ {
+  "kind": "緩急",
+  "name": "--e-out",
+  "value": "(1,0,1,1)",
+  "basis": "reference",
+  "why": "Windowsアプリ指針の公開値。退場"
+ },
+ {
+  "kind": "透け",
+  "name": "--gl-a",
+  "value": "62%",
+  "basis": "calc",
+  "why": "後ろが真っ白でも真っ黒でも、字が4.5:1以上"
+ },
+ {
+  "kind": "透け",
+  "name": "--gl-cap",
+  "value": "暗い地60%、明るい地125%",
+  "basis": "calc",
+  "why": "後ろの明るさの上限と下限"
+ },
+ {
+  "kind": "透け",
+  "name": "--gl-con",
+  "value": "明るい地だけ60%",
+  "basis": "calc",
+  "why": "後ろの濃淡の幅を狭める"
+ },
+ {
+  "kind": "透け",
+  "name": "--gl-sat",
+  "value": "1.6倍",
+  "basis": "init",
+  "why": "後ろの色を生かす"
+ },
+ {
+  "kind": "ぼかし",
+  "name": "--gl-blur",
+  "value": "24px",
+  "basis": "init",
+  "why": "ガラスの後ろ"
+ },
+ {
+  "kind": "ぼかし",
+  "name": "aura",
+  "value": "16px",
+  "basis": "init",
+  "why": "呼んでいる仕事の光"
+ },
+ {
+  "kind": "ぼかし",
+  "name": "ink",
+  "value": "5pxから0",
+  "basis": "init",
+  "why": "流れる文字"
+ },
+ {
+  "kind": "形",
+  "name": "--r",
+  "value": "28px",
+  "basis": "init",
+  "why": "外の丸み。中は calc(外−余白)"
+ },
+ {
+  "kind": "形",
+  "name": "押す所",
+  "value": "44px以上、主役56px以上",
+  "basis": "reference",
+  "why": "TCH-1。規格と公式の指針"
+ },
+ {
+  "kind": "形",
+  "name": "間",
+  "value": "8px以上",
+  "basis": "reference",
+  "why": "TCH-2"
+ }
+]

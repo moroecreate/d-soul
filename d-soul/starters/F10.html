@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja" data-audience="expert" data-device="desktop" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F10 1行だけ開く</title>
+<link rel="stylesheet" href="../kit.css">
+</head>
+<body>
+<main class="frame" data-frame="F10">
+  <!-- 題と、残りの件数 -->
+  <section data-slot="head"><h1>承認待ち</h1><dl class="stats"><div><dt>残り</dt><dd>6件</dd></div><div><dt>済み</dt><dd>1件</dd></div></dl></section>
+  <!-- 行の一覧。1行だけ開き、その中に判断材料と2つのボタン -->
+  <section data-slot="queue"><ul class="rows"><li class="line"><svg class="ring" data-s="done" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>表紙の4案目</span><span class="sub">承認した</span></li><li class="open"><h2>料金ページの公開</h2><p>見る人に届きます。直しは3か所、価格は変わりません。</p><div class="choice"><button type="button" class="btn" data-choice=accept>承認する</button><button type="button" class="btn" data-choice=decline>承認しない</button></div></li><li><button type="button" class="rowb"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>英語版の用語</span><span class="sub num">翻訳だけ</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>返信16通</span><span class="sub num">相手に届く</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>古い記憶の整理</span><span class="sub num">戻せる</span></button></li><li><button type="button" class="rowb"><svg class="ring" data-s="wait" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg><span>音声の書き起こし</span><span class="sub num">戻せる</span></button></li></ul></section>
+  <!-- まとめて実行する画面だけ。全部決まったら出す主役のボタン -->
+</main>
+</body>
+</html>

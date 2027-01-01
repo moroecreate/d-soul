@@ -1,0 +1,13 @@
+/* 自社の色を当てる例。D-Soulの部品は変えず、同じ名前の値だけを、kit.cssの後で上書きする。
+   色は架空の会社の物。替えたら、対比(COL-1、COL-2)を暗い地と明るい地の両方で測り直す */
+:root, :root[data-theme=dark] {
+  --g0: #0C110F; --g1: #141B18; --g2: #1C2521; --g3: #2A3731;
+  --ink: #DDE6E1; --sub: #A7B5AE; --edge: #788A81; --hair: #2A3831;
+  --acc: #7FE0B0; --on-acc: #06170F; --main: #7FE0B0; --on-main: #06170F;
+  --r: 20px;
+}
+:root[data-theme=light] {
+  --g0: #E8EEEA; --g1: #F5F8F6; --g2: #FFFFFF; --g3: #D3E0D9;
+  --ink: #1C2823; --sub: #47564F; --edge: #5E7167; --hair: #CCD8D1;
+  --acc: #0B6644; --on-acc: #FFFFFF; --main: #0B4D35; --on-main: #F4FBF7;
+}

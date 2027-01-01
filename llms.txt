@@ -1,0 +1,18 @@
+# D-Soul
+
+> 人間工学と認知科学の研究、規格をもとにした、日本語の画面のためのデザインの決まりと部品。画面を作る頼みなら、下の1枚だけで足りる。
+
+## 画面を作る
+
+- [チャットに渡す1枚](https://raw.githubusercontent.com/moroecreate/d-soul/main/chat/d-soul-chat.md): これ1つで完結。決まり、部品のCSS、仕様を決める式が全部入っている。終わりまで読む
+- [AIが最初に読むページ](https://raw.githubusercontent.com/moroecreate/d-soul/main/AGENTS.md): ファイルを置けるAI向け。置く場所と、読む順番
+
+## 使う条件
+
+- [分け方](https://raw.githubusercontent.com/moroecreate/d-soul/main/THIRD_PARTY.md): コードはMIT、文章はCC BY 4.0
+
+## Optional
+
+- [決まりの全文](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/rules.md): 決まり86件の値、使わない所、根拠の強さ
+- [出典](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/sources.md): 元の資料164件
+- [人間工学とのつながり](https://raw.githubusercontent.com/moroecreate/d-soul/main/docs/ergonomics.md): 目、手、記憶、注意と、決まりのつながり
