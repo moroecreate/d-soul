@@ -64,6 +64,7 @@ def frame_css():
     o.append(rows('phone'))
     o.append('@media (min-width:641px){.frame{gap:24px;padding:24px}\n' + rows('tablet') + '\n}')
     o.append('@media (min-width:1008px){.frame{gap:24px 32px;padding:28px 32px}\n' + rows('desktop') + '\n}')
+    o.append('/* F09で対等な2つを比べる時。<main> に data-even を付け、先頭に head を足す。幅は5対5。data-other は、狭い画面だけに出す「もう片方の値」 */\n.frame[data-frame=F09][data-even]{grid-template:"head" auto "before" auto "after" auto "act" auto / minmax(0,1fr)}[data-other]{display:block}@media (min-width:641px){.frame[data-frame=F09][data-even]{grid-template:"head head" auto "before after" auto "act act" auto / minmax(0,1fr) minmax(0,1fr)}[data-other]{display:none}}.frame[data-even] ins{text-decoration-color:var(--sub)}')
     o.append('.frame[data-frame=F03]{place-content:center}.frame[data-frame=F11] [data-slot=work]{padding-inline:0}\n/* F10: まとめて実行するボタンは、いつも画面の下に残る。広い画面では題も残る */\n.frame[data-frame=F10]>[data-slot=act]{position:sticky;bottom:12px;z-index:2;align-self:end}@media (min-width:1008px){.frame[data-frame=F10]>[data-slot=head]{position:sticky;top:28px;align-self:start}}')
     return '\n'.join(o)
 

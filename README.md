@@ -122,6 +122,8 @@ Dは、Design、Destiny、Dual、Desire、DigitalのDです。
 1. **作業中の製品のフォルダへ、ファイルを置ける:** [AGENTS.md](https://raw.githubusercontent.com/moroecreate/d-soul/main/AGENTS.md) の道A。`d-soul` フォルダを置き、`SKILL.md` から始める
 2. **チャットで、住所を開ける:** この1枚を、原文のまま終わりまで読む。ほかは要らない
    https://raw.githubusercontent.com/moroecreate/d-soul/main/chat/d-soul-chat.md
+   要約して返す道具しか無ければ、章ごとに「番号と値を落とさず、1件1行で教えて」と聞き、CSSだけはここから取る
+   https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/kit.css
 3. **このページしか読めない:** 下の最小の決まりで作る。報告に「D-Soulの最小の決まりだけで作った」と書く
 
 ### 最小の決まり
@@ -140,7 +142,7 @@ Dは、Design、Destiny、Dual、Desire、DigitalのDです。
 | 同じ操作を繰り返す | F06 下に主役を置く | 押す所を、親指の届く下に大きく置く。 |
 | 文章と予定を読む | F07 左の軸を1本通す | 全部の文字の左端を、1本の縦線にそろえる。 |
 | 順に進める | F08 順番を背骨にする | 順番を1本の線にし、いまの段だけを開く。 |
-| 比べる | F09 2つに割って比べる | 2つに割り、決めたい方を広くする。 |
+| 比べる | F09 2つに割って比べる | 2つに割り、決めたい方を広くする。対等なら半分ずつ。 |
 | 並ぶ件を1つずつ処理する | F10 1行だけ開く | 詰めた一覧の中で、1行だけを大きく開く。 |
 | 行き来して続ける | F11 横の一覧と作業面 | 一覧は残る。選んだ名前が、作業面の題になる。 |
 | 命じる | F12 命令を打つ入口 | 場所を覚えなくても、打てば届く。 |

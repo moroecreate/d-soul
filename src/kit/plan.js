@@ -8,6 +8,7 @@ function uiPlan(c = {}) {
   const theme = a.light === "outdoor" ? "light" : a.light === "dark" || expert ? "dark" : "端末の設定に従う";
   const adds = [...new Set([...(f.id === "F16" ? [] : a.adds)])].filter(x => ADDS.some(y => y.id === x)).sort().slice(0, 2);
   const note = [];
+  if (f.id === "F09") note.push("対等な2つ(見積もり、商品、案)を比べる時は、<main>にdata-evenを付け、先頭のheadに題を置く。幅は5対5、並びは頼みに出た順。ボタンは「Aにする」「Bにする」を、同じ順と大きさで");
   if (!a.goal) note.push("終えることを1文で書く(FRM-1)");
   if (!expert && /慣れた人/.test(f.who)) note.push(f.id + "は慣れた人向け。初めて開いた時の説明を1行残すか、別の骨格にする");
   if (a.risk === "high" && f.id !== "F03") note.push("取り消せない操作は、骨格を替えずに、最後に1回だけ <dialog> で確かめる。中身は何が起きるか1文、事実3つまで、同じ大きさの2つのボタン(TCH-9)" + (f.id === "F10" || f.id === "F06" || f.id === "F15" ? "。5件以上続く時は1件ごとに聞かず、先に全部を決め、まとめて1回で実行する" : ""));
