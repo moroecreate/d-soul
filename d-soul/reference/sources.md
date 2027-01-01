@@ -168,8 +168,8 @@
   decision: "半数しか気づかない値なので、2px線の値を約2倍にして初期値にした。"
   src: [R153]
 - id: MAT-1
-  why: "Appleの公式の指針は、ガラスを操作の層に使い、中身の層に使わず、控えめにするよう勧めている。重ねないことは、同社の開発者向け動画の勧め。枚数を比べた研究は、集めた範囲には無い。"
-  decision: "透ける面は、後ろ次第で字が読めなくなる。MAT-2の計算で一番きびしい地を測れるようにしたので、条件つきで使うことにした。"
+  why: "Appleの公式の指針は、ガラスを操作の層に使い、中身の層に使わず、控えめにするよう勧めている。重ねないことは、同社の開発者向け動画の勧め。公式の指針は、字が多い部品にはぼかす方、写真や映像の上にはよく透ける方を使い分け、後ろが明るい時は35%の暗い層を考えるよう勧めている。枚数を比べた研究は、集めた範囲には無い。"
+  decision: "透ける面は、後ろ次第で字が読めなくなる。MAT-2の計算で一番きびしい地を測れるようにしたので、条件つきで使うことにした。暗い層は35%に固定せず、写真の明るさを測り、字が4.5:1を超える所まで濃くする。"
   src: [S-APG]
 - id: MAT-2
   why: "規格の4.5:1を、後ろが分からない面に当てはめた。濃さ51%より薄いと、補足の字が4.5:1を割る。明るさの上限を外すと、濃さは73%要る(どちらも計算)。"
@@ -402,7 +402,7 @@
 | S-3.3.1 | 規格・公式指針  | WCAG 2.2 達成基準3.3.1 エラーの特定(A) | 公式ページ | https://www.w3.org/TR/WCAG22/ |
 | S-3.3.2 | 規格・公式指針  | WCAG 2.2 達成基準3.3.2 ラベル又は説明(A) | 公式ページ | https://www.w3.org/TR/WCAG22/ |
 | S-AND | 規格・公式指針  | Android ユーザー補助ヘルプ。タッチ領域48×48dp、間隔8dp以上 | 公式ページ | https://support.google.com/accessibility/android/answer/7101858 |
-| S-APG | 規格・公式指針  | Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/materials.md |
+| S-APG | 規格・公式指針  | Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う。字が多い部品はぼかす方、写真の上はよく透ける方 | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/materials.md |
 | S-DADS | 規格・公式指針  | デジタル庁デザインシステム タイポグラフィ。16px標準、14px未満は不可、行の高さ1.5以上 | 公式ページ | https://design.digital.go.jp/dads/foundations/typography/ |
 | S-HIG | 規格・公式指針  | Apple Human Interface Guidelines:Buttons。44×44pt以上、目立つボタンは1画面に1〜2個 | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/buttons |
 | S-MHLW | 規格・公式指針  | 厚生労働省 情報機器作業における労働衛生管理のためのガイドライン。字の高さおおむね3mm以上、視距離おおむね40cm以上 | 公式ページ | https://www.mhlw.go.jp/content/000539604.pdf |

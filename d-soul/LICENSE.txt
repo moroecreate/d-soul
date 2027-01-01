@@ -1,4 +1,4 @@
-D-Soul 1.1.0
+D-Soul 1.2.0
 
 1. コード(.js、.css、.html と、.md の中のコード)は、次のMIT License。
 2. 文章と決まり(.md の文と values.json)は、CC BY 4.0。

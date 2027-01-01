@@ -111,7 +111,7 @@ let decided=-1e9; /* 決めた時に decided=performance.now() */
 document.querySelector("main").addEventListener("click",e=>{if(performance.now()-decided<400&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 ```
 
-`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
+`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` と `lens.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
 
 そのまま動くひな形が `starters/F01.html` から `starters/F16.html` にある。文と数を入れ替えて使う。
 
@@ -142,7 +142,8 @@ document.querySelector("main").addEventListener("click",e=>{if(performance.now()
 | 入力 | `<div class="field"><label for="a">指示(必須)</label><input id="a"></div>`。誤りは `aria-invalid="true"` と `<p class="error">直し方</p>` |
 | 進み | `<div class="bar" style="--v:62" role="progressbar" aria-label="表紙の進み" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>` |
 | AIの生成を待つ箱の、縁の光 | `<div data-glow="run" data-v="62"><div class="card">…</div></div>`。使う条件は、下の「生成中の光」 |
-| ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで |
+| ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで。字が多い面は、こちら |
+| 写真の上に浮く、短い言葉のボタン | `<button type="button" class="btn" data-lens>次の写真</button>`。使う条件と包み方は、下の「曲がるガラス」 |
 | 最後の確認 | `<dialog data-dialog="confirm">`。取り消せない操作の前だけ。中は `<h2 tabindex="-1">`、1文、`pairs`、`choice data-danger`。F03の部品を使うが、画面は分けない |
 | 明暗の切り替え | `<button type="button" class="btn" data-theme-btn>明るい地</button>`。下のコードを足す |
 | 表 | `<div class="scroll"><table class="table">` |
@@ -199,6 +200,44 @@ job.dataset.glow="off";   /* 止めた時、失敗した時。すぐ消える */
 - 光が回る間は、回る輪(`data-s="run"`)を一緒に回さない。箱の中には置かず、段の一覧の「今の段」は `<ul data-motion="reduce">` で止める。
 - 動きを減らす設定は `glow.js` が見る。その時は回らず、縁が進みの分だけ染まる。
 - 始め、できた、止めた、失敗したは、読み上げにも伝える(`role="status"`)。
+
+### 曲がるガラス
+
+写真の上に浮くボタンが、後ろの絵を縁で曲げて見せる。押すとふくらんで隣とつながり、放すとゆれて戻る。`lens.js` が動かす。コードは長いので、チャットに渡す1枚には入れていない。使う時だけ、ここから原文のまま取る。
+
+@@RAW@@/@@SLUG@@/lens.js
+
+**次の4つが全部当てはまる時だけ、使ってよい。1つでも外れたら、付けない。迷ったら付けない。**
+
+1. 後ろが、`<img>` の写真か絵。その絵を見る、選ぶ、直すことが、画面の仕事(MAT-5)
+2. 浮かせるのは、次へ送る、気に入った印を付けるなど、短い言葉のボタンが1〜2個。画面のガラスは、ほかと合わせて2枚まで(MAT-1)
+3. 押し間違えても、すぐ戻せる操作
+4. `lens.js` を、1字も変えずに入れられる
+
+| 場面 | 使う物 |
+|---|---|
+| 字が多い面(知らせ、横の一覧、説明、選ぶ札の並び) | `glass`。強くぼかす方 |
+| 後ろが動画、CSSの背景、別のサイトの写真 | `glass`。曲げられない |
+| 後ろが無地、一覧、文章 | ガラスにしない。ふつうの `btn` |
+| 送る、払う、消すなど、取り消せない操作。画面に1つの主役 | 写真の外に置いた、塗りのあるボタン |
+| ガラスの上のガラス | 作らない |
+
+```html
+<div data-lens-scene>
+ <div data-lens-back><img alt="写真の中身" src="photo.jpg"></div>
+ <div data-lens-float>
+  <button type="button" class="btn" data-lens>次の写真</button>
+  <button type="button" class="btn" data-lens aria-pressed="false">お気に入り</button>
+ </div>
+</div>
+```
+
+- 明るい写真では、字の後ろに暗い層が要る。`lens.js` が写真の明るさを測り、字が4.5:1を超える所まで、10〜62%で自動で濃くする(MAT-2)。手で薄くしない。
+- 具合は `:root{--lens-bend:1.25;--lens-width:.8;--lens-flow:1}` で変える。曲がりの強さ0〜2、曲がる縁の幅0.3〜1、液体らしさ0〜2。どれも仮の値で、見た目で決めた。
+- 写真を入れ替えた時は `Lens.recopy()`、動かした時は `Lens.update()`、ボタンを後から足した時は `Lens.scan()` を呼ぶ。`<img>` は、箱いっぱいに広げて切り取る見せ方(`cover`)で描かれる。
+- 替わりは自動で出る。WebGLが使えない、写真を読めない時は、ぼかしの面。透けを減らす設定では、透けない面と枠(MAT-4)。動きを減らす設定では、伸びず、ゆれない(TIM-3)。透けを減らす切り替えを画面の中にも置き、`<html data-glass="solid">` にする。
+- スイッチも付く: `<button type="button" data-lens-switch role="switch" aria-checked="false">通知を出す</button>`。握る間だけ、つまみがガラスになる。切り替わると `change` が届く。すぐ効いて、すぐ戻せる設定だけに使う。スイッチのためだけに `lens.js` を入れない。
+- 検査では、ガラスの縁の光を枠と数えないので、`SHP-1` の注意が出る。字の対比も、後ろの写真までは測れない。縁と字が見えることを人が見て、残した理由を報告に書く。
 
 ## 5. 手がかりの仕分け
 

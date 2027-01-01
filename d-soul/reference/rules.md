@@ -475,12 +475,13 @@
   title: "ガラスは操作だけ。2枚まで、重ねない"
   level: SHOULD
   evidence: X
-  do: "透ける面は、中身の上に浮く操作だけに使う。中身は不透明にし、ガラスの上にガラスを置かない。"
-  values: [{name: "1画面のガラス", value: "2枚まで", basis: init}, {name: "重ねる枚数", value: "0", basis: reference}]
+  do: "透ける面は、中身の上に浮く操作だけに使う。中身は不透明にし、ガラスの上にガラスを置かない。字が多い面は、強くぼかす。写真の上の短いボタンだけを、よく透けるガラスにし、写真が明るければ暗い層を敷く。"
+  values: [{name: "1画面のガラス", value: "2枚まで", basis: init}, {name: "重ねる枚数", value: "0", basis: reference}, {name: "字が多い面", value: "強いぼかし", basis: reference}, {name: "写真の上のガラスに敷く、暗い層", value: "10〜62%(写真の明るさで決める)", basis: calc}]
   use_when: "中身を止めずに操作したい画面"
   not_when: "ガラスの下の字も読ませたい画面"
   pass_if: "ガラスが2枚以内で、入れ子が0"
   check: auto
+  part: lens.js
 - id: MAT-2
   title: "透ける面の字は、一番きびしい地で測る"
   level: MUST

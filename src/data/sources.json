@@ -163,7 +163,7 @@
  "S-APG": {
   "who": "規格・公式指針",
   "year": "",
-  "title": "Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う",
+  "title": "Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う。字が多い部品はぼかす方、写真の上はよく透ける方",
   "read": "公式ページ",
   "url": "https://developer.apple.com/design/human-interface-guidelines/materials.md"
  },

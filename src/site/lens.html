@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- @@NAME@@ @@VERSION@@ 曲がるガラスの見本。MIT License, Copyright (c) @@YEAR@@ @@HOLDER@@。
+     このファイルは src/build.py が作る。直す時は src/site/lens.html と src/kit/lens.js を直す。 -->
+<html lang="ja" data-audience="expert" data-device="phone" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曲がるガラス | @@NAME@@</title>
+<meta name="description" content="写真の上に浮くボタンが、後ろの絵を縁で曲げて見せる。@@NAME@@の部品の見本。">
+<style>{{KIT}}</style>
+<style>
+.pg{max-width:1200px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.pg>*,.ctl>*,.use>*{min-width:0}
+.hd{display:grid;gap:8px}.hd p{word-break:auto-phrase}
+.stage{position:relative;overflow:hidden;height:clamp(300px,50svh,560px);margin-inline:-16px;container-type:inline-size;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;background:#0A1016}
+.stage.drag{cursor:grabbing}.stage:focus-visible{outline-offset:-6px}
+.strip{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
+.strip img{display:block;flex:none;height:100%;width:auto;min-width:100cqw;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.float{position:absolute;left:16px;right:16px;bottom:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;pointer-events:none}
+.gb{pointer-events:auto;flex:1 1 130px;max-width:184px;min-height:56px;border-radius:28px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem/1.25 var(--f);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gb[aria-pressed=true] svg{fill:currentColor}
+.gb:focus-visible{outline-color:#F3F8FC}
+.ctl{display:grid;gap:16px;align-content:start}.ctl h2,.use h2{font-size:1rem}
+.sws .row{width:100%;min-height:56px;padding:6px 0;border:0;line-height:1.4}.sws .row:first-child{border-top:0}.sws .row+.row::before{content:"";position:absolute;left:0;right:0;top:-5px;border-top:1px solid var(--hair)}.sws .row{position:relative}.row>span:first-child{word-break:auto-phrase}
+.sws{gap:9px;padding:10px 24px 10px 20px;--lens-ground:var(--g1)}
+.tune{gap:20px}.tn{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.tn label{font-weight:600}.tn output{font-variant-numeric:tabular-nums}.ln{grid-column:1/-1;display:flex;align-items:center;gap:12px}.ln .btn{flex:none;padding:8px 12px}
+.ln input{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;margin:0;border:0 solid var(--edge);background:transparent;cursor:pointer;touch-action:pan-y}
+.ln input::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid var(--edge);background:linear-gradient(90deg,var(--acc) calc(var(--v,50)*1%),var(--g3) 0)}.ln input::-moz-range-track{height:8px;border-radius:4px;border:1px solid var(--edge);background:var(--g3)}.ln input::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
+.ln input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--main);border:3px solid var(--g1);box-shadow:0 0 0 2px var(--edge)}.ln input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--main);border:3px solid var(--g1);box-shadow:0 0 0 2px var(--edge)}
+.ln input:disabled{opacity:.45;cursor:default}
+.own{display:grid;gap:8px;justify-items:start}
+.use{display:grid;gap:12px;align-content:start}.use ol{display:grid}.use li{padding:12px 0;border-top:1px solid var(--hair)}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:1rem;line-height:1.6}code{color:var(--acc);overflow-wrap:anywhere}.use .ex{display:block;color:var(--ink);margin-top:4px}
+pre{margin:0;padding:16px;border-radius:16px;background:var(--g1);white-space:pre-wrap;overflow-wrap:anywhere}
+summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--edge);border-radius:999px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:var(--g3)}details[open] summary{margin-bottom:12px}
+.note{display:grid;gap:12px;max-width:35em;align-content:start}
+@media (min-width:1008px){.pg{padding:48px 40px 80px;grid-template-columns:minmax(0,1fr) 360px;gap:32px 64px}.hd,.stage{grid-column:1/-1}h1{font-size:2rem}.stage{margin-inline:0;border-radius:var(--r)}.float{bottom:28px}.ctl{grid-column:2;grid-row:3}.use{grid-column:1;grid-row:3}}
+</style>
+</head>
+<body>
+<main class="pg">
+ <header class="hd"><h1>曲がるガラス</h1><p>絵は横に動く。ボタンは、押したまま横へ引っぱれる。</p></header>
+ <section class="stage" id="stage" data-lens-scene tabindex="0" role="group" aria-label="見本の絵。左右の矢印キーでも動く">
+  <div class="strip" id="strip" data-lens-back><img alt="" src="{{NIGHT}}"><img alt="" src="{{SEA}}"></div>
+  <div class="float">
+   <button type="button" class="gb" data-lens id="next" data-priority="main" data-action="next" data-icon="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>次の絵</span></button>
+   <button type="button" class="gb" data-lens id="fav" aria-pressed="false" data-action="fav" data-icon="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></svg><span>お気に入り</span></button>
+  </div>
+ </section>
+ <section class="ctl" aria-label="見本を変える">
+  <div class="card tune" role="group" aria-label="ガラスの具合">
+   <div class="tn"><label for="bend">曲がりの強さ</label><output id="bend-v" for="bend">125%</output>
+    <div class="ln"><button type="button" class="btn" data-step="-1" data-for="bend" aria-describedby="tsay" aria-label="曲がりを弱くする">弱く</button><input type="range" id="bend" aria-describedby="tsay" min="0" max="200" step="5" value="125"><button type="button" class="btn" data-step="1" data-for="bend" aria-describedby="tsay" aria-label="曲がりを強くする">強く</button></div></div>
+   <div class="tn"><label for="wide">曲がる縁の幅</label><output id="wide-v" for="wide">80%</output>
+    <div class="ln"><button type="button" class="btn" data-step="-1" data-for="wide" aria-describedby="tsay" aria-label="縁の幅を細くする">細く</button><input type="range" id="wide" aria-describedby="tsay" min="30" max="100" step="5" value="80"><button type="button" class="btn" data-step="1" data-for="wide" aria-describedby="tsay" aria-label="縁の幅を太くする">太く</button></div></div>
+   <div class="tn"><label for="flow">液体らしさ</label><output id="flow-v" for="flow">100%</output>
+    <div class="ln"><button type="button" class="btn" data-step="-1" data-for="flow" aria-describedby="tsay" aria-label="液体らしさを弱くする">弱く</button><input type="range" id="flow" aria-describedby="tsay" min="0" max="200" step="5" value="100"><button type="button" class="btn" data-step="1" data-for="flow" aria-describedby="tsay" aria-label="液体らしさを強くする">強く</button></div></div>
+   <div class="acts"><button type="button" class="btn" id="reset" aria-describedby="tsay">最初に戻す</button><button type="button" class="btn" id="vcopy" aria-describedby="tsay">値を写す</button></div>
+   <p class="sub" id="tsay" hidden>透けを減らす間は、ガラスにならない。</p>
+  </div>
+  <div class="card sws">
+   <button type="button" class="row" id="s-hold" data-lens-switch role="switch" aria-checked="false"><span>つまみをガラスのままにする</span></button>
+   <button type="button" class="row" id="s-solid" data-lens-switch role="switch" aria-checked="false"><span>透けを減らす</span></button>
+   <button type="button" class="row" id="s-calm" data-lens-switch role="switch" aria-checked="false"><span>動きを減らす</span></button>
+   <button type="button" class="row" id="s-light" data-lens-switch role="switch" aria-checked="false"><span>明るい地</span></button>
+  </div>
+  <div class="own"><button type="button" class="btn" id="own">自分の写真で見る</button><p class="sub" id="ownsay">写真は端末の外へ出ない。</p><input type="file" id="file" accept="image/*" hidden></div>
+ </section>
+ <section class="use">
+  <h2>自分の画面に足す</h2>
+  <ol>
+   <li>コードを写して、HTMLの <code>&lt;/body&gt;</code> の前に貼る。</li>
+   <li>絵とボタンを、同じ箱に入れる。<code class="ex">&lt;div data-lens-scene&gt;<br>&nbsp;&lt;div data-lens-back&gt;&lt;img src="photo.jpg" alt="写真の中身"&gt;&lt;/div&gt;<br>&nbsp;&lt;div data-lens-float&gt;&lt;button type="button" data-lens&gt;次の絵&lt;/button&gt;&lt;/div&gt;<br>&lt;/div&gt;</code></li>
+   <li>スイッチは1行で置く。<code class="ex">&lt;button data-lens-switch role="switch" aria-checked="false"&gt;通知を出す&lt;/button&gt;</code></li>
+   <li>具合を変える時は、値を書く。上で選んだ値は、写すコードにも入る。<code class="ex">:root{<span class="vals">--lens-bend:1.25;--lens-width:0.8;--lens-flow:1</span>}</code></li>
+   <li>絵を自分で動かした時は <code>Lens.update()</code>。絵を替えた時は <code>Lens.recopy()</code>。</li>
+  </ol>
+  <div class="note"><p>付けるのは、写真の上の短い言葉のボタンだけ。1画面に2つまで。字が多い面は、強くぼかす方のガラスにする。</p><p>AIに頼む時は、<a href="@@REPO@@">@@NAME@@のURL</a>を渡す。付ける条件も、AIがそこで読む。</p><p>字の後ろは、写真が明るいほど自動で暗くなる。はじめの強さ、幅、液体らしさは仮の値。絵は計算で描いた物。</p><p>iPhoneは1台で見た。Windowsの実機、読み上げ、人の感じ方は、まだ確かめていない。</p></div>
+  <div class="acts"><button type="button" class="btn" id="copy">コードを写す</button></div>
+  <details><summary>コードを見る</summary><pre id="code">{{CODE}}</pre></details>
+ </section>
+ <p class="vh" role="status" id="live"></p>
+</main>
+<script>
+{{LENS}}</script>
+<script>
+{
+const $=s=>document.querySelector(s),R=document.documentElement,stage=$("#stage"),strip=$("#strip");
+const say=x=>{$("#live").textContent=x},calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||R.dataset.motion==="reduce";
+let x=0,at=0,raf=0,from=null,x0=0;
+const FOC=[.3,.3,.5],NAME=["夜の街","浅い海","自分の写真"];
+const put=v=>{x=Math.min(0,Math.max(stage.clientWidth-strip.offsetWidth,v));strip.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;Lens.update()};
+const glide=(to,ms=900)=>{cancelAnimationFrame(raf);if(calm())return put(to);const a=x,t0=performance.now(),f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?4*p**3:1-(2-2*p)**3/2;put(a+(to-a)*e);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const spot=i=>{const m=strip.children[i];return stage.clientWidth/2-(m.offsetLeft+Math.max(stage.clientWidth/2,Math.min(m.offsetWidth-stage.clientWidth/2,m.offsetWidth*FOC[i])))};
+const go=i=>{at=i;glide(spot(i));say(NAME[i])};
+$("#next").onclick=()=>go((at+1)%strip.children.length);
+$("#fav").onclick=e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")};
+const near=()=>{const c=stage.clientWidth/2-x;at=Math.max(0,[...strip.children].findLastIndex(m=>m.offsetLeft<=c))};
+stage.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.button)return;cancelAnimationFrame(raf);from=e.clientX;x0=x;stage.classList.add("drag");try{stage.setPointerCapture(e.pointerId)}catch{}});
+stage.addEventListener("pointermove",e=>{if(from!==null)put(x0+e.clientX-from)});
+for(const n of["pointerup","pointercancel"])stage.addEventListener(n,()=>{if(from===null)return;from=null;stage.classList.remove("drag");near()});
+stage.addEventListener("keydown",e=>{if(e.target!==stage)return;const d={ArrowLeft:120,ArrowRight:-120}[e.key];if(d){e.preventDefault();glide(x+d,200);setTimeout(near,220)}});
+const sw=(id,f)=>$(id).addEventListener("change",e=>f(e.currentTarget.getAttribute("aria-checked")==="true"));
+let tid=0;const A=$("#bend"),B=$("#wide"),C=$("#flow");
+const vals=()=>`--lens-bend:${+A.value/100};--lens-width:${+B.value/100};--lens-flow:${+C.value/100}`;
+const tune=()=>{for(const i of[A,B,C]){i.style.setProperty("--v",(i.value-i.min)/(i.max-i.min)*100);$("#"+i.id+"-v").textContent=i.value+"%"}R.style.setProperty("--lens-bend",A.value/100);R.style.setProperty("--lens-width",B.value/100);R.style.setProperty("--lens-flow",C.value/100);for(const e of document.querySelectorAll(".vals"))e.textContent=vals();if(!tid)tid=requestAnimationFrame(()=>{tid=0;Lens.tune()})};
+for(const i of[A,B,C])i.addEventListener("input",tune);
+for(const b of document.querySelectorAll("[data-step]"))b.onclick=()=>{const i=$("#"+b.dataset.for);b.dataset.step>0?i.stepUp():i.stepDown();tune()};
+$("#reset").onclick=()=>{for(const i of[A,B,C])i.value=i.defaultValue;tune()};
+const clear=()=>{const flat=stage.classList.contains("lens-flat"),s=flat||R.dataset.glass==="solid"||matchMedia("(prefers-reduced-transparency:reduce)").matches;$("#tsay").textContent=flat?"この画面ではガラスを描けない。ぼかしに替えた。":"透けを減らす間は、ガラスにならない。";for(const e of document.querySelectorAll(".tune button,.tune input"))e.disabled=s;$("#tsay").hidden=!s};
+matchMedia("(prefers-reduced-transparency:reduce)").addEventListener("change",clear);
+sw("#s-hold",on=>{for(const b of document.querySelectorAll("[data-lens-switch]"))b.dataset.hold=on?"on":"off"});
+sw("#s-solid",on=>{if(on)R.dataset.glass="solid";else delete R.dataset.glass;clear()});
+sw("#s-calm",on=>{if(on)R.dataset.motion="reduce";else delete R.dataset.motion});
+sw("#s-light",on=>{R.dataset.theme=on?"light":"dark"});
+$("#own").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const o=$("#ownsay"),u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const z=Math.min(1,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=i.naturalWidth*z;c.height=i.naturalHeight*z;c.getContext("2d").drawImage(i,0,0,c.width,c.height);const n=new Image;n.alt="";n.src=c.toDataURL("image/jpeg",.85);await n.decode();if(strip.children[2])strip.children[2].remove();strip.append(n);Lens.recopy();go(2);o.textContent="3枚目に入れた。写真は端末の外へ出ない。"}catch{o.textContent="この写真は開けなかった。JPEGかPNGで試してください。"}URL.revokeObjectURL(u)};
+const write=async(b,t,el)=>{const was=b.dataset.was??=b.textContent;let ok=1;try{await navigator.clipboard.writeText(t)}catch{const d=el.closest("details");if(d)d.open=true;getSelection().selectAllChildren(el);try{ok=document.execCommand("copy")}catch{ok=0}}b.textContent=ok?"写した":"選んだ所を写してください";say(b.textContent);setTimeout(()=>{b.textContent=was},2000)};
+$("#copy").onclick=e=>write(e.currentTarget,$("#code").textContent,$("#code"));
+$("#vcopy").onclick=e=>write(e.currentTarget,vals(),$(".use .vals"));
+tune();clear();new MutationObserver(clear).observe(stage,{attributes:true,attributeFilter:["class"]});
+new ResizeObserver(()=>{cancelAnimationFrame(raf);put(spot(at))}).observe(stage);
+for(const i of strip.children)if(!i.complete)i.addEventListener("load",()=>put(spot(at)),{once:true});put(spot(0));
+}
+</script>
+</body>
+</html>
