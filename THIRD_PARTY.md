@@ -5,7 +5,7 @@
 | 分け方 | 場所 | 条件 |
 |---|---|---|
 | コード | `.js`、`.css`、`.py`、`.html` の組み方、ひな形、例 | [MIT](LICENSE) |
-| 文章 | `.md` の文、`values.json` と `src/data/` の決まりと説明、触れる指針の中の文、画像 | [CC BY 4.0](LICENSE-docs.md) |
+| 文章 | `.md` の文、`values.json` と `src/data/` の決まりと説明、触れる指針の中の文、画像、紹介ムービーの映像と音 | [CC BY 4.0](LICENSE-docs.md) |
 | 字体 | `src/fonts/` と、`docs/index.html` に埋め込んだ字体 | SIL Open Font License 1.1 |
 
 権利者は、もろえです(字体を除く)。`.md` の中のコードは、コードとして扱います。1つのファイルに両方が入る物は、中身ごとに当てはめてください。
@@ -15,6 +15,8 @@
 **Murecho** Copyright 2021 The Murecho Project Authors (https://github.com/positype/Murecho-Project)
 
 SIL Open Font License 1.1で使っています。条件の全文は [`src/fonts/OFL.txt`](src/fonts/OFL.txt)。使う字だけを抜いた版を `docs/index.html` に入れました。字体だけを売ることはできません。部品の `kit.css` は字体を含まず、端末の字体を使います。
+
+紹介ムービーの字は、MurechoとJetBrains Monoです。どちらもSIL Open Font License 1.1。映像の中に絵として写っているだけで、字体のファイルは入っていません。
 
 ## 参考にした公開の指針と規格
 
@@ -34,7 +36,7 @@ Apple、Google、Android、Material Design、Microsoft、Windows、そのほか�
 
 ## 絵と印
 
-画面の中の印、光の波、見本の絵は、コードで描いた自作です。ほかのアイコン集から写した物はありません。写真と、ほかの製品の画面は入れていません。
+画面の中の印、光の波、見本の絵は、コードで描いた自作です。ほかのアイコン集から写した物はありません。写真と、ほかの製品の画面は入れていません。紹介ムービーの映像、音楽、効果音も自作です。映像の中の画面は、ムービーのために描いた絵で、実在の製品ではありません。
 
 ## 作り方について
 

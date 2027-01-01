@@ -13,8 +13,11 @@ Codex、Claude Code、Grok Build、Muse Codeなどで、製品の中を直して
 1. `d-soul` フォルダが手元に無ければ、作業場所の外の一時の場所へ取り込む
 
    ```sh
-   git clone --depth 1 https://github.com/moroecreate/d-soul <一時の場所>
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/moroecreate/d-soul <一時の場所>
+   git -C <一時の場所> sparse-checkout set d-soul
    ```
+
+   画像と映像を除き、要る所だけを取る命令。動かない時は、`git clone --depth 1 https://github.com/moroecreate/d-soul <一時の場所>` で全部を取る
 
 2. その中の `d-soul` フォルダだけを、作業中の製品へ写す。写す前に、どこへ置くかを、頼んだ人に1行で伝える。リポジトリ全体は写さない
 
@@ -52,7 +55,7 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/kit.css
 
 - 読めていないファイルを、読んだと書かない。どの道で作ったかを、報告に1行で書く
 - その製品に、もうデザインの決まりがあれば、そちらを残し、ぶつかった所を報告する
-- 読まなくてよい物: `src/`(作る元)、`docs/index.html`(人が触るページ)、`d-soul/values.json`(機械用)。`examples/` は、できあがりを見たい時だけ
+- 読まなくてよい物: `src/`(作る元)、`docs/index.html`(人が触るページ)、`docs/images/` と `docs/d-soul-film.mp4`(人が見る絵と映像)、`d-soul/values.json`(機械用)。`examples/` は、できあがりを見たい時だけ
 
 ## このリポジトリそのものを直す頼みの時
 

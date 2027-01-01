@@ -36,6 +36,10 @@ https://github.com/moroecreate/d-soul
 
 どの決まりが、どの研究や規格から来たのか。[人間工学と、決まりのつながり](docs/ergonomics.md) で、元の資料までたどれます。
 
+<p align="center"><a href="docs/d-soul-film.mp4"><img src="docs/images/film.jpg" width="100%" alt="紹介ムービーの1場面。光の点の波の上に「for All」の字と、再生の印"></a></p>
+
+<p align="center"><sub>72秒の紹介ムービー。音が出て、速く切り替わる場面があります。絵を押し、開いたページの「View raw」で保存して見られます。</sub></p>
+
 ## どこから始めますか
 
 | あなたは | 最初にする事 | かかる手数 |
@@ -95,7 +99,7 @@ uiPlan({ audience: "expert", device: "phone", posture: "one_hand", risk: "high",
 | [`chat/`](chat/) | ファイルを置けないチャットに渡す1枚 |
 | [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt) | URLを渡されたAIが、最初に読むページ |
 | [`examples/`](examples/) | 最初の1枚、AIが作った18件の返事の画面、自社の色を当てた画面 |
-| [`docs/`](docs/) | 触れる指針と、3つの始め方、人間工学とのつながり、確かめた範囲 |
+| [`docs/`](docs/) | 触れる指針と、3つの始め方、人間工学とのつながり、確かめた範囲、紹介ムービー |
 | [`src/`](src/) | 上の全部を作る元。`python3 src/build.py` で作り直せる |
 
 ## 使ってよい条件
