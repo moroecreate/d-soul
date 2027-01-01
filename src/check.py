@@ -54,6 +54,9 @@ for f in files:
 # 住所、権利者、AIの入口
 raw = prj['repo'].replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/' + prj['branch']
 for f in ('README.md', 'AGENTS.md', 'llms.txt', 'docs/beginner.md', 'docs/pro.md', prj['slug'] + '/SKILL.md', f"chat/{prj['slug']}-chat.md"):
+    for u in re.findall(r'https://[\w-]+\.github\.io/[^\s)`"]+', texts[f]):
+        ok(u.startswith(prj['site'] + '/'), f'{f} の住所 {u} が project.json と同じ')
+        ok(os.path.exists(os.path.join(ROOT, 'docs', u[len(prj['site']) + 1:] or 'index.html')), f'{f} の {u} に当たるファイルがある')
     for u in re.findall(r'https://(?:raw\.githubusercontent|github)\.com/[^\s)`]+', texts[f]):
         ok(u.startswith((prj['repo'], raw)), f'{f} の住所 {u} が project.json と同じ')
         if u.startswith(raw + '/'):

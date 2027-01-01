@@ -36,9 +36,9 @@ https://github.com/moroecreate/d-soul
 
 どの決まりが、どの研究や規格から来たのか。[人間工学と、決まりのつながり](docs/ergonomics.md) で、元の資料までたどれます。
 
-<p align="center"><a href="docs/d-soul-film.mp4"><img src="docs/images/film.jpg" width="100%" alt="紹介ムービーの1場面。光の点の波の上に「for All」の字と、再生の印"></a></p>
+<p align="center"><a href="https://moroecreate.github.io/d-soul/d-soul-film.mp4"><img src="docs/images/film.jpg" width="100%" alt="紹介ムービーの1場面。光の点の波の上に「for All」の字と、再生の印"></a></p>
 
-<p align="center"><sub>72秒の紹介ムービー。音が出て、速く切り替わる場面があります。絵を押し、開いたページの「View raw」で保存して見られます。</sub></p>
+<p align="center"><sub>72秒の紹介ムービー。音が出て、速く切り替わる場面があります。</sub></p>
 
 ## どこから始めますか
 
@@ -48,7 +48,7 @@ https://github.com/moroecreate/d-soul
 | **個人のプロ**<br>自分の製品や、客先の画面を作る | [いつもの開発用AIに入れる](docs/pro.md) | URLを渡す、頼む、測る |
 | **チームと企業**<br>画面の質をそろえたい、今の決まりと合わせたい | [1画面だけで試して、自社の色と決まりをつなぐ](docs/team.md) | 1画面、2週間の試し方つき |
 
-先に眺めたい人は、「Code」→「Download ZIP」で保存し、`docs/index.html` をブラウザで開いてください。24の型が、全部その場で動きます。スマホの幅とパソコンの幅で、並びが変わります。
+先に眺めたい人は、[触れる指針](https://moroecreate.github.io/d-soul/) を開いてください。24の型が、全部その場で動きます。スマホの幅とパソコンの幅で、並びが変わります。
 
 ## 手に入る物
 

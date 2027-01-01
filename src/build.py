@@ -239,6 +239,7 @@ def outside(path):
     """手で書くページの中の、住所と権利者の名前と、READMEの「AIへ」だけを入れ替える"""
     t = open(os.path.join(ROOT, path), encoding='utf-8').read()
     t = re.sub(r'https://github\.com/[\w.-]+/' + SLUG + r'(?![\w-])', REPO, t)
+    t = re.sub(r'https://[\w-]+\.github\.io/' + SLUG + r'(?=/)', PRJ['site'], t)
     t = re.sub(r'https://raw\.githubusercontent\.com/[\w.-]+/' + SLUG + r'/[\w.-]+(?=/)', RAW, t)
     t = re.sub(r'Copyright \(c\) \d{4} [^\n<]+', f'Copyright (c) {YEAR} {HOLDER}', t)
     a, z = '<!-- ここから下は src/build.py が作る -->', '<!-- ここまで -->'
