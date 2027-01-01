@@ -5,7 +5,7 @@
 返す物の約束:
 
 1. 先に、仮定した前提、選んだ骨格の番号、終えることの1文を、3行以内で書く
-2. 次に、1枚で動くHTMLを返す。`<style>` に、下の「付け足し2」のCSSを全部入れる。外のファイル、画像、字体は読み込まない
+2. 次に、1枚で動くHTMLを返す。`<style>` に、下の「付け足し2」のCSSを全部入れる。「生成中の光」(4の章)を使う時だけ、「付け足し3」を画面の終わりの `<script>` に入れる。外のファイル、画像、字体は読み込まない
 3. 最後に、外した決まり、自分で決めた事、試していない事を書く。測っていない物を「合格」と書かない
 4. 相手が初めての人なら、返事の初めに、普通の言葉で2〜3行と、次にする事を1つだけ書く。1と3の記録は、その後ろに分けて置く
 
@@ -146,7 +146,7 @@ let decided=-1e9; /* 決めた時に decided=performance.now() */
 document.querySelector("main").addEventListener("click",e=>{if(performance.now()-decided<400&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 ```
 
-`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。
+`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
 
 そのまま動くひな形が `starters/F01.html` から `starters/F16.html` にある。文と数を入れ替えて使う。
 
@@ -176,6 +176,7 @@ document.querySelector("main").addEventListener("click",e=>{if(performance.now()
 | 大きい字 | `<h1 class="say">あと3件</h1>`、数は `<p class="big">68<small>%</small></p>`。5〜8字は `say--long` |
 | 入力 | `<div class="field"><label for="a">指示(必須)</label><input id="a"></div>`。誤りは `aria-invalid="true"` と `<p class="error">直し方</p>` |
 | 進み | `<div class="bar" style="--v:62" role="progressbar" aria-label="表紙の進み" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>` |
+| AIの生成を待つ箱の、縁の光 | `<div data-glow="run" data-v="62"><div class="card">…</div></div>`。使う条件は、下の「生成中の光」 |
 | ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで |
 | 最後の確認 | `<dialog data-dialog="confirm">`。取り消せない操作の前だけ。中は `<h2 tabindex="-1">`、1文、`pairs`、`choice data-danger`。F03の部品を使うが、画面は分けない |
 | 明暗の切り替え | `<button type="button" class="btn" data-theme-btn>明るい地</button>`。下のコードを足す |
@@ -197,6 +198,42 @@ B.onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{loca
 `data-theme` は、仕様に値がある時だけ `<html>` に書く。書かなければ、部品が端末の設定に従う。
 
 `uiPlan()` の `css` は、`kit.css` の下に貼る。使う人と端末に合わせた大きさになる。
+
+### 生成中の光
+
+AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成(MOV-5)。`glow.js` が動かし、色は `kit.css` に合う。
+
+**次の3つが全部当てはまる時は、頼みに無くても付ける。1つでも外れたら、付けない。**
+
+1. AIが文、画像、音声などを作っている途中を見せる
+2. 10秒以上かかる。または、かかる事がある
+3. その画面で待つ仕事が1つで、ほかに動き続ける物が無い(MOV-3)
+
+| 付けない所 | 代わり |
+|---|---|
+| 読み込み、保存、送信、検索、計算 | していることの言葉。10秒を超えたら、経過か `bar` を足す(TIM-2) |
+| 仕事がいくつも並ぶ画面(F14) | 状態の輪。F14の「呼んでいる物だけ光で囲む」は、止まった光の事で、これとは別 |
+| 点の波を自分で作り込んだF16 | 波だけ。波と光は、どちらか1つ |
+| 飾り、選んだ所、主役を目立たせたい所 | 光らせない(MAT-3) |
+
+```html
+<div id="job" data-glow="off"><div class="card"><h2>文を書いています</h2><p class="sub num">0:12 経過</p></div></div>
+```
+
+```js
+const job=document.querySelector("#job");
+job.dataset.glow="run";   /* 作り始めた時 */
+job.dataset.v=62;         /* 進み(0〜100)。分からない時は書かない。同じ長さの光が回る */
+job.dataset.glow="done";  /* できた時。輪が閉じて、1.4秒で消える */
+job.dataset.glow="off";   /* 止めた時、失敗した時。すぐ消える */
+```
+
+- 包むのは1つの箱だけ。F16では `now` の中の `card`。F16の標準はこの光で、点の波は、絵が点から出来上がる見せ方を作り込む時だけ。
+- できた物は、画面を分けずに、同じ箱に出す。閉じる輪が、その物を囲む。
+- 光だけで伝えない。していることを箱の中に字で書き、止めるボタンを同じ画面に置く。進みが分かれば数字と `bar`、分からなければ経過の時間(TIM-2)。分からない進みを、作り物の数字で見せない。
+- 光が回る間は、回る輪(`data-s="run"`)を一緒に回さない。箱の中には置かず、段の一覧の「今の段」は `<ul data-motion="reduce">` で止める。
+- 動きを減らす設定は `glow.js` が見る。その時は回らず、縁が進みの分だけ染まる。
+- 始め、できた、止めた、失敗したは、読み上げにも伝える(`role="status"`)。
 
 ## 5. 手がかりの仕分け
 
@@ -293,7 +330,7 @@ B.onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{loca
 コードを動かせない時は、下の式を読んで、同じ答えを自分で出す。
 
 ```js
-/* D-Soul 1.0.0 仕様を1つに決める。MIT License, Copyright (c) 2027 もろえ */
+/* D-Soul 1.1.0 仕様を1つに決める。MIT License, Copyright (c) 2027 もろえ */
 const FRAMES=[{"id":"F01","name":"大きな文字は1行だけ","job":"知らせる","items":"1つの事実","who":"初めての人にも使える","line":"大きな文字は、1画面に1行だけ。","slots":[["say","大きい1行。4字まで。5〜8字は .say--long"],["act","進むボタン1つ"],["list","残りの一覧。3件まで"]]},{"id":"F02","name":"数字を主役にする","job":"数を確かめる","items":"1つの値と内訳3つまで","who":"初めての人にも使える","line":"数字は1つだけ大きく。単位と内訳は小さく。","slots":[["value","主役の数字1つと、何の数か(割合なら、何の割合か)の1文"],["parts","内訳。3つまで"],["act","進むボタン1つ"]]},{"id":"F03","name":"余白で主役を作る","job":"1つを決める","items":"1つのかたまり","who":"初めての人にも使える","line":"小さく置いて、周りを空ける。","slots":[["box","決めること、事実3つまで、同じ大きさの2つのボタン"]]},{"id":"F04","name":"格子を1点だけ破る","job":"多くの中から1つを見る","items":"同じ物が7〜30","who":"慣れた人向け","line":"そろえた格子の中で、1つだけ大きくする。","slots":[["head","題と、何件あるか"],["grid","同じ升の格子。開いた1つだけ、縦横を広くする"]]},{"id":"F05","name":"線だけで組む","job":"記録を確かめる","items":"名前と値の組が4〜12","who":"初めての人にも使える","line":"太い線1本と細い線で分ける。面は使わない。","slots":[["head","題と、記録の番号"],["records","名前と値の組。線だけで分ける"],["act","ほかの操作"]]},{"id":"F06","name":"下に主役を置く","job":"同じ操作を繰り返す","items":"操作1つと、控え3つまで","who":"初めての人にも使える","line":"押す所を、親指の届く下に大きく置く。","slots":[["now","いま決める1件"],["act","進む、やめる。いつも同じ場所"],["log","済んだ数と、直前の結果"]]},{"id":"F07","name":"左の軸を1本通す","job":"文章と予定を読む","items":"短い見出しと文の組","who":"初めての人にも使える","line":"全部の文字の左端を、1本の縦線にそろえる。","slots":[["head","題と、いまの行の要約"],["axis","時刻は左の軸、文は右。左端をそろえる"],["act","進むボタン1つ"]]},{"id":"F08","name":"順番を背骨にする","job":"順に進める","items":"3〜6段","who":"初めての人にも使える","line":"順番を1本の線にし、いまの段だけを開く。","slots":[["steps","3〜6段。いまの段だけを開く"],["act","次へ、1つ前へ"]]},{"id":"F09","name":"2つに割って比べる","job":"比べる","items":"2つだけ","who":"初めての人にも使える","line":"2つに割り、決めたい方を広くする。対等なら半分ずつ。","slots":[["before","前の版(対等なら、先に頼まれた方)。変わった所に線"],["after","決めたい版。幅6割(対等なら5割)"],["act","使う、使わない(対等なら、Aにする、Bにする)。同じ大きさ"]]},{"id":"F10","name":"1行だけ開く","job":"並ぶ件を1つずつ処理する","items":"5〜30件のうち1件","who":"慣れた人向け","line":"詰めた一覧の中で、1行だけを大きく開く。","slots":[["head","題と、残りの件数"],["queue","行の一覧。1行だけ開き、その中に判断材料と2つのボタン"],["act","まとめて実行する画面だけ。全部決まったら出す主役のボタン"]]},{"id":"F11","name":"横の一覧と作業面","job":"行き来して続ける","items":"3〜50件と、その中身","who":"慣れた人向け。初めての人には一覧に件数を添える","line":"一覧は残る。選んだ名前が、作業面の題になる。","slots":[["list","一覧。行は44px"],["work","選んだ物の中身と、主役のボタン1つ"],["side","数字、履歴、根拠"]]},{"id":"F12","name":"命令を打つ入口","job":"命じる","items":"操作が10を超える道具","who":"慣れた人向け。候補を先に見せるので、初めてでも選べる","line":"場所を覚えなくても、打てば届く。","slots":[["ask","1つの欄"],["hits","候補。6件まで"],["now","いま動いている物"]]},{"id":"F13","name":"暗い作業面","job":"同じ物を見回る","items":"同じ物が8〜40","who":"慣れた人向け","line":"地を暗くし、選んだ所だけ後ろから照らす。","slots":[["head","題と、状態ごとの数"],["map","同じ大きさの升。選んだ升だけ光る"],["detail","選んだ升の中身"]]},{"id":"F14","name":"並んで走る仕事","job":"並ぶ仕事を見張る","items":"同時に動く仕事が2〜12","who":"慣れた人向け","line":"走っている物は細く、呼んでいる物だけ光で囲む。","slots":[["head","動いている数と、呼んでいる数"],["lanes","仕事1つに1行。状態、進み、次の操作"],["detail","呼んでいる仕事の中身"]]},{"id":"F15","name":"提案を受ける・戻す","job":"AIの直しを決める","items":"直しが2つ以上","who":"初めての人にも使える","line":"AIの直しは、理由と並べ、同じ大きさの選択で受ける。","slots":[["body","本文。直しのある所に線"],["fix","いまの直し1つと理由、同じ大きさの2つのボタン"],["rest","残りの直しの一覧"]]},{"id":"F16","name":"生成中の波","job":"待つ","items":"10秒以上の生成1つ","who":"初めての人にも使える。進みの数字と止めるボタンがある","line":"点の明るさだけがうねる。静まるほど、完成が近い。","slots":[["now","いま何をしているかの1文と、進み"],["act","止める。終わったら、次に進むボタン"],["log","終わった段と、残り"]]}],ADDS=[{"id":"A01","name":"ガラスの操作層","job":"中身の上に操作を浮かせる","line":"透けるのは操作だけ。中身は止めずに見せる。"},{"id":"A02","name":"光のグラデーションの面","job":"1つの数を光の量で見せる","line":"光の量が、進み具合を表す。"},{"id":"A03","name":"同心の形","job":"入れ子の面を作る","line":"内側の丸みは、外側の丸みから余白を引く。"},{"id":"A04","name":"形が変わってつながる遷移","job":"押した物を開く","line":"押した札が、そのまま次の画面の主役になる。"},{"id":"A05","name":"浮く道具箱","job":"その場で直させる","line":"道具は、押した所から出て、そこへ戻る。"},{"id":"A06","name":"層の奥行き","job":"理由へ降りる","line":"来た道が、上に重なって残る。"},{"id":"A07","name":"流れる文字","job":"文章ができるそばから見せる","line":"書けた所から、青から白へ乾く。"},{"id":"A08","name":"状態の気配","job":"6つの状態を見分ける","line":"輪の形で、7つの状態が分かる。"}],MUSTS=["SIG-1","SIG-2","CON-1","ICO-1","TYP-5","COL-1","COL-2","COL-3","MAT-2","TCH-1","TCH-6","TCH-7","SHP-1","INF-5","STA-3","MOV-4","TIM-1","EVA-1","EVA-2"];
 /* uiPlan(): 前提から、画面の仕様を1つに決める。同じ答えには、いつも同じ仕様を返す。依存なし */
 function uiPlan(c = {}) {
@@ -314,7 +351,7 @@ function uiPlan(c = {}) {
   if (mm && a.device !== "phone") note.push("端末の1pxが何mmかを測り、押す所の大きさを計算し直す");
   if (senior) note.push("字が大きいので、収まらない時は縮めずに縦へ送らせる");
   return {
-    guide: "D-Soul 1.0.0", goal: a.goal || "(未記入)",
+    guide: "D-Soul 1.1.0", goal: a.goal || "(未記入)",
     html: { lang: "ja", "data-audience": a.audience, "data-device": a.device, "data-posture": a.posture, "data-theme": theme === "端末の設定に従う" ? undefined : theme },
     theme: { initial: theme, switch: "1回で替えられる。次も覚えている" },
     frame: { id: f.id, name: f.name, job: f.job, items: f.items, principle: f.line },
@@ -338,7 +375,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { uiPlan, 
 画面のHTMLの `<style>` に、1字も変えずに全部入れる。
 
 ```css
-/* D-Soul 1.0.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
+/* D-Soul 1.1.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
 :root{color-scheme:dark;
 --g0:#0B0F13;--g1:#131A20;--g2:#1B242C;--g3:#28343F;
 --ink:#DCE4EB;--sub:#A6B3BE;--gsub:#C6D0D9;--edge:#75848F;--hair:#2A353F;
@@ -516,4 +553,69 @@ ins{text-decoration:underline;text-decoration-thickness:3px;text-underline-offse
 @media (prefers-reduced-transparency:reduce){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}}[data-glass=solid] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}
 @media (forced-colors:active){.btn,.rowb,.card,.glass,.open{border:1px solid}.ring{forced-color-adjust:auto}}
 @media print{.glass{position:static}}
+```
+
+## 付け足し3. glow.js
+
+「生成中の光」(4の章)を使う時だけ、画面の終わりの `<script>` に、1字も変えずに入れる。使わない画面には入れない。
+
+```js
+/* D-Soul 1.1.0 生成中の光。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+   AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成
+   1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
+   2. 光らせる箱を1つだけ、data-glow="off" を付けた div で包む。箱の角の丸みに、光が合う
+   3. 始めた時 data-glow="run"、進みは data-v="42"(0〜100。分からない時は書かない)、できた時 "done"、止めた時と失敗した時 "off"。完成の光が消えると、glowend が届く
+   使うのは、AIの生成を10秒以上待つ箱だけ。1画面に1つ。読み込み、保存、送信、飾りには使わない
+   光だけで伝えない。していること、進みの数字、止めるボタンを字で置く。動きを減らす設定では回らず、縁が進みの分だけ染まる
+   色は kit.css に従う。無い時は下の値。kit.css の無い暗い画面には、CSSに color-scheme:dark を書く */
+(()=>{
+const CSS=`
+[data-glow]{--glow-0:var(--l0,#1F5FA8);--glow-1:var(--l1,#4E9BEB);--glow-2:light-dark(var(--acc,#0A5C9C),var(--l2,#BFE2FF));--glow-3:light-dark(var(--l4,#FF9A70),var(--l3,#FFD3A0));position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr)}
+/* 光るのは縁の線だけ。線の外には何も描かない。中はくり抜く */
+.glow-l{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;display:block;opacity:0;visibility:hidden;box-sizing:border-box;padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (forced-colors:active){.glow-l{display:none}}
+@media print{.glow-l{display:none}}
+`;
+document.head.append(Object.assign(document.createElement("style"),{textContent:CSS}));
+/* 値。lap=1周、calm=静まり始める進み、shut=輪が閉じる、fade=消える。lapとfadeはD-Soulの表の値、ほかは仮の値 */
+const V={lap:2800,calm:.45,slow:.6,shut:900,fade:500,out:167,front:.035};
+/* 光の色。[頭からの距離, 色の番号, 濃さ]。頭は暖かく、すぐ後ろが一番明るく、尾は青く消える */
+const C=[[0,3,.9],[.07,2,1],[.3,1,.85],[.62,1,.4],[1,0,0]];
+const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),all=new Map(),calmer=matchMedia("(prefers-reduced-motion:reduce)");
+const still=e=>calmer.matches||!!e.closest("[data-motion=reduce]");
+/* 縁の上の位置 s(上の真ん中が0、右回りに1周で1)を、中心から見た角度にする。横長の箱でも、光が同じ速さで進む */
+const ang=(s,w,h)=>{let q=(s%1+1)%1*2*(w+h),x,y;
+ if(q<w/2){x=q;y=-h/2}else if((q-=w/2)<h){x=w/2;y=q-h/2}else if((q-=h)<w){x=w/2-q;y=h/2}else if((q-=w)<h){x=-w/2;y=h/2-q}else{x=q-h-w/2;y=-h/2}
+ return(Math.atan2(x,-y)*180/Math.PI+360)%360};
+const ink=(d,c)=>{let i=0;while(i<C.length-2&&d>C[i+1][0])i++;const[a,p,m]=C[i],[b,q,n]=C[i+1],k=cl((d-a)/(b-a)),o=mix(mix(m,n,k),.95,c);
+ return`color-mix(in srgb,color-mix(in srgb,var(--glow-2) ${(c*100).toFixed(1)}%,color-mix(in srgb,var(--glow-${q}) ${(k*100).toFixed(1)}%,var(--glow-${p}))) ${(o*100).toFixed(1)}%,transparent)`};
+/* head=頭の位置、len=尾の長さ、c=輪の閉じ具合 */
+const comet=(head,len,c,w,h)=>{const a0=ang(head,w,h),at=d=>{const r=(ang(head-d,w,h)-a0+360)%360;return r.toFixed(2)+"deg"},f=V.front,L=Math.min(len,1-f*1.5),s=[`${ink(0,c)} 0deg`];
+ const no=ink(1,c);s.push(`${no} ${at(1-f)}`,`${no} ${at(L)}`);for(let i=17;i>0;i--)s.push(`${ink(i/18,c)} ${at(L*i/18)}`);s.push(`${ink(0,c)} 360deg`);return`conic-gradient(from ${a0.toFixed(2)}deg,${s.join()})`};
+const arc=(v,w,h)=>v>=1?"linear-gradient(var(--glow-1),var(--glow-1))":`conic-gradient(var(--glow-1) ${ang(v,w,h).toFixed(2)}deg,transparent 0)`;
+let raf=0,last=0;
+const make=e=>{const l=document.createElement("i");l.className="glow-l";l.ariaHidden="true";e.append(l);
+ const g={e,l,st:"off",head:0,len:0,a:0,c:0,see:true};all.set(e,g);new IntersectionObserver(x=>{g.see=x[0].isIntersecting}).observe(e);return g};
+const val=e=>e.dataset.v===undefined||e.dataset.v===""?null:cl(+e.dataset.v/100);
+const show=(g,bg,a)=>{const s=g.l.style;s.background=bg;s.opacity=a.toFixed(3);s.visibility=a>0?"visible":"hidden"};
+const end=(g,done)=>{g.st="off";g.a=0;show(g,"none",0);if(done)g.e.dispatchEvent(new CustomEvent("glowend",{bubbles:true}))};
+const step=(g,dt)=>{const{e}=g;if(g.l.parentNode!==e)e.append(g.l);const w=e.offsetWidth,h=e.offsetHeight,v=val(e);if(!w)return g.st==="done"?end(g,1):0;
+ if(still(e)){if(g.st==="run"){g.a=1;show(g,arc(v??1,w,h),v===null?.6:1)}else end(g,g.st==="done");return}
+ const k=v===null?0:cl((v-V.calm)/(1-V.calm)),near=1-Math.exp(-dt/300);
+ if(g.st==="run"){g.len=mix(g.len,v===null?.36:mix(.24,.86,v),near);g.a=Math.min(1,g.a+dt/200);g.head+=dt/V.lap*(1-V.slow*k)}
+ if(g.st==="done"){g.t+=dt;const p=cl(g.t/V.shut),q=1-(1-p)**3;g.a=Math.max(0,p<1?Math.min(1,g.a+dt/200):1-(g.t-V.shut)/V.fade);g.c=q;g.len=mix(g.len,1,q);g.head+=dt/V.lap*(1-V.slow)*(1-q);if(g.a<=0)return end(g,1)}
+ if(g.st==="out"){g.a-=dt/V.out;if(g.a<=0)return end(g)}
+ if(g.see)show(g,comet(g.head,g.len,g.c,w,h),g.a)};
+const tick=t=>{const dt=Math.min(50,t-last);last=t;let on=0;for(const g of all.values()){if(!g.e.isConnected){all.delete(g.e);continue}if(g.st==="off")continue;step(g,dt);if(g.st!=="off"&&!still(g.e))on=1}raf=on?requestAnimationFrame(tick):0};
+const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const set=e=>{const s=e.dataset.glow,g=all.get(e)||make(e);e.style.borderRadius=getComputedStyle(e.firstElementChild||e).borderTopLeftRadius;
+ if(s==="run"){if(g.st!=="run")Object.assign(g,{st:"run",c:0,len:g.a?g.len:.02})}
+ else if(s==="done"){if(g.st==="run")Object.assign(g,{st:"done",t:0})}
+ else if(g.st==="run"||g.st==="done")g.st="out";
+ go()};
+const scan=n=>{if(n.nodeType!==1)return;if(n.matches("[data-glow]"))set(n);n.querySelectorAll("[data-glow]").forEach(set)};
+const boot=()=>{scan(document.documentElement);new MutationObserver(m=>{for(const x of m)if(x.type==="childList")x.addedNodes.forEach(scan);else if(x.attributeName==="data-glow"){if(x.target.matches("[data-glow]"))set(x.target)}else go()}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["data-glow","data-v","data-motion"]})};
+calmer.addEventListener("change",go);addEventListener("resize",go);
+document.readyState==="loading"?addEventListener("DOMContentLoaded",boot):boot();
+})();
 ```

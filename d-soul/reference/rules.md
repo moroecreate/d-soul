@@ -929,6 +929,7 @@
   not_when: "すぐ終わる処理"
   pass_if: "動きを減らす設定でも、進みが数字で分かる"
   check: human
+  part: glow.js
 ```
 
 ## TIM 割り込みと待ち

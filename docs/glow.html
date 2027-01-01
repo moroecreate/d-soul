@@ -1,0 +1,393 @@
+<!doctype html>
+<!-- D-Soul 1.1.0 生成中の光の見本。MIT License, Copyright (c) 2027 もろえ。
+     このファイルは src/build.py が作る。直す時は src/site/glow.html と src/kit/glow.js を直す。 -->
+<html lang="ja" data-audience="expert" data-device="phone" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成中の光 | D-Soul</title>
+<meta name="description" content="AIが作っている間だけ、箱の縁を光が回る。D-Soulの部品の見本。">
+<style>/* D-Soul 1.1.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
+:root{color-scheme:dark;
+--g0:#0B0F13;--g1:#131A20;--g2:#1B242C;--g3:#28343F;
+--ink:#DCE4EB;--sub:#A6B3BE;--gsub:#C6D0D9;--edge:#75848F;--hair:#2A353F;
+--acc:#8FCBFF;--on-acc:#0B1620;--main:#F3F8FC;--on-main:#0D151C;
+--ok:#7FD3A4;--warn:#F0C070;--ng:#FF9B87;
+--l0:#143A66;--l1:#4E9BEB;--l2:#BFE2FF;--l3:#FFD3A0;--l4:#FF8A5C;
+--gl-rgb:19 26 32;--gl-a:.62;--gl-blur:24px;--gl-sat:1.6;--gl-con:1;--gl-cap:.6;
+--rim:rgb(255 255 255/.5);--rim2:rgb(255 255 255/.1);--gbd:rgb(255 255 255/.56);--gfill:rgb(255 255 255/.08);
+--sh:0 24px 48px -16px rgb(0 0 0/.7),0 2px 8px rgb(0 0 0/.35);--lx:1;
+--f:system-ui,"Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif;
+--r:28px;--p:8px;--sp:1;
+--t-tap:83ms;--t-out:167ms;--t-fx:200ms;--t-move:350ms;--t-big:500ms;--t-wave:2800ms;
+--e-in:cubic-bezier(0,0,0,1);--e-move:cubic-bezier(.27,1.06,.18,1);--e-p2p:cubic-bezier(.55,.55,0,1);--e-out:cubic-bezier(1,0,1,1)}
+:root[data-theme=light]{color-scheme:light;
+--g0:#E6EBF0;--g1:#F4F7FA;--g2:#FFFFFF;--g3:#D3DEE8;
+--ink:#1C2732;--sub:#465462;--gsub:#33404C;--edge:#5F6F7D;--hair:#CBD5DE;
+--acc:#0A5C9C;--on-acc:#FFFFFF;--main:#101A23;--on-main:#F4F8FB;
+--ok:#13603A;--warn:#6E4300;--ng:#9E2612;
+--l0:#A9D2F7;--l1:#5AA9F2;--l2:#D6ECFF;--l3:#FFD9AE;--l4:#FF9A70;
+--gl-rgb:255 255 255;--gl-a:.62;--gl-con:.6;--gl-cap:1.25;
+--rim:rgb(255 255 255/.95);--rim2:rgb(20 40 60/.14);--gbd:rgb(20 32 44/.6);--gfill:rgb(20 32 44/.05);
+--sh:0 24px 48px -20px rgb(30 56 84/.45),0 2px 8px rgb(30 56 84/.14)}
+/* data-theme を書かない時は、端末の設定に従う */
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;
+--g0:#E6EBF0;--g1:#F4F7FA;--g2:#FFFFFF;--g3:#D3DEE8;
+--ink:#1C2732;--sub:#465462;--gsub:#33404C;--edge:#5F6F7D;--hair:#CBD5DE;
+--acc:#0A5C9C;--on-acc:#FFFFFF;--main:#101A23;--on-main:#F4F8FB;
+--ok:#13603A;--warn:#6E4300;--ng:#9E2612;
+--l0:#A9D2F7;--l1:#5AA9F2;--l2:#D6ECFF;--l3:#FFD9AE;--l4:#FF9A70;
+--gl-rgb:255 255 255;--gl-a:.62;--gl-con:.6;--gl-cap:1.25;
+--rim:rgb(255 255 255/.95);--rim2:rgb(20 40 60/.14);--gbd:rgb(20 32 44/.6);--gfill:rgb(20 32 44/.05);
+--sh:0 24px 48px -20px rgb(30 56 84/.45),0 2px 8px rgb(30 56 84/.14)}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;background:var(--g0)}
+body{margin:0;background:var(--g0);color:var(--ink);font:400 1rem/1.7 var(--f);-webkit-font-smoothing:antialiased}
+:root{--fs-sub:.875rem;--fs-body:1rem;--fs-read:1.0625rem;--fs-h:1.5rem;--tap:44px;--main-h:56px;--row:44px}
+/* 高齢者、揺れる所、据え置きの大きさは uiPlan() の css を、この下に貼る */
+body,.btn,input,textarea,select{font-size:var(--fs-body)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:var(--fs-h);line-height:1.4;font-weight:600;word-break:auto-phrase}h2{font-size:1.125rem;line-height:1.4;font-weight:600}h3{font-size:var(--fs-body);line-height:1.4;font-weight:600}
+.sub{font-size:var(--fs-sub);line-height:1.5;color:var(--sub)}.num{font-variant-numeric:tabular-nums}.two{display:grid;gap:16px 32px}@media (min-width:1008px){.two{grid-template-columns:1fr 1fr}}.read{max-width:35em;font-size:var(--fs-read);line-height:1.8}
+.big{font-size:10.500rem;line-height:1;overflow-wrap:anywhere;font-weight:600;color:var(--main);font-variant-numeric:tabular-nums}.big small{font-size:.17em;font-weight:500;margin-inline-start:.25em;color:var(--ink)}.say{font-size:5.5rem;line-height:1.1;font-weight:600;color:var(--main);overflow-wrap:anywhere}
+.say--long,.big--long{font-size:2.75rem}@media (max-width:380px){.say{font-size:4rem}.big{font-size:8rem}.say--long,.big--long{font-size:2.25rem}}
+@media (min-width:641px){.say{font-size:10rem}.big{font-size:14rem}.say--long,.big--long{font-size:5rem}}@media (min-width:1008px){.say{font-size:16rem}.big{font-size:20rem}.say--long,.big--long{font-size:8rem}}
+@media (min-width:1008px){:root{--fs-read:1.125rem}}a{color:var(--acc);text-decoration:underline;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* 押す所。縁か塗りが手がかり。光と影は数えない */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);min-width:var(--tap);padding:8px 16px;border:1px solid var(--edge);border-radius:999px;background:transparent;color:var(--ink);font-family:inherit;font-weight:600;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:transform var(--t-tap) var(--e-in),background-color var(--t-tap) linear}
+.btn{word-break:auto-phrase}.btn--main{min-height:var(--main-h);padding-inline:24px;background:var(--main);border-color:var(--main);color:var(--on-main)}
+.btn:hover{background:var(--g3)}.btn--main:hover{background:var(--main);transform:translateY(-1px)}.btn:active{transform:scale(.96)}.btn[disabled]{background:transparent;color:var(--sub);border:1px dashed var(--edge);cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts--danger{margin-top:24px}.btn[disabled]:hover{background:transparent;transform:none}.btn[disabled]:active{transform:none}
+/* 受ける・断る。同じ大きさの枠で、先頭が進む側 */
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:8px}.choice .btn{min-height:var(--main-h)}
+/* 取り消せない2択は24px離す。data-stay は、片手の時に画面の下へ留める */
+.choice[data-danger]{gap:24px}@media (max-width:1007px){.choice[data-stay]{position:sticky;bottom:0;z-index:2;padding-block:12px;background:inherit}.open:has([data-stay]){padding-bottom:8px}.open>[data-stay]{background:var(--g2)}}
+/* 選ぶ。選んだ物は、面と左の線と太さで示す */
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick .btn{border-radius:16px}.btn[aria-pressed=true],.btn[aria-current=true]{background:var(--g3);box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
+/* 一覧。行は押せるので縁を付ける。押せない行は .line を使う */
+.rows{display:grid;gap:8px}.rowb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:var(--row);padding:8px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--g1);color:var(--ink);font:inherit;line-height:1.4;text-align:start;cursor:pointer}.rowb:hover{background:var(--g2)}.rowb[aria-current=true]{background:var(--g3);box-shadow:inset 3px 0 0 var(--acc);font-weight:700}
+.rows[data-dense=mouse] .rowb{min-height:36px;padding-block:5px}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--hair);line-height:1.5}
+.rows>.line{padding-inline:15px}.line:not(:has(>.ring)),.rowb:not(:has(>.ring)){grid-template-columns:minmax(0,1fr) auto}.line:has(>.btn){display:flex;flex-wrap:wrap}.line:has(>.btn)>span:first-of-type{flex:1 1 6em}
+.open{display:grid;gap:12px;padding:20px;border-radius:var(--r);scroll-margin-top:16px;background:var(--g2)}
+/* 面、札、数字。どれも押せない。縁も半円も付けない */
+.card{display:grid;gap:12px;align-content:start;padding:20px;border-radius:var(--r);background:var(--g1)}.card .card{border-radius:calc(var(--r) - 20px);background:var(--g2)}
+.label{font-size:var(--fs-sub);line-height:1.5;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6rem,100%),1fr));gap:12px}.stats>div{border-top:1px solid var(--hair);padding-top:8px}.stats dt{font-size:var(--fs-sub);color:var(--sub);line-height:1.5}.stats dd{font-size:1.125rem;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.pairs>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--hair)}.pairs>div:first-child{border-top:4px solid var(--ink)}.pairs dt{color:var(--sub);font-size:var(--fs-sub);line-height:1.9}
+/* 入力。欄の名前は上、形の例は下、誤りは欄のすぐ下 */
+.field{display:grid;gap:6px}.field label{font-weight:600;line-height:1.5}.field input,.field textarea,.field select{width:100%;min-height:max(48px,var(--tap));padding:10px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--g1);color:var(--ink);font-family:inherit;line-height:1.5}.field input::placeholder{color:var(--sub);opacity:1}
+.field [aria-invalid=true]{border:2px solid var(--ng)}.error{display:flex;gap:8px;align-items:flex-start;color:var(--ng);font-weight:600;line-height:1.5}
+/* 状態。色を消しても、輪の形で分かれる */
+.state{display:inline-flex;gap:8px;align-items:center;line-height:1.5}.ring{width:20px;height:20px;flex:none;overflow:visible;color:var(--sub)}.ring circle{fill:none;stroke:currentColor;stroke-width:2.5;transform-origin:12px 12px}.ring .c1{r:9px}.ring .c2{r:0;fill:currentColor;stroke:none}.ring path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:0}
+.ring[data-s=run]{color:var(--acc)}.ring[data-s=run] .c1{stroke-dasharray:30 70;animation:rot 1100ms linear infinite}.ring[data-s=sync]{color:var(--ink)}.ring[data-s=sync] .c1{stroke-dasharray:32 18 32 18;animation:rot 2200ms linear infinite}.ring[data-s=no] .c1{stroke-dasharray:100 0}.ring[data-s=done]{color:var(--ok)}.ring[data-s=done] .c2{r:4.5px}.ring[data-s=wait]{color:var(--warn)}.ring[data-s=wait] .c1{stroke-dasharray:4 8.5}.ring[data-s=wait] .c2{r:2.5px}.ring[data-s=stop]{color:var(--ng)}.ring[data-s=stop] .c1{stroke-dasharray:70 30;transform:rotate(-36deg)}.ring[data-s=stop] path{opacity:1}.ring[data-s=none] .c1{stroke-dasharray:1.5 11}
+@keyframes rot{to{transform:rotate(1turn)}}
+.bar{height:8px;border-radius:4px;background:var(--g3);overflow:hidden}.bar i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:4px;background:var(--acc)}
+/* ガラス。操作だけに、2枚まで。中身の面には使わない */
+.glass{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:var(--r);background-color:rgb(var(--gl-rgb)/var(--gl-a));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat)) contrast(var(--gl-con)) brightness(var(--gl-cap));backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat)) contrast(var(--gl-con)) brightness(var(--gl-cap));box-shadow:inset 0 0 0 1px var(--gbd),var(--sh)}.glass .btn:not(.btn--main){border-color:var(--gbd)}.glass .sub{color:var(--gsub)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--g2)}}
+/* 最後の確認。取り消せない操作の前だけ */
+dialog{width:min(26rem,calc(100% - 32px));padding:24px;border:1px solid var(--hair);border-radius:var(--r);background:var(--g2);color:var(--ink)}dialog::backdrop{background:rgb(4 8 12/.6)}dialog[open]{display:grid;gap:16px}
+/* 表。1列目を見出しに、字と線の間は8px */
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.table caption{text-align:start;font-weight:600;padding-bottom:8px}.table th,.table td{text-align:start;padding:8px 12px 8px 0;border-bottom:1px solid var(--hair);font-weight:400;line-height:1.5}.table thead th{font-size:var(--fs-sub);color:var(--sub)}.scroll{overflow-x:auto}
+/* 骨格ごとの並べ方 */
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.500rem,100%),1fr));gap:8px;grid-auto-flow:dense}.cells .rowb{min-height:88px;grid-template-columns:auto 1fr;align-content:start}.cells .open{grid-column:1/-1}@media (min-width:641px){.cells .open{grid-column:span 2;grid-row:span 2}}
+.axis>li{display:grid;grid-template-columns:22% minmax(0,1fr);gap:16px;padding:10px 0;line-height:1.5}.axis>li>*:last-child{border-inline-start:2px solid var(--hair);padding-inline-start:16px}.axis>[aria-current]{font-size:1.5rem;font-weight:600}.axis>[aria-current]>*:last-child{border-color:var(--acc)}
+.steps>li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;padding:10px 0;line-height:1.5}.steps>[aria-current] b{font-size:2rem;line-height:1.2;display:block}@media (min-width:1008px){.steps>[aria-current] b{font-size:3rem}}
+ins{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em;text-decoration-color:var(--acc)}del{color:var(--sub)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 骨格。<main class="frame" data-frame="F11"> の中に data-slot を置く。場所は幅が決める */
+.frame{display:grid;gap:16px;padding:20px 16px;align-content:start;min-height:100dvh;grid-template-columns:minmax(0,1fr)}.frame>[data-slot]{min-width:0;display:grid;gap:12px;align-content:start}
+.frame>[data-slot=act]{grid-area:act}
+.frame>[data-slot=after]{grid-area:after}
+.frame>[data-slot=ask]{grid-area:ask}
+.frame>[data-slot=axis]{grid-area:axis}
+.frame>[data-slot=before]{grid-area:before}
+.frame>[data-slot=body]{grid-area:body}
+.frame>[data-slot=box]{grid-area:box}
+.frame>[data-slot=detail]{grid-area:detail}
+.frame>[data-slot=fix]{grid-area:fix}
+.frame>[data-slot=grid]{grid-area:grid}
+.frame>[data-slot=head]{grid-area:head}
+.frame>[data-slot=hits]{grid-area:hits}
+.frame>[data-slot=lanes]{grid-area:lanes}
+.frame>[data-slot=list]{grid-area:list}
+.frame>[data-slot=log]{grid-area:log}
+.frame>[data-slot=map]{grid-area:map}
+.frame>[data-slot=now]{grid-area:now}
+.frame>[data-slot=parts]{grid-area:parts}
+.frame>[data-slot=queue]{grid-area:queue}
+.frame>[data-slot=records]{grid-area:records}
+.frame>[data-slot=rest]{grid-area:rest}
+.frame>[data-slot=say]{grid-area:say}
+.frame>[data-slot=side]{grid-area:side}
+.frame>[data-slot=steps]{grid-area:steps}
+.frame>[data-slot=value]{grid-area:value}
+.frame>[data-slot=work]{grid-area:work}
+.frame[data-frame=F01]{grid-template:"say" auto "act" auto "list" auto / minmax(0,1fr)}
+.frame[data-frame=F02]{grid-template:"value" auto "parts" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F03]{grid-template:"box" auto / minmax(0,1fr)}
+.frame[data-frame=F04]{grid-template:"head" auto "grid" auto / minmax(0,1fr)}
+.frame[data-frame=F05]{grid-template:"head" auto "records" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F06]{grid-template:"log" auto "now" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F07]{grid-template:"head" auto "axis" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F08]{grid-template:"steps" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F09]{grid-template:"after" auto "before" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F10]{grid-template:"head" auto "queue" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F11]{grid-template:"list" auto "work" auto "side" auto / minmax(0,1fr)}
+.frame[data-frame=F12]{grid-template:"ask" auto "hits" auto "now" auto / minmax(0,1fr)}
+.frame[data-frame=F13]{grid-template:"head" auto "map" auto "detail" auto / minmax(0,1fr)}
+.frame[data-frame=F14]{grid-template:"head" auto "lanes" auto "detail" auto / minmax(0,1fr)}
+.frame[data-frame=F15]{grid-template:"body" auto "fix" auto "rest" auto / minmax(0,1fr)}
+.frame[data-frame=F16]{grid-template:"now" auto "log" auto "act" auto / minmax(0,1fr)}
+@media (min-width:641px){.frame{gap:24px;padding:24px}
+.frame[data-frame=F01]{grid-template:"say say" auto "act list" auto / minmax(0,1fr) minmax(0,1fr)}
+.frame[data-frame=F02]{grid-template:"value value" auto "parts act" auto / minmax(0,1fr) minmax(0,1fr)}
+.frame[data-frame=F03]{grid-template:"box" auto / min(26rem,100%)}
+.frame[data-frame=F04]{grid-template:"head" auto "grid" auto / minmax(0,1fr)}
+.frame[data-frame=F05]{grid-template:"head records" auto "act records" 1fr / minmax(0,min(14rem,36%)) minmax(0,1fr)}
+.frame[data-frame=F06]{grid-template:"now log" auto "act log" 1fr / minmax(0,1fr) minmax(0,min(14rem,36%))}
+.frame[data-frame=F07]{grid-template:"head" auto "axis" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F08]{grid-template:"steps" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F09]{grid-template:"before after" auto "act act" auto / minmax(0,2fr) minmax(0,3fr)}
+.frame[data-frame=F10]{grid-template:"head" auto "queue" auto "act" auto / minmax(0,1fr)}
+.frame[data-frame=F11]{grid-template:"list work" auto "list side" 1fr / minmax(0,min(16rem,36%)) minmax(0,1fr)}
+.frame[data-frame=F12]{grid-template:"ask" auto "hits" auto "now" auto / minmax(0,1fr)}
+.frame[data-frame=F13]{grid-template:"head head" auto "map detail" auto / minmax(0,1fr) minmax(0,min(16rem,36%))}
+.frame[data-frame=F14]{grid-template:"head" auto "lanes" auto "detail" auto / minmax(0,1fr)}
+.frame[data-frame=F15]{grid-template:"body fix" auto "body rest" 1fr / minmax(0,1fr) minmax(0,min(18rem,36%))}
+.frame[data-frame=F16]{grid-template:"now log" auto "act log" 1fr / minmax(0,1fr) minmax(0,min(16rem,36%))}
+}
+@media (min-width:1008px){.frame{gap:24px 32px;padding:28px 32px}
+.frame[data-frame=F01]{grid-template:"say say" auto "act list" auto / minmax(0,1fr) minmax(0,24rem)}
+.frame[data-frame=F02]{grid-template:"value parts" auto "value act" 1fr / minmax(0,1fr) minmax(0,22rem)}
+.frame[data-frame=F03]{grid-template:"box" auto / min(26rem,100%)}
+.frame[data-frame=F04]{grid-template:"head" auto "grid" auto / minmax(0,1fr)}
+.frame[data-frame=F05]{grid-template:"head records" auto "act records" 1fr / minmax(0,18rem) minmax(0,44rem)}
+.frame[data-frame=F06]{grid-template:"now log" auto "act log" 1fr / minmax(0,44rem) minmax(0,18rem)}
+.frame[data-frame=F07]{grid-template:"head axis" auto "act axis" 1fr / minmax(0,20rem) minmax(0,44rem)}
+.frame[data-frame=F08]{grid-template:"steps act" auto / minmax(0,44rem) minmax(0,20rem)}
+.frame[data-frame=F09]{grid-template:"before after" auto "act act" auto / minmax(0,2fr) minmax(0,3fr)}
+.frame[data-frame=F10]{grid-template:"head queue" auto "act queue" 1fr / minmax(0,16rem) minmax(0,1fr)}
+.frame[data-frame=F11]{grid-template:"list work side" auto / minmax(0,18rem) minmax(0,1fr) minmax(0,18rem)}
+.frame[data-frame=F12]{grid-template:"ask ask" auto "hits now" auto / minmax(0,1fr) minmax(0,20rem)}
+.frame[data-frame=F13]{grid-template:"head head" auto "map detail" auto / minmax(0,1fr) minmax(0,22rem)}
+.frame[data-frame=F14]{grid-template:"head head" auto "lanes detail" auto / minmax(0,1fr) minmax(0,22rem)}
+.frame[data-frame=F15]{grid-template:"body fix" auto "body rest" 1fr / minmax(0,1fr) minmax(0,24rem)}
+.frame[data-frame=F16]{grid-template:"now log" auto "act log" 1fr / minmax(0,1fr) minmax(0,22rem)}
+}
+/* F09で対等な2つを比べる時。<main> に data-even を付け、先頭に head を足す。幅は5対5。data-other は、狭い画面だけに出す「もう片方の値」 */
+.frame[data-frame=F09][data-even]{grid-template:"head" auto "before" auto "after" auto "act" auto / minmax(0,1fr)}[data-other]{display:block}@media (min-width:641px){.frame[data-frame=F09][data-even]{grid-template:"head head" auto "before after" auto "act act" auto / minmax(0,1fr) minmax(0,1fr)}[data-other]{display:none}}.frame[data-even] ins{text-decoration-color:var(--sub)}
+.frame[data-frame=F03]{place-content:center}.frame[data-frame=F11] [data-slot=work]{padding-inline:0}
+/* F10: まとめて実行するボタンは、いつも画面の下に残る。広い画面では題も残る */
+.frame[data-frame=F10]>[data-slot=act]{position:sticky;bottom:12px;z-index:2;align-self:end}@media (min-width:1008px){.frame[data-frame=F10]>[data-slot=head]{position:sticky;top:28px;align-self:start}}
+/* 設定を変えた人の画面 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}[data-motion=reduce] *{animation:none!important;transition:none!important}
+@media (prefers-reduced-transparency:reduce){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}}[data-glass=solid] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--g2)}
+@media (forced-colors:active){.btn,.rowb,.card,.glass,.open{border:1px solid}.ring{forced-color-adjust:auto}}
+@media print{.glass{position:static}}
+</style>
+<style>
+.pg{max-width:1120px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.pg>*,.ctl>*,.use>*{min-width:0}
+.hd{display:grid;gap:8px}.hd p{word-break:auto-phrase}
+.stage{padding-block:20px}
+.ai{display:grid;gap:16px;align-content:space-between;min-height:280px;padding:20px;border-radius:var(--r);background:var(--g1)}
+.ai textarea{resize:none;display:block;height:132px;font-size:1.0625rem;line-height:1.7}
+.ai .mid{display:grid;gap:14px}
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between}.top>div{display:grid;gap:2px}
+.pc{font-size:4.5rem;line-height:.9;font-weight:500;letter-spacing:-.03em;color:var(--main);font-variant-numeric:tabular-nums;white-space:nowrap}.pc small{font-size:1.25rem;font-weight:400;letter-spacing:0;color:var(--sub);margin-inline-start:4px}
+.ai .bar{height:6px}.ai .bar i{transition:width var(--t-move) var(--e-in);background:linear-gradient(90deg,var(--l0),var(--l1) 60%,var(--l2))}
+[tabindex="-1"]:focus{outline:none}
+.ctl{display:grid;gap:24px}.ctl>div,.use{display:grid;gap:12px}.ctl,.ctl>div,.use,.note{align-content:start}.ctl h2,.use h2{font-size:1rem}
+.use ol{display:grid;gap:0}.use li{padding:12px 0;border-top:1px solid var(--hair)}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:1rem;line-height:1.6}code{color:var(--acc);overflow-wrap:anywhere}.use .ex{display:block;color:var(--ink);margin-top:4px}
+pre{margin:0;padding:16px;border-radius:16px;background:var(--g1);white-space:pre-wrap;overflow-wrap:anywhere}
+summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--edge);border-radius:999px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:var(--g3)}details[open] summary{margin-bottom:12px}
+.note{display:grid;gap:12px;max-width:35em}
+@media (min-width:1008px){.pg{padding:56px 40px 80px;grid-template-columns:minmax(0,1fr) 320px;gap:48px 64px}.hd,.use{grid-column:1/-1}h1{font-size:2rem}.stage{padding-block:8px}.ai{padding:28px;min-height:316px}.pc{font-size:6rem}.use{grid-template-columns:minmax(0,1fr) 320px;gap:16px 64px}.use>h2,.use>details{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main class="pg">
+ <header class="hd"><h1>生成中の光</h1><p>尾が長いほど、完成が近い。輪が閉じたら、できあがり。</p></header>
+ <section class="stage" aria-label="見本" id="stage">
+  <div id="wrap" data-glow="off"><div class="ai" id="ai"></div></div>
+ </section>
+ <section class="ctl" aria-label="見本を動かす">
+  <div><h2>場面で止めて見る</h2><div class="pick" id="pick"></div></div>
+  <div><h2>条件を替える</h2><div class="pick"><button type="button" class="btn" data-sw="unk" aria-pressed="false">進みが不明</button><button type="button" class="btn" data-sw="calm" aria-pressed="false">動きを減らす</button><button type="button" class="btn" data-sw="theme" aria-pressed="false">明るい地</button></div></div>
+ </section>
+ <section class="use">
+  <h2>自分の画面に足す</h2>
+  <ol>
+   <li>コードを写して、HTMLの <code>&lt;/body&gt;</code> の前に貼る。</li>
+   <li>光らせたい箱を、1つだけ包む。<code class="ex">&lt;div id="job" data-glow="off"&gt;箱&lt;/div&gt;</code></li>
+   <li>始めた時、進んだ時、できた時に書き替える。<code class="ex">job.dataset.glow = "run"<br>job.dataset.v = 42<br>job.dataset.glow = "done"</code></li>
+   <li>止めた時と失敗した時は <code>"off"</code>。理由と直し方は字で出す。</li>
+  </ol>
+  <div class="note"><p>付けるのは、AIの生成を10秒以上待つ箱だけ。1画面に1つ。読み込み、保存、飾りには付けない。</p><p>AIに頼む時は、<a href="https://github.com/moroecreate/d-soul">D-SoulのURL</a>を渡す。付ける条件も、AIがそこで読む。</p><p>1周2.8秒。同じ所が明るくなるのは、1秒に0.4回まで。尾の長さと静まり方は仮の値。</p><p>iPhoneは1台で見た。Windowsの実機、読み上げ、人の感じ方は、まだ確かめていない。</p></div>
+  <div class="acts"><button type="button" class="btn" id="copy">コードを写す</button></div>
+  <details><summary>コードを見る</summary><pre id="code">&lt;script&gt;
+/* D-Soul 1.1.0 生成中の光。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+   AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成
+   1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
+   2. 光らせる箱を1つだけ、data-glow="off" を付けた div で包む。箱の角の丸みに、光が合う
+   3. 始めた時 data-glow="run"、進みは data-v="42"(0〜100。分からない時は書かない)、できた時 "done"、止めた時と失敗した時 "off"。完成の光が消えると、glowend が届く
+   使うのは、AIの生成を10秒以上待つ箱だけ。1画面に1つ。読み込み、保存、送信、飾りには使わない
+   光だけで伝えない。していること、進みの数字、止めるボタンを字で置く。動きを減らす設定では回らず、縁が進みの分だけ染まる
+   色は kit.css に従う。無い時は下の値。kit.css の無い暗い画面には、CSSに color-scheme:dark を書く */
+(()=&gt;{
+const CSS=`
+[data-glow]{--glow-0:var(--l0,#1F5FA8);--glow-1:var(--l1,#4E9BEB);--glow-2:light-dark(var(--acc,#0A5C9C),var(--l2,#BFE2FF));--glow-3:light-dark(var(--l4,#FF9A70),var(--l3,#FFD3A0));position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr)}
+/* 光るのは縁の線だけ。線の外には何も描かない。中はくり抜く */
+.glow-l{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;display:block;opacity:0;visibility:hidden;box-sizing:border-box;padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (forced-colors:active){.glow-l{display:none}}
+@media print{.glow-l{display:none}}
+`;
+document.head.append(Object.assign(document.createElement("style"),{textContent:CSS}));
+/* 値。lap=1周、calm=静まり始める進み、shut=輪が閉じる、fade=消える。lapとfadeはD-Soulの表の値、ほかは仮の値 */
+const V={lap:2800,calm:.45,slow:.6,shut:900,fade:500,out:167,front:.035};
+/* 光の色。[頭からの距離, 色の番号, 濃さ]。頭は暖かく、すぐ後ろが一番明るく、尾は青く消える */
+const C=[[0,3,.9],[.07,2,1],[.3,1,.85],[.62,1,.4],[1,0,0]];
+const mix=(a,b,k)=&gt;a+(b-a)*k,cl=x=&gt;Math.min(1,Math.max(0,x)),all=new Map(),calmer=matchMedia("(prefers-reduced-motion:reduce)");
+const still=e=&gt;calmer.matches||!!e.closest("[data-motion=reduce]");
+/* 縁の上の位置 s(上の真ん中が0、右回りに1周で1)を、中心から見た角度にする。横長の箱でも、光が同じ速さで進む */
+const ang=(s,w,h)=&gt;{let q=(s%1+1)%1*2*(w+h),x,y;
+ if(q&lt;w/2){x=q;y=-h/2}else if((q-=w/2)&lt;h){x=w/2;y=q-h/2}else if((q-=h)&lt;w){x=w/2-q;y=h/2}else if((q-=w)&lt;h){x=-w/2;y=h/2-q}else{x=q-h-w/2;y=-h/2}
+ return(Math.atan2(x,-y)*180/Math.PI+360)%360};
+const ink=(d,c)=&gt;{let i=0;while(i&lt;C.length-2&amp;&amp;d&gt;C[i+1][0])i++;const[a,p,m]=C[i],[b,q,n]=C[i+1],k=cl((d-a)/(b-a)),o=mix(mix(m,n,k),.95,c);
+ return`color-mix(in srgb,color-mix(in srgb,var(--glow-2) ${(c*100).toFixed(1)}%,color-mix(in srgb,var(--glow-${q}) ${(k*100).toFixed(1)}%,var(--glow-${p}))) ${(o*100).toFixed(1)}%,transparent)`};
+/* head=頭の位置、len=尾の長さ、c=輪の閉じ具合 */
+const comet=(head,len,c,w,h)=&gt;{const a0=ang(head,w,h),at=d=&gt;{const r=(ang(head-d,w,h)-a0+360)%360;return r.toFixed(2)+"deg"},f=V.front,L=Math.min(len,1-f*1.5),s=[`${ink(0,c)} 0deg`];
+ const no=ink(1,c);s.push(`${no} ${at(1-f)}`,`${no} ${at(L)}`);for(let i=17;i&gt;0;i--)s.push(`${ink(i/18,c)} ${at(L*i/18)}`);s.push(`${ink(0,c)} 360deg`);return`conic-gradient(from ${a0.toFixed(2)}deg,${s.join()})`};
+const arc=(v,w,h)=&gt;v&gt;=1?"linear-gradient(var(--glow-1),var(--glow-1))":`conic-gradient(var(--glow-1) ${ang(v,w,h).toFixed(2)}deg,transparent 0)`;
+let raf=0,last=0;
+const make=e=&gt;{const l=document.createElement("i");l.className="glow-l";l.ariaHidden="true";e.append(l);
+ const g={e,l,st:"off",head:0,len:0,a:0,c:0,see:true};all.set(e,g);new IntersectionObserver(x=&gt;{g.see=x[0].isIntersecting}).observe(e);return g};
+const val=e=&gt;e.dataset.v===undefined||e.dataset.v===""?null:cl(+e.dataset.v/100);
+const show=(g,bg,a)=&gt;{const s=g.l.style;s.background=bg;s.opacity=a.toFixed(3);s.visibility=a&gt;0?"visible":"hidden"};
+const end=(g,done)=&gt;{g.st="off";g.a=0;show(g,"none",0);if(done)g.e.dispatchEvent(new CustomEvent("glowend",{bubbles:true}))};
+const step=(g,dt)=&gt;{const{e}=g;if(g.l.parentNode!==e)e.append(g.l);const w=e.offsetWidth,h=e.offsetHeight,v=val(e);if(!w)return g.st==="done"?end(g,1):0;
+ if(still(e)){if(g.st==="run"){g.a=1;show(g,arc(v??1,w,h),v===null?.6:1)}else end(g,g.st==="done");return}
+ const k=v===null?0:cl((v-V.calm)/(1-V.calm)),near=1-Math.exp(-dt/300);
+ if(g.st==="run"){g.len=mix(g.len,v===null?.36:mix(.24,.86,v),near);g.a=Math.min(1,g.a+dt/200);g.head+=dt/V.lap*(1-V.slow*k)}
+ if(g.st==="done"){g.t+=dt;const p=cl(g.t/V.shut),q=1-(1-p)**3;g.a=Math.max(0,p&lt;1?Math.min(1,g.a+dt/200):1-(g.t-V.shut)/V.fade);g.c=q;g.len=mix(g.len,1,q);g.head+=dt/V.lap*(1-V.slow)*(1-q);if(g.a&lt;=0)return end(g,1)}
+ if(g.st==="out"){g.a-=dt/V.out;if(g.a&lt;=0)return end(g)}
+ if(g.see)show(g,comet(g.head,g.len,g.c,w,h),g.a)};
+const tick=t=&gt;{const dt=Math.min(50,t-last);last=t;let on=0;for(const g of all.values()){if(!g.e.isConnected){all.delete(g.e);continue}if(g.st==="off")continue;step(g,dt);if(g.st!=="off"&amp;&amp;!still(g.e))on=1}raf=on?requestAnimationFrame(tick):0};
+const go=()=&gt;{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const set=e=&gt;{const s=e.dataset.glow,g=all.get(e)||make(e);e.style.borderRadius=getComputedStyle(e.firstElementChild||e).borderTopLeftRadius;
+ if(s==="run"){if(g.st!=="run")Object.assign(g,{st:"run",c:0,len:g.a?g.len:.02})}
+ else if(s==="done"){if(g.st==="run")Object.assign(g,{st:"done",t:0})}
+ else if(g.st==="run"||g.st==="done")g.st="out";
+ go()};
+const scan=n=&gt;{if(n.nodeType!==1)return;if(n.matches("[data-glow]"))set(n);n.querySelectorAll("[data-glow]").forEach(set)};
+const boot=()=&gt;{scan(document.documentElement);new MutationObserver(m=&gt;{for(const x of m)if(x.type==="childList")x.addedNodes.forEach(scan);else if(x.attributeName==="data-glow"){if(x.target.matches("[data-glow]"))set(x.target)}else go()}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["data-glow","data-v","data-motion"]})};
+calmer.addEventListener("change",go);addEventListener("resize",go);
+document.readyState==="loading"?addEventListener("DOMContentLoaded",boot):boot();
+})();
+&lt;/script&gt;
+</pre></details>
+ </section>
+ <p class="vh" role="status" id="live"></p>
+</main>
+<script>
+/* D-Soul 1.1.0 生成中の光。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+   AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成
+   1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
+   2. 光らせる箱を1つだけ、data-glow="off" を付けた div で包む。箱の角の丸みに、光が合う
+   3. 始めた時 data-glow="run"、進みは data-v="42"(0〜100。分からない時は書かない)、できた時 "done"、止めた時と失敗した時 "off"。完成の光が消えると、glowend が届く
+   使うのは、AIの生成を10秒以上待つ箱だけ。1画面に1つ。読み込み、保存、送信、飾りには使わない
+   光だけで伝えない。していること、進みの数字、止めるボタンを字で置く。動きを減らす設定では回らず、縁が進みの分だけ染まる
+   色は kit.css に従う。無い時は下の値。kit.css の無い暗い画面には、CSSに color-scheme:dark を書く */
+(()=>{
+const CSS=`
+[data-glow]{--glow-0:var(--l0,#1F5FA8);--glow-1:var(--l1,#4E9BEB);--glow-2:light-dark(var(--acc,#0A5C9C),var(--l2,#BFE2FF));--glow-3:light-dark(var(--l4,#FF9A70),var(--l3,#FFD3A0));position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr)}
+/* 光るのは縁の線だけ。線の外には何も描かない。中はくり抜く */
+.glow-l{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;display:block;opacity:0;visibility:hidden;box-sizing:border-box;padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (forced-colors:active){.glow-l{display:none}}
+@media print{.glow-l{display:none}}
+`;
+document.head.append(Object.assign(document.createElement("style"),{textContent:CSS}));
+/* 値。lap=1周、calm=静まり始める進み、shut=輪が閉じる、fade=消える。lapとfadeはD-Soulの表の値、ほかは仮の値 */
+const V={lap:2800,calm:.45,slow:.6,shut:900,fade:500,out:167,front:.035};
+/* 光の色。[頭からの距離, 色の番号, 濃さ]。頭は暖かく、すぐ後ろが一番明るく、尾は青く消える */
+const C=[[0,3,.9],[.07,2,1],[.3,1,.85],[.62,1,.4],[1,0,0]];
+const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),all=new Map(),calmer=matchMedia("(prefers-reduced-motion:reduce)");
+const still=e=>calmer.matches||!!e.closest("[data-motion=reduce]");
+/* 縁の上の位置 s(上の真ん中が0、右回りに1周で1)を、中心から見た角度にする。横長の箱でも、光が同じ速さで進む */
+const ang=(s,w,h)=>{let q=(s%1+1)%1*2*(w+h),x,y;
+ if(q<w/2){x=q;y=-h/2}else if((q-=w/2)<h){x=w/2;y=q-h/2}else if((q-=h)<w){x=w/2-q;y=h/2}else if((q-=w)<h){x=-w/2;y=h/2-q}else{x=q-h-w/2;y=-h/2}
+ return(Math.atan2(x,-y)*180/Math.PI+360)%360};
+const ink=(d,c)=>{let i=0;while(i<C.length-2&&d>C[i+1][0])i++;const[a,p,m]=C[i],[b,q,n]=C[i+1],k=cl((d-a)/(b-a)),o=mix(mix(m,n,k),.95,c);
+ return`color-mix(in srgb,color-mix(in srgb,var(--glow-2) ${(c*100).toFixed(1)}%,color-mix(in srgb,var(--glow-${q}) ${(k*100).toFixed(1)}%,var(--glow-${p}))) ${(o*100).toFixed(1)}%,transparent)`};
+/* head=頭の位置、len=尾の長さ、c=輪の閉じ具合 */
+const comet=(head,len,c,w,h)=>{const a0=ang(head,w,h),at=d=>{const r=(ang(head-d,w,h)-a0+360)%360;return r.toFixed(2)+"deg"},f=V.front,L=Math.min(len,1-f*1.5),s=[`${ink(0,c)} 0deg`];
+ const no=ink(1,c);s.push(`${no} ${at(1-f)}`,`${no} ${at(L)}`);for(let i=17;i>0;i--)s.push(`${ink(i/18,c)} ${at(L*i/18)}`);s.push(`${ink(0,c)} 360deg`);return`conic-gradient(from ${a0.toFixed(2)}deg,${s.join()})`};
+const arc=(v,w,h)=>v>=1?"linear-gradient(var(--glow-1),var(--glow-1))":`conic-gradient(var(--glow-1) ${ang(v,w,h).toFixed(2)}deg,transparent 0)`;
+let raf=0,last=0;
+const make=e=>{const l=document.createElement("i");l.className="glow-l";l.ariaHidden="true";e.append(l);
+ const g={e,l,st:"off",head:0,len:0,a:0,c:0,see:true};all.set(e,g);new IntersectionObserver(x=>{g.see=x[0].isIntersecting}).observe(e);return g};
+const val=e=>e.dataset.v===undefined||e.dataset.v===""?null:cl(+e.dataset.v/100);
+const show=(g,bg,a)=>{const s=g.l.style;s.background=bg;s.opacity=a.toFixed(3);s.visibility=a>0?"visible":"hidden"};
+const end=(g,done)=>{g.st="off";g.a=0;show(g,"none",0);if(done)g.e.dispatchEvent(new CustomEvent("glowend",{bubbles:true}))};
+const step=(g,dt)=>{const{e}=g;if(g.l.parentNode!==e)e.append(g.l);const w=e.offsetWidth,h=e.offsetHeight,v=val(e);if(!w)return g.st==="done"?end(g,1):0;
+ if(still(e)){if(g.st==="run"){g.a=1;show(g,arc(v??1,w,h),v===null?.6:1)}else end(g,g.st==="done");return}
+ const k=v===null?0:cl((v-V.calm)/(1-V.calm)),near=1-Math.exp(-dt/300);
+ if(g.st==="run"){g.len=mix(g.len,v===null?.36:mix(.24,.86,v),near);g.a=Math.min(1,g.a+dt/200);g.head+=dt/V.lap*(1-V.slow*k)}
+ if(g.st==="done"){g.t+=dt;const p=cl(g.t/V.shut),q=1-(1-p)**3;g.a=Math.max(0,p<1?Math.min(1,g.a+dt/200):1-(g.t-V.shut)/V.fade);g.c=q;g.len=mix(g.len,1,q);g.head+=dt/V.lap*(1-V.slow)*(1-q);if(g.a<=0)return end(g,1)}
+ if(g.st==="out"){g.a-=dt/V.out;if(g.a<=0)return end(g)}
+ if(g.see)show(g,comet(g.head,g.len,g.c,w,h),g.a)};
+const tick=t=>{const dt=Math.min(50,t-last);last=t;let on=0;for(const g of all.values()){if(!g.e.isConnected){all.delete(g.e);continue}if(g.st==="off")continue;step(g,dt);if(g.st!=="off"&&!still(g.e))on=1}raf=on?requestAnimationFrame(tick):0};
+const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const set=e=>{const s=e.dataset.glow,g=all.get(e)||make(e);e.style.borderRadius=getComputedStyle(e.firstElementChild||e).borderTopLeftRadius;
+ if(s==="run"){if(g.st!=="run")Object.assign(g,{st:"run",c:0,len:g.a?g.len:.02})}
+ else if(s==="done"){if(g.st==="run")Object.assign(g,{st:"done",t:0})}
+ else if(g.st==="run"||g.st==="done")g.st="out";
+ go()};
+const scan=n=>{if(n.nodeType!==1)return;if(n.matches("[data-glow]"))set(n);n.querySelectorAll("[data-glow]").forEach(set)};
+const boot=()=>{scan(document.documentElement);new MutationObserver(m=>{for(const x of m)if(x.type==="childList")x.addedNodes.forEach(scan);else if(x.attributeName==="data-glow"){if(x.target.matches("[data-glow]"))set(x.target)}else go()}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["data-glow","data-v","data-motion"]})};
+calmer.addEventListener("change",go);addEventListener("resize",go);
+document.readyState==="loading"?addEventListener("DOMContentLoaded",boot):boot();
+})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),wrap=$("#wrap"),ai=$("#ai"),R=document.documentElement,LEN=12000;
+const STG=[[0,"資料を読んでいます"],[24,"流れを決めています"],[44,"文を書いています"],[86,"読み直しています"]];
+const OUT="秋の新作は、軽さから選びました。重さは去年の半分。片手で持てるので、棚から下ろす時も迷いません。色は青、朱、白の3つ。朝の支度にも、夜の片付けにも、そのまま使えます。";
+const HOLD=[["idle","待機"],["8","始まり"],["50","中ほど"],["92","終わり近く"],["done","完成"]];
+let req="秋の新作を紹介する文を、80字くらいで。軽さを先に伝えて。",st="idle",v=0,t0=0,sec=0,timer=0,at="idle",unk=false,hit=-1e9;
+try{req=sessionStorage.getItem("req")||req}catch{}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),clk=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),stage=()=>STG.findLast(x=>v>=x[0])[1];
+const RING=`<svg class="ring" data-s="done" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/></svg>`;
+const view={
+ idle:()=>`<div class="field"><label for="req">AIに頼むこと</label><textarea id="req">${esc(req)}</textarea></div><div class="acts"><button type="button" class="btn btn--main" data-priority="main" data-do="run">作る</button></div>`,
+ run:()=>`<div class="mid"><div class="top"><div><h2 tabindex="-1" id="sg">${stage()}</h2><p class="sub num" id="el">${clk(sec)} 経過</p></div>${unk?"":`<p class="pc"><span id="pc">${Math.round(v)}</span><small>%</small></p>`}</div>${unk?"":`<div class="bar" style="--v:${v}" role="progressbar" aria-label="作っている文の進み" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><i></i></div>`}<p class="sub">${esc(req)}</p></div><div class="acts" data-nomain="見守るだけの場面"><button type="button" class="btn" data-do="stop">止める</button></div>`,
+ done:()=>`<div class="mid"><h2 tabindex="-1" class="state">${RING}できました</h2><p class="read" id="out">${OUT}</p></div><div class="acts"><button type="button" class="btn btn--main" data-priority="main" data-do="copyout">文を写す</button><button type="button" class="btn" data-do="run">もう一度作る</button><button type="button" class="btn" data-do="idle">頼みを直す</button></div>`};
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||R.dataset.motion==="reduce";
+const marks=()=>{$("#pick").innerHTML=HOLD.map(([k,n])=>`<button type="button" class="btn" data-hold="${k}" aria-pressed="${at===k}">${n}</button>`).join("")};
+const draw=(next,focus)=>{const a=ai.offsetHeight,same=st===next;st=next;ai.innerHTML=view[st]();const b=ai.offsetHeight;if(a&&a!==b&&!calm()&&!same)ai.animate([{height:a+"px",overflow:"hidden"},{height:b+"px",overflow:"hidden"}],{duration:350,easing:"cubic-bezier(.27,1.06,.18,1)"});if(focus)ai.querySelector("h2,textarea")?.focus({preventScroll:true})};
+const say=x=>{$("#live").textContent=x};
+const fill=()=>{if(unk)delete wrap.dataset.v;else wrap.dataset.v=Math.round(v);const e=$("#el");if(!e)return;e.textContent=clk(sec)+" 経過";const s=stage();if($("#sg").textContent!==s){$("#sg").textContent=s;say(s)}if(!unk){$("#pc").textContent=Math.round(v);const b=ai.querySelector(".bar");b.style.setProperty("--v",v);b.setAttribute("aria-valuenow",Math.round(v))}};
+/* 見本の進み。本物では、ここをAIからの知らせに替える */
+const flow=x=>{const P=[[0,2],[.12,16],[.2,24],[.34,44],[.72,80],[.8,86],[.95,97],[1,100]],i=Math.max(0,P.findLastIndex(p=>x>=p[0])),a=P[i],b=P[i+1]||a;return b===a?100:a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])};
+const halt=()=>{clearInterval(timer);timer=0};
+const run=focus=>{halt();v=2;sec=0;t0=performance.now();at="";wrap.dataset.glow="run";draw("run",focus);fill();marks();say("作り始めました");timer=setInterval(()=>{const x=(performance.now()-t0)/LEN;sec=x*LEN/1000;v=flow(Math.min(1,x));fill();if(x>=1)fin(ai.contains(document.activeElement))},200)};
+const fin=focus=>{halt();v=100;at="done";wrap.dataset.glow="done";draw("done",focus);marks();say("できました")};
+const idle=(focus,m)=>{halt();at="idle";wrap.dataset.glow="off";draw("idle",focus);marks();if(m)say(m)};
+const hold=k=>{if(k==="idle")return idle();if(k==="done"){if(st==="run")return fin();halt();v=97;wrap.dataset.glow="run";fill();at="done";marks();return setTimeout(()=>at==="done"&&fin(),calm()?0:350)}
+ halt();v=+k;sec=v/100*LEN/1000;at=k;wrap.dataset.glow="run";draw("run");fill();marks()};
+const copy=async(b,t,src)=>{let ok=1;try{await navigator.clipboard.writeText(t)}catch{ok=0;if(src.closest("details"))src.closest("details").open=true;getSelection().selectAllChildren(src);try{ok=document.execCommand("copy")}catch{}}const o=b.dataset.n??=b.textContent;b.textContent=ok?"写した":"選んだ所を写してください";say(b.textContent);setTimeout(()=>{if(b.isConnected)b.textContent=o},2000)};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.do){if(performance.now()-hit<400)return;hit=performance.now();if(d.do==="run"){const r=$("#req");if(r)req=r.value;run(true)}if(d.do==="stop")idle(true,"止めました。頼んだ文は残っています");if(d.do==="idle")idle(true);if(d.do==="copyout"){hit=-1e9;copy(b,OUT,$("#out"))}}
+ if(d.hold)hold(d.hold);
+ if(d.sw){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(d.sw==="unk"){unk=on;if(st==="run"){draw("run");fill()}}if(d.sw==="calm"){if(on)R.dataset.motion="reduce";else delete R.dataset.motion}if(d.sw==="theme")R.dataset.theme=on?"light":"dark"}
+ if(b.id==="copy")copy(b,$("#code").textContent,$("#code"))});
+document.addEventListener("input",e=>{if(e.target.id==="req"){req=e.target.value;try{sessionStorage.setItem("req",req)}catch{}}});
+const lit=()=>$("[data-sw=theme]").setAttribute("aria-pressed",getComputedStyle(R).colorScheme==="light");lit();new MutationObserver(lit).observe(R,{attributes:true,attributeFilter:["data-theme"]});
+ai.innerHTML=view.idle();marks();
+}
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 要る物は Python 3.9以上だけ。見本のページで新しい漢字を使った時だけ、fonttools と brotli も要る。
 """
 import base64
+import html
 import json
 import os
 import re
@@ -85,6 +86,9 @@ HUMAN = 'const HUMAN_RULES=' + J([[r['id'], r['pass_if'], r['level']] for r in R
 AUDIT = f'/* {NAME} {VERSION} の検査。画面に読み込み、uiAudit() を呼ぶ。返事の ng、warn、unknown、min を報告に写す。MIT License, Copyright (c) {YEAR} {HOLDER} */\n' + HUMAN + '\n' + read('kit', 'audit.js') + '\n' + read('kit', 'ground.js')
 
 
+GLOW = stamp(read('kit', 'glow.js'))
+
+
 def values_json():
     pub = [{k: v for k, v in p.items() if k != 'site'} for p in PATTERNS]
     return json.dumps(dict(name=NAME, version=VERSION, date=PRJ['date'], license='CC-BY-4.0', groups=GROUPS, rules=RULES, tokens=TOK, common=COMMON, patterns=pub, steps=[dict(title=s['title'], what=s['what']) for s in STEPS], decisions=DECISIONS, sources=SOURCES), ensure_ascii=False, indent=1) + '\n'
@@ -97,7 +101,7 @@ def rule_yaml(x):
          f"  use_when: {q(x['use_when'])}", f"  not_when: {q(x['not_when'])}"]
     if 'floor' in x:
         o += [f"  floor: {q(x['floor'])}", f"  aim: {q(x['aim'])}"]
-    return '\n'.join(o + [f"  pass_if: {q(x['pass_if'])}", f"  check: {x['check']}"])
+    return '\n'.join(o + [f"  pass_if: {q(x['pass_if'])}", f"  check: {x['check']}"] + ([f"  part: {x['part']}"] if 'part' in x else []))
 
 
 def rules_md():
@@ -235,6 +239,14 @@ boot();
 '''
 
 
+def glow_page():
+    """生成中の光を、触って見るページ。写すコードは、配る glow.js と同じ物"""
+    t = stamp(read('site', 'glow.html'))
+    for a, b in (('KIT', KIT), ('GLOW', GLOW), ('CODE', html.escape('<script>\n' + GLOW + '</script>\n', quote=False))):
+        t = t.replace('{{' + a + '}}', b)
+    return t
+
+
 # ---------- 住所だけを渡されたAIの入口 ----------
 def outside(path):
     """手で書くページの中の、住所と権利者の名前と、READMEの「AIへ」だけを入れ替える"""
@@ -277,6 +289,7 @@ def main():
     put(k + 'kit.css', KIT)
     put(k + 'plan.js', PLAN)
     put(k + 'audit.js', AUDIT)
+    put(k + 'glow.js', GLOW)
     put(k + 'values.json', values_json())
     slots = {p['id']: p['layout']['slots'] for p in FRAMES}
     for p in FRAMES:
@@ -288,10 +301,11 @@ def main():
     put(k + 'reference/sources.md', sources_md())
     body = skill_body()
     put(k + 'SKILL.md', stamp(read('text', 'skill-head.md')) + body)
-    chat = stamp(read('text', 'chat-head.md')) + body + '\n## 付け足し1. plan.js\n\n' + 'コードを動かせない時は、下の式を読んで、同じ答えを自分で出す。\n\n```js\n' + PLAN.strip() + '\n```\n\n## 付け足し2. kit.css\n\n画面のHTMLの `<style>` に、1字も変えずに全部入れる。\n\n```css\n' + KIT.strip() + '\n```\n'
+    chat = stamp(read('text', 'chat-head.md')) + body + '\n## 付け足し1. plan.js\n\n' + 'コードを動かせない時は、下の式を読んで、同じ答えを自分で出す。\n\n```js\n' + PLAN.strip() + '\n```\n\n## 付け足し2. kit.css\n\n画面のHTMLの `<style>` に、1字も変えずに全部入れる。\n\n```css\n' + KIT.strip() + '\n```\n\n## 付け足し3. glow.js\n\n「生成中の光」(4の章)を使う時だけ、画面の終わりの `<script>` に、1字も変えずに入れる。使わない画面には入れない。\n\n```js\n' + GLOW.strip() + '\n```\n'
     put(f'chat/{SLUG}-chat.md', chat)
     entrances(chat)
     put('docs/index.html', site())
+    put('docs/glow.html', glow_page())
     print(('違う物' if CHECK else '書いた物') + f' {len(changed)}件', *changed[:40], sep='\n  ' if changed else ' ')
     return 1 if CHECK and changed else 0
 

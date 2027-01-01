@@ -78,7 +78,7 @@ r.unknown                 // 機械では分からない所。人が見る
 D-Soulが決めるのは、骨格、押せる物の見分け方、読める字の線です。その上の表情は、あなたの物です。
 
 - **色、丸み、字体:** `kit.css` は直さず、後から同じ名前の値を上書きします。例は [`examples/team-brand/brand.css`](../examples/team-brand/brand.css)。替えたら、対比を測り直します。
-- **動き:** 時間と緩急の値は、公開された値から取った5つと4つです。[`reference/patterns.md`](../d-soul/reference/patterns.md) に、光の波と、つながる動きの作り方があります。
+- **動き:** 時間と緩急の値は、公開された値から取った5つと4つです。[`reference/patterns.md`](../d-soul/reference/patterns.md) に、光の波と、つながる動きの作り方があります。AIの生成を待つ箱には、[`glow.js`](../d-soul/glow.js) の光を付けられます。[見本を触る](https://moroecreate.github.io/d-soul/glow.html)
 - **外したい決まり:** 「原則」は、理由を1行書けば外せます。「必ず」の19件だけは外しません。
 
 客先に見せる時は、`reference/sources.md` が役に立ちます。「なぜこの大きさなのか」に、根拠の強さと出典で答えられます。研究が無い物は、無いと書いてあります。

@@ -218,6 +218,10 @@ gl_Position=vec4(z/R*2.-1.,0.,1.);gl_Position.y*=-1.;gl_PointSize=sz*D;v=vec4(C<
 const FS=`precision mediump float;varying vec4 v;varying float s;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float q=mix(1.-smoothstep(.55,1.,r),1.,step(.96,v.a));float k=s>1.5?q:s>.5?pow(max(0.,1.-r),2.):q;gl_FragColor=vec4(v.rgb*k,s>1.5?k*v.a:0.);}`;
 ```
 
+## 波の代わりの、縁の光(F16)
+
+F16の標準は、こちら。点の波は、絵が点から出来上がる見せ方を作り込む時だけ。光を使う時は、`now` の中の `card` を `glow.js` の光で包む。波と光は、両方は出さない(MOV-3)。付ける条件と書き方は、`SKILL.md` の4の章の「生成中の光」。
+
 ## 形が変わってつながる動き(A04)の作り方
 
 中身は押した瞬間に入れ替え、前の箱と同じ `data-m` を持つ板だけを重ねて動かす。途中でも次を押せる。動く物の全体は、リポジトリの `src/site/run.js` にある。

@@ -17,6 +17,7 @@ metadata:
 | `SKILL.md`(これ) | 最初に全部読む |
 | `plan.js` | 手順3。仕様を1つに決める |
 | `kit.css`、`starters/` | 手順4。部品と、骨格ごとのひな形 |
+| `glow.js` | AIが文や画像を作るのを、10秒以上待つ箱がある時だけ。4の章の「生成中の光」 |
 | `reference/rules.md` | 決まりの全文、値、使わない所。迷った決まりの番号で探す |
 | `reference/patterns.md` | 選んだ骨格と足す型の値。波と、つながる動きの作り方 |
 | `reference/values.md` | 色、大きさ、時間の値。自分の色に替える時 |

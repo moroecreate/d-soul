@@ -3,7 +3,7 @@ name: d-soul
 description: 日本語の画面(アプリ、管理画面、業務システム、Webの画面)を作る、直す、見直す時に使う。前提から仕様を1つに決め、決まった骨格と部品で組み、機械で測って直す。「画面を作って」「UIを直して」「見た目が毎回変わる」「AIっぽい見た目をやめたい」と言われた時も使う。
 license: コードはMIT、文章はCC-BY-4.0。LICENSE.txt を見る
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # D-Soul
@@ -17,6 +17,7 @@ metadata:
 | `SKILL.md`(これ) | 最初に全部読む |
 | `plan.js` | 手順3。仕様を1つに決める |
 | `kit.css`、`starters/` | 手順4。部品と、骨格ごとのひな形 |
+| `glow.js` | AIが文や画像を作るのを、10秒以上待つ箱がある時だけ。4の章の「生成中の光」 |
 | `reference/rules.md` | 決まりの全文、値、使わない所。迷った決まりの番号で探す |
 | `reference/patterns.md` | 選んだ骨格と足す型の値。波と、つながる動きの作り方 |
 | `reference/values.md` | 色、大きさ、時間の値。自分の色に替える時 |
@@ -161,7 +162,7 @@ let decided=-1e9; /* 決めた時に decided=performance.now() */
 document.querySelector("main").addEventListener("click",e=>{if(performance.now()-decided<400&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 ```
 
-`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。
+`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
 
 そのまま動くひな形が `starters/F01.html` から `starters/F16.html` にある。文と数を入れ替えて使う。
 
@@ -191,6 +192,7 @@ document.querySelector("main").addEventListener("click",e=>{if(performance.now()
 | 大きい字 | `<h1 class="say">あと3件</h1>`、数は `<p class="big">68<small>%</small></p>`。5〜8字は `say--long` |
 | 入力 | `<div class="field"><label for="a">指示(必須)</label><input id="a"></div>`。誤りは `aria-invalid="true"` と `<p class="error">直し方</p>` |
 | 進み | `<div class="bar" style="--v:62" role="progressbar" aria-label="表紙の進み" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i></i></div>` |
+| AIの生成を待つ箱の、縁の光 | `<div data-glow="run" data-v="62"><div class="card">…</div></div>`。使う条件は、下の「生成中の光」 |
 | ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで |
 | 最後の確認 | `<dialog data-dialog="confirm">`。取り消せない操作の前だけ。中は `<h2 tabindex="-1">`、1文、`pairs`、`choice data-danger`。F03の部品を使うが、画面は分けない |
 | 明暗の切り替え | `<button type="button" class="btn" data-theme-btn>明るい地</button>`。下のコードを足す |
@@ -212,6 +214,42 @@ B.onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{loca
 `data-theme` は、仕様に値がある時だけ `<html>` に書く。書かなければ、部品が端末の設定に従う。
 
 `uiPlan()` の `css` は、`kit.css` の下に貼る。使う人と端末に合わせた大きさになる。
+
+### 生成中の光
+
+AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成(MOV-5)。`glow.js` が動かし、色は `kit.css` に合う。
+
+**次の3つが全部当てはまる時は、頼みに無くても付ける。1つでも外れたら、付けない。**
+
+1. AIが文、画像、音声などを作っている途中を見せる
+2. 10秒以上かかる。または、かかる事がある
+3. その画面で待つ仕事が1つで、ほかに動き続ける物が無い(MOV-3)
+
+| 付けない所 | 代わり |
+|---|---|
+| 読み込み、保存、送信、検索、計算 | していることの言葉。10秒を超えたら、経過か `bar` を足す(TIM-2) |
+| 仕事がいくつも並ぶ画面(F14) | 状態の輪。F14の「呼んでいる物だけ光で囲む」は、止まった光の事で、これとは別 |
+| 点の波を自分で作り込んだF16 | 波だけ。波と光は、どちらか1つ |
+| 飾り、選んだ所、主役を目立たせたい所 | 光らせない(MAT-3) |
+
+```html
+<div id="job" data-glow="off"><div class="card"><h2>文を書いています</h2><p class="sub num">0:12 経過</p></div></div>
+```
+
+```js
+const job=document.querySelector("#job");
+job.dataset.glow="run";   /* 作り始めた時 */
+job.dataset.v=62;         /* 進み(0〜100)。分からない時は書かない。同じ長さの光が回る */
+job.dataset.glow="done";  /* できた時。輪が閉じて、1.4秒で消える */
+job.dataset.glow="off";   /* 止めた時、失敗した時。すぐ消える */
+```
+
+- 包むのは1つの箱だけ。F16では `now` の中の `card`。F16の標準はこの光で、点の波は、絵が点から出来上がる見せ方を作り込む時だけ。
+- できた物は、画面を分けずに、同じ箱に出す。閉じる輪が、その物を囲む。
+- 光だけで伝えない。していることを箱の中に字で書き、止めるボタンを同じ画面に置く。進みが分かれば数字と `bar`、分からなければ経過の時間(TIM-2)。分からない進みを、作り物の数字で見せない。
+- 光が回る間は、回る輪(`data-s="run"`)を一緒に回さない。箱の中には置かず、段の一覧の「今の段」は `<ul data-motion="reduce">` で止める。
+- 動きを減らす設定は `glow.js` が見る。その時は回らず、縁が進みの分だけ染まる。
+- 始め、できた、止めた、失敗したは、読み上げにも伝える(`role="status"`)。
 
 ## 5. 手がかりの仕分け
 
