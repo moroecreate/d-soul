@@ -317,25 +317,26 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/move.js
 | 飾り | 動かさない |
 
 ```html
-<ul data-move-list>
- <li class="card" data-move-card><button type="button" class="btn" data-move-open="#panel"><b data-move-title>返信の下書き</b></button></li>
-</ul>
+<main>
+ <ul data-move-list>
+  <li class="card" data-move-card><button type="button" class="btn" data-move-open="#panel"><b data-move-title>返信の下書き</b></button></li>
+ </ul>
+ <div class="pick" role="tablist" data-move-tabs aria-label="面">
+  <button type="button" class="btn" role="tab" aria-controls="a" aria-selected="true">下書き</button>
+  <button type="button" class="btn" role="tab" aria-controls="b" aria-selected="false">根拠</button>
+ </div>
+ <div data-move-views>
+  <section id="a" role="tabpanel" aria-label="下書き">…</section>
+  <section id="b" role="tabpanel" aria-label="根拠" hidden>…</section>
+ </div>
+</main>
 
-<!-- 広がる面は、body のすぐ下。大きさと置き場は、自分のCSSで決める -->
+<!-- 広がる面は main の外、body のすぐ下。大きさと置き場は、自分のCSSで決める -->
 <section id="panel" class="card" data-move-panel hidden role="dialog" aria-modal="true" aria-labelledby="pt" style="position:fixed;inset:12px;overflow:auto">
  <h1 id="pt" data-move-title>返信の下書き</h1>
  <p>中身</p>
  <div class="acts"><button type="button" class="btn" data-move-close>閉じる</button></div>
 </section>
-
-<div class="pick" role="tablist" data-move-tabs aria-label="面">
- <button type="button" class="btn" role="tab" aria-controls="a" aria-selected="true">下書き</button>
- <button type="button" class="btn" role="tab" aria-controls="b" aria-selected="false">根拠</button>
-</div>
-<div data-move-views>
- <section id="a" role="tabpanel" aria-label="下書き">…</section>
- <section id="b" role="tabpanel" aria-label="根拠" hidden>…</section>
-</div>
 ```
 
 - 開くたびに中身を替える時は、面の `moveopen` で入れる。Esc、戻るボタン、外側を押す、指で下へ引く、でも閉じ、押した札へ戻る。

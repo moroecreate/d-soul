@@ -13,7 +13,7 @@ const CSS=`
 .move-ink{background:var(--move-ink,var(--g3,light-dark(#D3DEE8,#28343F)))}
 .move-plate{background:var(--edge,light-dark(#5F6F7D,#75848F))}.move-plate+.move-plate{background:var(--move-bar,var(--g2,light-dark(#fff,#1B242C)))}
 [data-move-bar=bottom][data-move-small]{pointer-events:none}[data-move-small] [aria-selected=true]{pointer-events:auto}
-[data-move-away]{opacity:0!important}[data-move-panel]{overscroll-behavior:contain;overflow-x:clip}[data-move-panel] [data-move-title]:focus{outline:none}
+[data-move-away]{opacity:0!important}[data-move-panel]{overscroll-behavior:contain;overflow-x:clip}:where([data-move-panel]){z-index:40}[data-move-panel] [data-move-title]:focus{outline:none}
 .move-scrim{position:fixed;inset:0;background:rgb(4 8 12/.6);opacity:0;touch-action:none}.move-rim{position:fixed;pointer-events:none;transform-origin:0 0}
 .move-face{position:absolute;z-index:1;overflow:hidden;pointer-events:none}
 [data-move-grip]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}[data-move-held]{z-index:3;cursor:grabbing}
