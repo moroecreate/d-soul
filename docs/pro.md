@@ -80,6 +80,7 @@ D-Soulが決めるのは、骨格、押せる物の見分け方、読める字�
 - **色、丸み、字体:** `kit.css` は直さず、後から同じ名前の値を上書きします。例は [`examples/team-brand/brand.css`](../examples/team-brand/brand.css)。替えたら、対比を測り直します。
 - **動き:** 時間と緩急の値は、公開された値から取った5つと4つです。[`reference/patterns.md`](../d-soul/reference/patterns.md) に、光の波と、つながる動きの作り方があります。AIの生成を待つ箱には、[`glow.js`](../d-soul/glow.js) の光を付けられます。[見本を触る](https://moroecreate.github.io/d-soul/glow.html)
 - **写真の上のボタン:** [`lens.js`](../d-soul/lens.js) の曲がるガラスを付けられます。使うのは、写真を見る、選ぶ画面の、短い言葉のボタンだけ。付ける条件は `SKILL.md` の「曲がるガラス」にあります。[見本を触る](https://moroecreate.github.io/d-soul/lens.html)
+- **一覧から開く動き:** [`move.js`](../d-soul/move.js) で、押した札が広がって開き、元の札へ戻ります。切り替え、並べ替え、読み進めるとまとまる棒も付けられます。付ける所は `SKILL.md` の「つながる動き」にあります。[見本を触る](https://moroecreate.github.io/d-soul/move.html)
 - **外したい決まり:** 「原則」は、理由を1行書けば外せます。「必ず」の19件だけは外しません。
 
 客先に見せる時は、`reference/sources.md` が役に立ちます。「なぜこの大きさなのか」に、根拠の強さと出典で答えられます。研究が無い物は、無いと書いてあります。

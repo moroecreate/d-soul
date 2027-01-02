@@ -5,7 +5,7 @@
 返す物の約束:
 
 1. 先に、仮定した前提、選んだ骨格の番号、終えることの1文を、3行以内で書く
-2. 次に、1枚で動くHTMLを返す。`<style>` に、下の「付け足し2」のCSSを全部入れる。「生成中の光」(4の章)を使う時だけ、「付け足し3」を画面の終わりの `<script>` に入れる。「曲がるガラス」(4の章)のコードは長いので、この1枚には入れていない。使う時だけ、そこに書いた住所から取る。外のファイル、画像、字体は読み込まない
+2. 次に、1枚で動くHTMLを返す。`<style>` に、下の「付け足し2」のCSSを全部入れる。「生成中の光」(4の章)を使う時だけ、「付け足し3」を画面の終わりの `<script>` に入れる。「曲がるガラス」と「つながる動き」(4の章)のコードは長いので、この1枚には入れていない。使う時だけ、そこに書いた住所から取る。外のファイル、画像、字体は読み込まない
 3. 最後に、外した決まり、自分で決めた事、試していない事を書く。測っていない物を「合格」と書かない
 4. 相手が初めての人なら、返事の初めに、普通の言葉で2〜3行と、次にする事を1つだけ書く。1と3の記録は、その後ろに分けて置く
 
@@ -146,7 +146,7 @@ let decided=-1e9; /* 決めた時に decided=performance.now() */
 document.querySelector("main").addEventListener("click",e=>{if(performance.now()-decided<400&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 ```
 
-`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` と `lens.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
+`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js`、`lens.js`、`move.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
 
 そのまま動くひな形が `starters/F01.html` から `starters/F16.html` にある。文と数を入れ替えて使う。
 
@@ -179,6 +179,7 @@ document.querySelector("main").addEventListener("click",e=>{if(performance.now()
 | AIの生成を待つ箱の、縁の光 | `<div data-glow="run" data-v="62"><div class="card">…</div></div>`。使う条件は、下の「生成中の光」 |
 | ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで。字が多い面は、こちら |
 | 写真の上に浮く、短い言葉のボタン | `<button type="button" class="btn" data-lens>次の写真</button>`。使う条件と包み方は、下の「曲がるガラス」 |
+| 押した札が広がって開く、切り替え、並べ替え、まとまる棒 | `data-move-open`、`data-move-tabs`、`data-move-list`、`data-move-bar`。付ける所と付けない所は、下の「つながる動き」 |
 | 最後の確認 | `<dialog data-dialog="confirm">`。取り消せない操作の前だけ。中は `<h2 tabindex="-1">`、1文、`pairs`、`choice data-danger`。F03の部品を使うが、画面は分けない |
 | 明暗の切り替え | `<button type="button" class="btn" data-theme-btn>明るい地</button>`。下のコードを足す |
 | 表 | `<div class="scroll"><table class="table">` |
@@ -274,6 +275,58 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 - スイッチも付く: `<button type="button" data-lens-switch role="switch" aria-checked="false">通知を出す</button>`。握る間だけ、つまみがガラスになる。切り替わると `change` が届く。すぐ効いて、すぐ戻せる設定だけに使う。スイッチのためだけに `lens.js` を入れない。
 - 検査では、ガラスの縁の光を枠と数えないので、`SHP-1` の注意が出る。字の対比も、後ろの写真までは測れない。縁と字が見えることを人が見て、残した理由を報告に書く。
 
+### つながる動き
+
+押した札が広がって開き、元の札へ戻る。切り替え、足す、消す、並べ替え、読み進めた時の上下の棒も、途中から向きを変えられる。`move.js` が動かす。コードは長いので、チャットに渡す1枚には入れていない。使う時だけ、ここから原文のまま取る。
+
+https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/move.js
+
+**1字も変えずに入れられる時だけ、使う。取れない、または長くて写し切れない時は、付けない。** 付けなくても、画面の仕事は終えられる。その時は、中身をすぐ入れ替える(MOV-1)。
+
+| 場面 | 付ける印 |
+|---|---|
+| 一覧の1件が、そのまま次の画面になる(A04) | 札に `data-move-card`、押す所に `data-move-open="#panel"`、題に `data-move-title` |
+| 画面や段の切り替え | 並びに `data-move-tabs`、面の親に `data-move-views` |
+| 一覧に足す、消す、並べ替える | `<ul>` に `data-move-list`。持って動かすなら、中のボタンに `data-move-grip` |
+| スマホで長く読む画面の、上下の棒(MOV-6) | 上の棒に `data-move-bar="top"`、下の棒に `data-move-bar="bottom"` |
+
+| 付けない所 | 代わり |
+|---|---|
+| 離れた用件へ飛ぶ移動 | すぐ入れ替える。つながりがうそになる |
+| 取り消せない操作の確認 | `<dialog data-dialog="confirm">` |
+| 1秒に何度も変わる数や一覧 | 動かさずに替える |
+| 進み具合や「止める」を載せた棒、選んでいる途中の棒 | まとめない。その間だけ `data-move-hold` を付ける |
+| 飾り | 動かさない |
+
+```html
+<ul data-move-list>
+ <li class="card" data-move-card><button type="button" class="btn" data-move-open="#panel"><b data-move-title>返信の下書き</b></button></li>
+</ul>
+
+<!-- 広がる面は、body のすぐ下。大きさと置き場は、自分のCSSで決める -->
+<section id="panel" class="card" data-move-panel hidden role="dialog" aria-modal="true" aria-labelledby="pt" style="position:fixed;inset:12px;overflow:auto">
+ <h1 id="pt" data-move-title>返信の下書き</h1>
+ <p>中身</p>
+ <div class="acts"><button type="button" class="btn" data-move-close>閉じる</button></div>
+</section>
+
+<div class="pick" role="tablist" data-move-tabs aria-label="面">
+ <button type="button" class="btn" role="tab" aria-controls="a" aria-selected="true">下書き</button>
+ <button type="button" class="btn" role="tab" aria-controls="b" aria-selected="false">根拠</button>
+</div>
+<div data-move-views>
+ <section id="a" role="tabpanel" aria-label="下書き">…</section>
+ <section id="b" role="tabpanel" aria-label="根拠" hidden>…</section>
+</div>
+```
+
+- 開くたびに中身を替える時は、面の `moveopen` で入れる。Esc、戻るボタン、外側を押す、指で下へ引く、でも閉じ、押した札へ戻る。
+- 足す、消す、並べ替えるは、ふつうにHTMLを変えるだけ。`data-move-grip` は上下のキーでも動き、終わると `movesort` が届く。見える字(「移動」など)を添える(ICO-1)。消した後の「元に戻す」は、自分で置く。
+- 棒がまとまるのは、幅640px以下か、高さ500px以下の画面だけ。下の棒は、今いる所の札だけが残る。`html` に `scroll-padding` を書き、キーボードの今の場所が棒に隠れないようにする。
+- 具合は `:root{--move-speed:1;--move-bounce:.3}` で変える。速さ0.5〜2、はずみ0〜1。時間は `--t-move` と `--t-out` から取る(MOV-2)。はずみと、棒が出入りする距離は仮の値。
+- 動きを減らす設定では、動かずに入れ替わり、棒も出たままになる(TIM-3)。画面の中の切り替えで止める時は `<html data-motion="reduce">`。
+- 検査では、まとまって隠れた札に `TCH-1` の「押せない」が出る。まとまる前の画面も測り、残した理由を報告に書く。
+
 ## 5. 手がかりの仕分け
 
 画面の部品を全部、この4つに分けた表を作る。「隠れた」と「偽の」が0になるまで直す。
@@ -288,9 +341,9 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 書き方: `部品の名前 | 押せるか | 押せる形か | 分け方 | 直した事`
 
 
-## 6. 決まり(86件)
+## 6. 決まり(87件)
 
-必ず19、原則53、試す14。「必ず」は下の表で全部守る。原則と試すは題だけを載せた。値と使わない所は `reference/rules.md` を番号で引く。
+必ず19、原則53、試す15。「必ず」は下の表で全部守る。原則と試すは題だけを載せた。値と使わない所は `reference/rules.md` を番号で引く。
 
 | 番号 | する事 | 割ったら不合格 |
 |---|---|---|
@@ -338,7 +391,7 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 
 **STA 状態と戻り道** STA-1 状態は、輪の形で見分ける、STA-2 取り消せる操作は、確認より「元に戻す」、STA-4 説明は、初めて開いた時の1行だけにする
 
-**MOV 動き** MOV-1 中身はすぐ入れ替え、動きは上に重ねる、MOV-2 動きの時間と緩急は、表から取る、MOV-3 動き続ける物は、1画面に1つ、MOV-5 待つ光は、静まりながら完成へつなげる
+**MOV 動き** MOV-1 中身はすぐ入れ替え、動きは上に重ねる、MOV-2 動きの時間と緩急は、表から取る、MOV-3 動き続ける物は、1画面に1つ、MOV-5 待つ光は、静まりながら完成へつなげる、MOV-6 読み進めて棒をまとめても、今いる場所と戻り方を残す
 
 **TIM 割り込みと待ち** TIM-2 待たせる間は、進み具合を言葉で見せる、TIM-3 動きは、減らせるようにする
 
@@ -369,7 +422,7 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 コードを動かせない時は、下の式を読んで、同じ答えを自分で出す。
 
 ```js
-/* D-Soul 1.2.0 仕様を1つに決める。MIT License, Copyright (c) 2027 もろえ */
+/* D-Soul 1.3.0 仕様を1つに決める。MIT License, Copyright (c) 2027 もろえ */
 const FRAMES=[{"id":"F01","name":"大きな文字は1行だけ","job":"知らせる","items":"1つの事実","who":"初めての人にも使える","line":"大きな文字は、1画面に1行だけ。","slots":[["say","大きい1行。4字まで。5〜8字は .say--long"],["act","進むボタン1つ"],["list","残りの一覧。3件まで"]]},{"id":"F02","name":"数字を主役にする","job":"数を確かめる","items":"1つの値と内訳3つまで","who":"初めての人にも使える","line":"数字は1つだけ大きく。単位と内訳は小さく。","slots":[["value","主役の数字1つと、何の数か(割合なら、何の割合か)の1文"],["parts","内訳。3つまで"],["act","進むボタン1つ"]]},{"id":"F03","name":"余白で主役を作る","job":"1つを決める","items":"1つのかたまり","who":"初めての人にも使える","line":"小さく置いて、周りを空ける。","slots":[["box","決めること、事実3つまで、同じ大きさの2つのボタン"]]},{"id":"F04","name":"格子を1点だけ破る","job":"多くの中から1つを見る","items":"同じ物が7〜30","who":"慣れた人向け","line":"そろえた格子の中で、1つだけ大きくする。","slots":[["head","題と、何件あるか"],["grid","同じ升の格子。開いた1つだけ、縦横を広くする"]]},{"id":"F05","name":"線だけで組む","job":"記録を確かめる","items":"名前と値の組が4〜12","who":"初めての人にも使える","line":"太い線1本と細い線で分ける。面は使わない。","slots":[["head","題と、記録の番号"],["records","名前と値の組。線だけで分ける"],["act","ほかの操作"]]},{"id":"F06","name":"下に主役を置く","job":"同じ操作を繰り返す","items":"操作1つと、控え3つまで","who":"初めての人にも使える","line":"押す所を、親指の届く下に大きく置く。","slots":[["now","いま決める1件"],["act","進む、やめる。いつも同じ場所"],["log","済んだ数と、直前の結果"]]},{"id":"F07","name":"左の軸を1本通す","job":"文章と予定を読む","items":"短い見出しと文の組","who":"初めての人にも使える","line":"全部の文字の左端を、1本の縦線にそろえる。","slots":[["head","題と、いまの行の要約"],["axis","時刻は左の軸、文は右。左端をそろえる"],["act","進むボタン1つ"]]},{"id":"F08","name":"順番を背骨にする","job":"順に進める","items":"3〜6段","who":"初めての人にも使える","line":"順番を1本の線にし、いまの段だけを開く。","slots":[["steps","3〜6段。いまの段だけを開く"],["act","次へ、1つ前へ"]]},{"id":"F09","name":"2つに割って比べる","job":"比べる","items":"2つだけ","who":"初めての人にも使える","line":"2つに割り、決めたい方を広くする。対等なら半分ずつ。","slots":[["before","前の版(対等なら、先に頼まれた方)。変わった所に線"],["after","決めたい版。幅6割(対等なら5割)"],["act","使う、使わない(対等なら、Aにする、Bにする)。同じ大きさ"]]},{"id":"F10","name":"1行だけ開く","job":"並ぶ件を1つずつ処理する","items":"5〜30件のうち1件","who":"慣れた人向け","line":"詰めた一覧の中で、1行だけを大きく開く。","slots":[["head","題と、残りの件数"],["queue","行の一覧。1行だけ開き、その中に判断材料と2つのボタン"],["act","まとめて実行する画面だけ。全部決まったら出す主役のボタン"]]},{"id":"F11","name":"横の一覧と作業面","job":"行き来して続ける","items":"3〜50件と、その中身","who":"慣れた人向け。初めての人には一覧に件数を添える","line":"一覧は残る。選んだ名前が、作業面の題になる。","slots":[["list","一覧。行は44px"],["work","選んだ物の中身と、主役のボタン1つ"],["side","数字、履歴、根拠"]]},{"id":"F12","name":"命令を打つ入口","job":"命じる","items":"操作が10を超える道具","who":"慣れた人向け。候補を先に見せるので、初めてでも選べる","line":"場所を覚えなくても、打てば届く。","slots":[["ask","1つの欄"],["hits","候補。6件まで"],["now","いま動いている物"]]},{"id":"F13","name":"暗い作業面","job":"同じ物を見回る","items":"同じ物が8〜40","who":"慣れた人向け","line":"地を暗くし、選んだ所だけ後ろから照らす。","slots":[["head","題と、状態ごとの数"],["map","同じ大きさの升。選んだ升だけ光る"],["detail","選んだ升の中身"]]},{"id":"F14","name":"並んで走る仕事","job":"並ぶ仕事を見張る","items":"同時に動く仕事が2〜12","who":"慣れた人向け","line":"走っている物は細く、呼んでいる物だけ光で囲む。","slots":[["head","動いている数と、呼んでいる数"],["lanes","仕事1つに1行。状態、進み、次の操作"],["detail","呼んでいる仕事の中身"]]},{"id":"F15","name":"提案を受ける・戻す","job":"AIの直しを決める","items":"直しが2つ以上","who":"初めての人にも使える","line":"AIの直しは、理由と並べ、同じ大きさの選択で受ける。","slots":[["body","本文。直しのある所に線"],["fix","いまの直し1つと理由、同じ大きさの2つのボタン"],["rest","残りの直しの一覧"]]},{"id":"F16","name":"生成中の波","job":"待つ","items":"10秒以上の生成1つ","who":"初めての人にも使える。進みの数字と止めるボタンがある","line":"点の明るさだけがうねる。静まるほど、完成が近い。","slots":[["now","いま何をしているかの1文と、進み"],["act","止める。終わったら、次に進むボタン"],["log","終わった段と、残り"]]}],ADDS=[{"id":"A01","name":"ガラスの操作層","job":"中身の上に操作を浮かせる","line":"透けるのは操作だけ。中身は止めずに見せる。"},{"id":"A02","name":"光のグラデーションの面","job":"1つの数を光の量で見せる","line":"光の量が、進み具合を表す。"},{"id":"A03","name":"同心の形","job":"入れ子の面を作る","line":"内側の丸みは、外側の丸みから余白を引く。"},{"id":"A04","name":"形が変わってつながる遷移","job":"押した物を開く","line":"押した札が、そのまま次の画面の主役になる。"},{"id":"A05","name":"浮く道具箱","job":"その場で直させる","line":"道具は、押した所から出て、そこへ戻る。"},{"id":"A06","name":"層の奥行き","job":"理由へ降りる","line":"来た道が、上に重なって残る。"},{"id":"A07","name":"流れる文字","job":"文章ができるそばから見せる","line":"書けた所から、青から白へ乾く。"},{"id":"A08","name":"状態の気配","job":"6つの状態を見分ける","line":"輪の形で、7つの状態が分かる。"}],MUSTS=["SIG-1","SIG-2","CON-1","ICO-1","TYP-5","COL-1","COL-2","COL-3","MAT-2","TCH-1","TCH-6","TCH-7","SHP-1","INF-5","STA-3","MOV-4","TIM-1","EVA-1","EVA-2"];
 /* uiPlan(): 前提から、画面の仕様を1つに決める。同じ答えには、いつも同じ仕様を返す。依存なし */
 function uiPlan(c = {}) {
@@ -390,7 +443,7 @@ function uiPlan(c = {}) {
   if (mm && a.device !== "phone") note.push("端末の1pxが何mmかを測り、押す所の大きさを計算し直す");
   if (senior) note.push("字が大きいので、収まらない時は縮めずに縦へ送らせる");
   return {
-    guide: "D-Soul 1.2.0", goal: a.goal || "(未記入)",
+    guide: "D-Soul 1.3.0", goal: a.goal || "(未記入)",
     html: { lang: "ja", "data-audience": a.audience, "data-device": a.device, "data-posture": a.posture, "data-theme": theme === "端末の設定に従う" ? undefined : theme },
     theme: { initial: theme, switch: "1回で替えられる。次も覚えている" },
     frame: { id: f.id, name: f.name, job: f.job, items: f.items, principle: f.line },
@@ -414,7 +467,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { uiPlan, 
 画面のHTMLの `<style>` に、1字も変えずに全部入れる。
 
 ```css
-/* D-Soul 1.2.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
+/* D-Soul 1.3.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
 :root{color-scheme:dark;
 --g0:#0B0F13;--g1:#131A20;--g2:#1B242C;--g3:#28343F;
 --ink:#DCE4EB;--sub:#A6B3BE;--gsub:#C6D0D9;--edge:#75848F;--hair:#2A353F;
@@ -599,7 +652,7 @@ ins{text-decoration:underline;text-decoration-thickness:3px;text-underline-offse
 「生成中の光」(4の章)を使う時だけ、画面の終わりの `<script>` に、1字も変えずに入れる。使わない画面には入れない。
 
 ```js
-/* D-Soul 1.2.0 生成中の光。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+/* D-Soul 1.3.0 生成中の光。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
    AIが作っている間だけ、箱の縁を光が回る。進むほど尾が伸びて静まり、輪が閉じたら完成
    1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
    2. 光らせる箱を1つだけ、data-glow="off" を付けた div で包む。箱の角の丸みに、光が合う

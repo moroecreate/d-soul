@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- @@NAME@@ @@VERSION@@ つながる動きの見本。MIT License, Copyright (c) @@YEAR@@ @@HOLDER@@。
+     このファイルは src/build.py が作る。直す時は src/site/move.html と src/kit/move.js を直す。 -->
+<html lang="ja" data-audience="expert" data-device="phone" data-posture="seated" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>つながる動き | @@NAME@@</title>
+<meta name="description" content="押した札が広がって開き、元の札へ戻る。切り替え、並べ替え、スクロールでまとまる棒も、途中から向きを変えられる。@@NAME@@の部品の見本。">
+<style>{{KIT}}</style>
+<style>
+html{scroll-padding:72px 0 104px}body{overflow-x:clip}
+.bar1{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:var(--g0);border-bottom:1px solid var(--hair)}.bar1 b{font-size:1rem}
+.pg{padding:20px 16px 120px;max-width:1240px;margin:0 auto}.pg>div>section{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.pg section[hidden]{display:none}.pg h1,.pg p,.pg li{word-break:auto-phrase}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.hd .acts{align-items:center}
+/* 札 */
+.jobs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;border:1px solid var(--edge);border-radius:20px;background:var(--g1);padding-inline-end:6px}
+.go{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 12px;align-items:center;min-height:76px;padding:12px 4px 12px 16px;border:0;border-radius:19px;background:transparent;color:var(--ink);font:inherit;line-height:1.4;text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.go b{font-size:1.0625rem;font-weight:600}.go .sub{grid-column:2}.job:has(.go:hover){background:var(--g2)}
+.job .btn{min-width:56px;padding:8px 6px;font-size:.875rem;border-color:transparent;color:var(--acc);background:transparent}.job .btn:hover{background:var(--g3)}
+.grip{display:grid;place-content:center;justify-items:center;gap:1px;width:44px;height:52px;padding:0;font-size:.875rem;line-height:1.3;border:0;border-radius:14px;background:transparent;color:var(--sub);cursor:grab}.grip:hover{background:var(--g3)}.grip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.job[data-move-held]{border-color:var(--acc);background:var(--g2)}
+.none{padding:40px 0;color:var(--sub)}
+/* 広がる面 */
+.panel{position:fixed;inset:8px;z-index:40;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:16px;align-content:start;box-sizing:border-box;overflow:auto;padding:20px 20px 0;border:1px solid var(--hair);border-radius:var(--r);background:var(--g1)}
+.panel h1{font-size:1.5rem}.top{display:grid;gap:10px}.top .state{color:var(--sub);font-size:.875rem}.panel .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg{display:flex;padding:4px;border-radius:18px;background:var(--g0)}.seg [role=tab]{flex:1}
+[role=tab]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:14px;background:transparent;color:var(--sub);font:600 1rem/1.25 var(--f);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}[role=tab][aria-selected=true]{color:var(--ink)}
+.face{display:grid;gap:12px;align-content:start;padding-bottom:12px}.face[hidden]{display:none}.face p{line-height:1.8}
+.foot{position:sticky;bottom:0;display:flex;gap:8px;margin-inline:-20px;padding:12px 20px 16px;background:var(--g1);border-top:1px solid var(--hair)}.foot .btn{min-height:56px;flex:1 1 auto;padding-inline:12px}
+/* 下の棒 */
+.dock{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;pointer-events:none}.dock>*{pointer-events:auto}
+.nav{flex:1;display:flex;padding:6px;border-radius:30px}.nav [role=tab]{flex:1;min-height:48px;border-radius:24px}.nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock .btn--main{min-height:60px;min-width:72px;border-radius:30px}.dock .btn--main:hover{transform:none}
+.toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 18px;border:1px solid var(--edge);border-radius:28px;background:var(--g2);opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity var(--t-fx) linear,transform var(--t-fx) var(--e-in),visibility 0s var(--t-fx)}.toast .btn{flex:none;white-space:nowrap}.toast.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+/* 調整 */
+.tune{gap:18px}.tune h2,.use h2{font-size:1rem}.tn{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.tn label{font-weight:600}.tn output{font-variant-numeric:tabular-nums}.ln{grid-column:1/-1;display:flex;align-items:center;gap:12px}.ln .btn{flex:none;padding:8px 12px}
+.ln input{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;margin:0;border:0 solid var(--edge);background:transparent;cursor:pointer;touch-action:pan-y}
+.ln input::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid var(--edge);background:linear-gradient(90deg,var(--acc) calc(var(--v,50)*1%),var(--g3) 0)}.ln input::-moz-range-track{height:8px;border-radius:4px;border:1px solid var(--edge);background:var(--g3)}.ln input::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
+.ln input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--main);border:3px solid var(--g1);box-shadow:0 0 0 2px var(--edge)}.ln input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--main);border:3px solid var(--g1);box-shadow:0 0 0 2px var(--edge)}.ln input:disabled{opacity:.45}
+.doc{display:grid;gap:16px;max-width:35em}.doc h2{margin-top:16px;font-size:1.25rem}.doc .read{margin:0}
+.use ol{display:grid}.use li{padding:12px 0;border-top:1px solid var(--hair)}.use section,.note{display:grid;gap:12px}.note{max-width:35em}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:1rem;line-height:1.6}code{color:var(--acc);overflow-wrap:anywhere}.use .ex{display:block;color:var(--ink);margin-top:4px}
+pre{margin:0;padding:16px;border-radius:16px;background:var(--g1);white-space:pre-wrap;overflow-wrap:anywhere;max-height:60svh;overflow-y:auto}
+summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--edge);border-radius:999px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:var(--g3)}details[open] summary{margin-bottom:12px}
+.wide{display:none}
+@media (max-width:359px){.nav [role=tab]{padding-inline:8px}.nav svg{display:none}}
+@media (min-width:641px){.toast{left:auto;right:24px;width:420px}.dock{left:50%;right:auto;width:520px;margin-left:-260px}.panel{inset:0;margin:auto;width:min(720px,calc(100% - 64px));height:min(640px,calc(100% - 64px));padding:28px 32px 0}.panel h1{font-size:2rem}.foot{margin-inline:-32px;padding:12px 32px 20px;justify-content:flex-end}.foot .btn{flex:0 1 auto;padding-inline:24px}
+.jobs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.job{grid-template-columns:minmax(0,1fr) auto;align-content:space-between;padding:0 8px 8px}.go{grid-column:1/-1;margin-inline:-8px;min-height:96px;padding:18px 18px 8px;align-content:start}.job .btn{justify-self:start;margin-inline-start:4px;padding-inline:12px}}
+@media (min-width:1008px){html{scroll-padding:24px 0}.bar1{display:none}.wide{display:inline-flex}.dock{left:max(24px,calc(50% - 596px));top:40px;bottom:auto;right:auto;margin:0;width:176px}.dock .btn--main{display:none}.nav{flex-direction:column;border-radius:24px;--move-bar:var(--g1);padding:8px}.nav [role=tab]{justify-content:flex-start;padding-inline:16px;border-radius:16px}.pg{padding:40px 24px 80px 224px}h1{font-size:2rem}.toast{bottom:24px}
+#jobs{grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px}#jobs>.hd{grid-column:1/-1}#jobs>.tune{align-self:start;position:sticky;top:40px}.list{min-width:0}}
+</style>
+</head>
+<body>
+<header class="bar1" data-move-bar="top"><b>つながる動き</b><button type="button" class="btn" data-slow aria-pressed="false">ゆっくり</button></header>
+<main class="pg"><div data-move-views="page">
+ <section id="jobs" role="tabpanel" aria-label="仕事">
+  <div class="hd"><h1>仕事 <span class="num" id="n"></span></h1><div class="acts"><button type="button" class="btn" id="sort">状態の順に並べる</button><button type="button" class="btn btn--main wide" data-add data-priority="main">足す</button></div></div>
+  <div class="list"><ul class="jobs" id="list" data-move-list></ul><p class="none" id="none" hidden>全部済んだ。「足す」で、次の仕事を頼める。</p></div>
+  <div class="card tune" data-move-with role="group" aria-label="動きの具合">
+   <div class="tn"><label for="spd">はやさ</label><output id="spd-v" for="spd">100%</output><div class="ln"><button type="button" class="btn" data-step="-1" data-for="spd" aria-label="動きを遅くする">遅く</button><input type="range" id="spd" min="50" max="200" step="10" value="100"><button type="button" class="btn" data-step="1" data-for="spd" aria-label="動きを速くする">速く</button></div></div>
+   <div class="tn"><label for="bnc">はずみ</label><output id="bnc-v" for="bnc">30%</output><div class="ln"><button type="button" class="btn" data-step="-1" data-for="bnc" aria-label="はずみを弱くする">弱く</button><input type="range" id="bnc" min="0" max="100" step="10" value="30"><button type="button" class="btn" data-step="1" data-for="bnc" aria-label="はずみを強くする">強く</button></div></div>
+   <p class="sub" id="tsay" hidden>動きを減らす間は、動かずに入れ替わる。</p>
+   <div class="acts"><button type="button" class="btn" id="reset">最初に戻す</button><button type="button" class="btn" id="vcopy">値を写す</button></div>
+   <div class="pick"><button type="button" class="btn" data-slow aria-pressed="false">ゆっくり</button><button type="button" class="btn" id="calm" aria-pressed="false">動きを減らす</button><button type="button" class="btn" id="lite" aria-pressed="false">明るい地</button></div>
+  </div>
+ </section>
+ <section id="read" role="tabpanel" aria-label="読む" hidden><div class="doc" id="doc"></div></section>
+ <section id="use" class="use" role="tabpanel" aria-label="使う" hidden>
+  <h1>自分の画面に足す</h1>
+  <ol>
+   <li>コードを写して、HTMLの <code>&lt;/body&gt;</code> の前に貼る。</li>
+   <li>開く札と、広がる面をつなぐ。面は <code>&lt;body&gt;</code> のすぐ下に置く。<code class="ex">&lt;button data-move-open="#panel"&gt;&lt;b data-move-title&gt;題&lt;/b&gt;&lt;/button&gt;<br>&lt;section id="panel" data-move-panel hidden&gt;<br>&nbsp;&lt;h1 data-move-title&gt;題&lt;/h1&gt;<br>&nbsp;&lt;button data-move-close&gt;閉じる&lt;/button&gt;<br>&lt;/section&gt;</code></li>
+   <li>面の切り替え。<code class="ex">&lt;div data-move-tabs role="tablist"&gt;&lt;button role="tab" aria-selected="true" aria-controls="a"&gt;下書き&lt;/button&gt;…&lt;/div&gt;<br>&lt;div data-move-views data-move-swipe&gt;&lt;section id="a"&gt;…&lt;/section&gt;…&lt;/div&gt;</code></li>
+   <li>一覧に <code>data-move-list</code> を付ける。足す、消す、並べ替えるは、ふつうにHTMLを変えるだけ。</li>
+   <li>下の棒に <code>data-move-bar="bottom"</code>、上の棒に <code>data-move-bar="top"</code>。隠したくない間は <code>data-move-hold</code>。</li>
+   <li>具合を変える。上で選んだ値は、写すコードにも入る。<code class="ex">:root{<span class="vals">--move-speed:1;--move-bounce:.3</span>}</code></li>
+  </ol>
+  <div class="note"><p>途中で止めても、今の場所と速さから次の動きへつながる。動いている間も、次を押せる。</p><p>AIに頼む時は、<a href="@@REPO@@">@@NAME@@のURL</a>を渡す。付ける条件も、AIがそこで読む。</p><p>はやさの100%は、350ms。はずみと、棒が出入りする距離は仮の値。</p><p>iPhone、Safari、Windowsの実機、読み上げ、人の感じ方は、まだ確かめていない。</p></div>
+  <div class="acts"><button type="button" class="btn" id="copy">コードを写す</button></div>
+  <details><summary>コードを見る</summary><pre id="code" tabindex="0">{{CODE}}</pre></details>
+ </section>
+</div></main>
+<div class="dock"><div class="nav" role="tablist" aria-label="画面" data-move-tabs data-move-bar="bottom">
+ <button type="button" role="tab" aria-selected="true" aria-controls="jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>仕事</button>
+ <button type="button" role="tab" aria-selected="false" aria-controls="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.600-4.500-2-8-2v13c3.500 0 6 .4 8 2 2-1.600 4.500-2 8-2V5c-3.500 0-6 .4-8 2zM12 7v13"/></svg>読む</button>
+ <button type="button" role="tab" aria-selected="false" aria-controls="use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>使う</button></div>
+ <button type="button" class="btn btn--main" data-add id="add" data-priority="main">足す</button></div>
+<div class="toast" role="status" id="toast"><span id="tmsg"></span><button type="button" class="btn" id="undo">元に戻す</button></div>
+<section class="panel" id="panel" data-move-panel role="dialog" aria-modal="true" aria-labelledby="pt" hidden>
+ <div class="top"><h1 id="pt" data-move-title></h1><p class="state" id="ps"></p></div>
+ <dl class="stats" id="pn"></dl>
+ <div class="seg" role="tablist" aria-label="中身" data-move-tabs><button type="button" role="tab" aria-selected="true" aria-controls="p1">下書き</button><button type="button" role="tab" aria-selected="false" aria-controls="p2">根拠</button><button type="button" role="tab" aria-selected="false" aria-controls="p3">記録</button></div>
+ <div data-move-views data-move-swipe><section class="face" id="p1" role="tabpanel" aria-label="下書き"></section><section class="face" id="p2" role="tabpanel" aria-label="根拠" hidden></section><section class="face" id="p3" role="tabpanel" aria-label="記録" hidden></section></div>
+ <div class="foot"><button type="button" class="btn" data-move-close>閉じる</button><button type="button" class="btn" id="first">一番上へ</button><button type="button" class="btn btn--main" id="fin">済みにする</button></div>
+</section>
+<p class="vh" role="status" id="live"></p>
+<script>
+{{MOVE}}</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),R=document.documentElement,list=$("#list");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ring=s=>`<svg class="ring" data-s="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle class="c1" cx="12" cy="12" r="9" pathLength="100"/><circle class="c2" cx="12" cy="12"/><path d="M12 7.5v5M12 16.2v.1"/></svg>`;
+const WORD={run:"書いています",wait:"返事を待っています",stop:"止まりました",done:"できました"},RANK=["wait","stop","run","done"];
+/* 見本の中身。題、状態、短い値、数字3つ、下書き、根拠、記録 */
+const A=[
+["紹介文の直し","wait","5件",[["残り","5件"],["版","7"],["字数","820"]],["毎朝の確認を、3分で終わらせる。届いた返事、止まった仕事、今日の予定が、1つの画面に並びます。","「簡単に使えます」は、何が簡単かを書く形に直しました。数字は、先月の記録に合わせています。"],[["先月の記録","確認にかかった時間の平均"],["前の版","言い切る形が3か所"],["言葉の決まり","「簡単」だけで終えない"]],[["10:08","直しが5件届いた"],["9:42","版7を書いた"],["9:10","頼んだ"]]],
+["週次のまとめ","run","62%",[["進み","62%"],["段","3 / 5"],["経過","4分"]],["今週は、終えた仕事が18件。先週より4件多い週でした。","止まっていた2件は、どちらも資料待ち。月曜に届く予定です。"],[["仕事の一覧","終えた18件"],["予定表","月曜の受け取り"],["先週のまとめ","14件"]],[["9:58","3段目を書き始めた"],["9:55","数字をそろえた"],["9:54","始めた"]]],
+["返信の下書き","wait","16通",[["下書き","16通"],["急ぎ","2通"],["送信","まだ"]],["急ぎの2通を先に並べました。どちらも、今日中に返すと安心な内容です。","残りの14通は、短い返事で足ります。送る前に、1通ずつ見られます。"],[["受信箱","昨日の夕方から"],["前の返事","書き出しと結び"],["予定表","空いている時刻"]],[["8:40","16通を書き終えた"],["8:31","急ぎを分けた"],["8:30","始めた"]]],
+["用語をそろえる","stop","3語",[["迷い","3語"],["直した","41か所"],["対象","12枚"]],["「設定」と「環境」が、同じ意味で混ざっています。どちらにそろえるかで、41か所が変わります。","決めてもらえれば、続きから始めます。"],[["説明のページ","「設定」が28か所"],["古いページ","「環境」が13か所"],["用語の一覧","どちらも載っている"]],[["9:20","3語で迷って止めた"],["9:12","12枚を読んだ"],["9:11","始めた"]]],
+["会議の要点","done","9:20",[["長さ","38分"],["決定","4つ"],["宿題","3つ"]],["決まった事は4つ。公開は2週に分け、先に一覧の画面から出します。","宿題は3つで、2つは来週の火曜まで。"],[["録音の書き起こし","38分"],["前回の要点","続きの話題が2つ"],["予定表","次は火曜"]],[["9:20","要点ができた"],["9:16","書き起こした"],["9:15","録音が届いた"]]],
+["検索の言葉","done","8:05",[["言葉","24個"],["重なり","6個"],["足した","3個"]],["似た言葉が6個あったので、よく使われる方へまとめました。","新しく足したのは3個。どれも、先週の問い合わせに出た言葉です。"],[["問い合わせ","先週の分"],["検索の記録","30日分"],["いまの一覧","27個"]],[["8:05","一覧ができた"],["8:01","重なりを数えた"],["8:00","始めた"]]]];
+const MORE=["画像の説明文","見出しの案","月のふり返り","音声の書き起こし","質問への答え","表の読み合わせ"];
+let uid=0,more=0,took=null;const JOB=new Map();
+const make=a=>{const[t,s,v,n,d,g,h]=a,li=document.createElement("li"),k=++uid;li.className="job";li.dataset.moveCard="";JOB.set(li,{k,t,s,v,n,d,g,h});
+ li.innerHTML=`<button type="button" class="go" data-move-open="#panel">${ring(s)}<b data-move-title>${esc(t)}</b><span class="sub num">${WORD[s]} ・ ${esc(v)}</span></button><button type="button" class="btn" data-done aria-label="${esc(t)}を済みにする">済みに</button><button type="button" class="grip" data-move-grip aria-label="${esc(t)}を移動。上下のキーでも動く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12M6 15h12"/></svg>移動</button>`;return li};
+const jobs=()=>[...list.children].filter(c=>JOB.has(c)),say=x=>{$("#live").textContent=x};
+const count=()=>{const n=jobs().length;$("#n").textContent=n+"件";$("#none").hidden=n>0;$("#sort").disabled=n<2};
+list.append(...A.map(make));count();
+/* 足す、済みにする、元に戻す、並べ替える。どれも、HTMLを変えるだけ */
+const add=()=>{const t=MORE[more++%MORE.length],go=()=>{list.prepend(make([t,"run","始めた",[["進み","2%"],["段","1 / 4"],["経過","1分"]],["材料を集めています。書けた所から、ここに出ます。"],[["頼んだ文","1行"]],[["今","始めた"]]]));count();say(t+"を足した")};go()};
+for(const b of $$("[data-add]"))b.onclick=add;
+let tid=0;const toast=m=>{$("#tmsg").textContent=m;$("#toast").classList.add("on");clearTimeout(tid);tid=setTimeout(()=>$("#toast").classList.remove("on"),6000)};
+const done=li=>{const l=jobs(),i=l.indexOf(li),next=l[i+1]||l[i-1];took={li,before:l[i+1]||null};li.remove();count();toast(`「${JOB.get(li).t}」を済みに`);return next};
+list.addEventListener("click",e=>{const b=e.target.closest("[data-done]");if(b){const n=done(b.closest(".job"));(n?.querySelector("[data-done]")||$("#sort")).focus({preventScroll:true})}});
+$("#undo").onclick=()=>{if(!took)return;const{li,before}=took;list.insertBefore(li,before?.parentNode===list?before:null);took=null;count();$("#toast").classList.remove("on");li.querySelector(".go").focus({preventScroll:true})};
+let by=0;$("#sort").onclick=e=>{by^=1;const o=jobs(),q=li=>by?RANK.indexOf(JOB.get(li).s)*1000-JOB.get(li).k:JOB.get(li).k>A.length?-JOB.get(li).k:JOB.get(li).k;list.append(...o.sort((a,b)=>q(a)-q(b)));e.currentTarget.textContent=by?"元の順に並べる":"状態の順に並べる"};
+/* 開く時に、中身を入れる */
+let cur=null;const P=$("#panel");
+P.addEventListener("moveopen",e=>{cur=e.detail.card;const j=JOB.get(cur);if(!j)return;$("#pt").textContent=j.t;$("#ps").innerHTML=ring(j.s)+`<span>${WORD[j.s]}</span>`;$("#pn").innerHTML=j.n.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+ $("#p1").innerHTML=j.d.map(x=>`<p>${esc(x)}</p>`).join("");const dl=r=>`<dl class="pairs">${r.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;$("#p2").innerHTML=dl(j.g);$("#p3").innerHTML=dl(j.h);Move.show("#p1",{now:true})});
+$("#first").onclick=()=>{if(cur&&list.firstElementChild!==cur)list.prepend(cur);Move.close()};
+$("#fin").onclick=()=>{done(cur);Move.close();(jobs()[0]?.querySelector(".go")||$("#sort")).focus({preventScroll:true})};
+/* 読む */
+const DOC=[["3社の料金の見せ方をくらべた","見本の文。下へ読み進めると上下の棒がまとまり、少し戻すと出てくる。"],["結論","先に総額を見せ、内訳はその下に置く形が、一番迷わない。3社のうち2社が、この順で並べていた。月額だけを大きく見せる形は、あとで総額を知って戻る人が出やすい。"],["見た物","それぞれの料金のページを、初めて見る人の順でたどった。入口から申し込みの手前まで、画面は3枚から5枚。比べたのは、金額の置き場所、単位、条件の書き方の3つ。"],["金額の置き場所","1社目は、見出しのすぐ下に総額を置く。2社目は、人数を動かすと総額が変わる。3社目は月額だけを見せ、総額は申し込みの直前に出る。直前に増えたように見えるのは、3社目だけだった。"],["単位","月と年が混ざると、比べる手間が増える。1社目は、どこを見ても年でそろえていた。2社目は切り替えのボタンを置き、選んだ方だけを見せる。どちらも、1つの画面に単位は1つ。"],["条件の書き方","途中でやめた時の扱いは、3社とも一番下の小さな字にあった。大事な条件ほど、金額の近くに置く方が、読み落としが少ないはず。ここは、3社とも直せる所だと思う。"],["自分たちの画面では","総額を先に置き、人数で変わる所だけを動かす。条件は3つに絞り、金額のすぐ下に文で書く。単位は年にそろえ、月は添えるだけにする。"],["次にする事","いまの画面に、総額の行を足した案を2つ作る。1つは見出しの下、もう1つは表の一番上。どちらが早く見つかるかを、5人に見てもらって決める。"],["分かっていない事","3社の画面は、見た日のもの。表示を試している途中かもしれない。使った人の声は、まだ集めていない。"]];
+$("#doc").innerHTML=DOC.map(([h,p],i)=>`<h${i?2:1}>${h}</h${i?2:1}><p class="${i?"read":"sub"}">${p}</p>`).join("");
+document.addEventListener("moveview",e=>{if(e.detail.view.id&&e.target.dataset.moveViews==="page")$("#add").hidden=e.detail.view.id!=="jobs"});
+/* 具合 */
+const S=$("#spd"),B=$("#bnc"),vals=()=>`--move-speed:${+S.value/100};--move-bounce:${+B.value/100}`;
+const tune=()=>{for(const i of[S,B]){i.style.setProperty("--v",(i.value-i.min)/(i.max-i.min)*100);$("#"+i.id+"-v").textContent=i.value+"%"}R.style.setProperty("--move-speed",S.value/100);R.style.setProperty("--move-bounce",B.value/100);for(const e of $$(".vals"))e.textContent=vals()};
+for(const i of[S,B])i.addEventListener("input",tune);for(const b of $$("[data-step]"))b.onclick=()=>{const i=$("#"+b.dataset.for);b.dataset.step>0?i.stepUp():i.stepDown();tune()};
+$("#reset").onclick=()=>{for(const i of[S,B])i.value=i.defaultValue;tune()};
+const flip=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);return on};
+for(const b of $$("[data-slow]"))b.onclick=()=>{const on=flip(b);for(const x of $$("[data-slow]"))x.setAttribute("aria-pressed",on);Move.rate=on?.2:1};
+const mq=matchMedia("(prefers-reduced-motion:reduce)"),calm=()=>{const s=mq.matches||R.dataset.motion==="reduce";$("#tsay").hidden=!s;for(const e of $$(".tn button,.tn input,#reset"))e.disabled=s};
+$("#calm").onclick=e=>{if(flip(e.currentTarget))R.dataset.motion="reduce";else delete R.dataset.motion;calm()};mq.addEventListener("change",calm);
+$("#lite").onclick=e=>{R.dataset.theme=flip(e.currentTarget)?"light":"dark"};
+const write=async(b,t,el)=>{const was=b.dataset.was??=b.textContent;let ok=1;try{await navigator.clipboard.writeText(t)}catch{const d=el.closest("details");if(d)d.open=true;getSelection().selectAllChildren(el);try{ok=document.execCommand("copy")}catch{ok=0}}b.textContent=ok?"写した":"選んだ所を写してください";say(b.textContent);setTimeout(()=>{b.textContent=was},2000)};
+$("#copy").onclick=e=>write(e.currentTarget,$("#code").textContent,$("#code"));$("#vcopy").onclick=e=>write(e.currentTarget,vals(),$(".use .vals"));
+tune();calm();
+}
+</script>
+</body>
+</html>

@@ -88,6 +88,7 @@ AUDIT = f'/* {NAME} {VERSION} の検査。画面に読み込み、uiAudit() を�
 
 GLOW = stamp(read('kit', 'glow.js'))
 LENS = stamp(read('kit', 'lens.js'))
+MOVE = stamp(read('kit', 'move.js'))
 
 
 def values_json():
@@ -259,6 +260,16 @@ def lens_page():
     return t
 
 
+def move_page():
+    """つながる動きを、触って見るページ。写すコードは、配る move.js と同じ物"""
+    t = stamp(read('site', 'move.html'))
+    first = ':root{--move-speed:1;--move-bounce:.3}'
+    code = html.escape('<style>' + first + '</style>\n<script>\n' + MOVE + '</script>\n', quote=False).replace(first[6:-1], '<span class="vals">' + first[6:-1] + '</span>', 1)
+    for a, b in (('KIT', KIT), ('MOVE', MOVE), ('CODE', code)):
+        t = t.replace('{{' + a + '}}', b)
+    return t
+
+
 # ---------- 住所だけを渡されたAIの入口 ----------
 def outside(path):
     """手で書くページの中の、住所と権利者の名前と、READMEの「AIへ」だけを入れ替える"""
@@ -303,6 +314,7 @@ def main():
     put(k + 'audit.js', AUDIT)
     put(k + 'glow.js', GLOW)
     put(k + 'lens.js', LENS)
+    put(k + 'move.js', MOVE)
     put(k + 'values.json', values_json())
     slots = {p['id']: p['layout']['slots'] for p in FRAMES}
     for p in FRAMES:
@@ -320,6 +332,7 @@ def main():
     put('docs/index.html', site())
     put('docs/glow.html', glow_page())
     put('docs/lens.html', lens_page())
+    put('docs/move.html', move_page())
     print(('違う物' if CHECK else '書いた物') + f' {len(changed)}件', *changed[:40], sep='\n  ' if changed else ' ')
     return 1 if CHECK and changed else 0
 

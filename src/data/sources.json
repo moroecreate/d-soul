@@ -153,6 +153,13 @@
   "read": "公式ページ",
   "url": "https://www.w3.org/TR/WCAG22/"
  },
+ "S-AAB": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Android Developers: App bars。いつも出す、戻すと出る、上まで戻ると出る、の使い分け",
+  "read": "公式ページ",
+  "url": "https://developer.android.com/develop/ui/compose/components/app-bars"
+ },
  "S-AND": {
   "who": "規格・公式指針",
   "year": "",
@@ -180,6 +187,13 @@
   "title": "Apple Human Interface Guidelines:Buttons。44×44pt以上、目立つボタンは1画面に1〜2個",
   "read": "公式ページ",
   "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+ },
+ "S-HTB": {
+  "who": "規格・公式指針",
+  "year": "",
+  "title": "Apple Human Interface Guidelines:Tab bars。下へ送ると小さくなる形と、隠さない理由",
+  "read": "公式ページ",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
  },
  "S-MHLW": {
   "who": "規格・公式指針",
@@ -1146,5 +1160,19 @@
   "title": "ウェブページの構成: 左寄せと右寄せのサイトメニューの比較",
   "read": "数値を原典と照合",
   "url": "https://jodi-ojs-tdl.tdl.org/jodi/article/view/jodi-111/93"
+ },
+ "R267": {
+  "who": "Page Laubheimer",
+  "year": "2021",
+  "title": "固定する見出しの棒: 良くする5つの方法(Nielsen Norman Groupの解説)",
+  "read": "本文。実験の無い、調査会社の解説",
+  "url": "https://www.nngroup.com/articles/sticky-headers/"
+ },
+ "R268": {
+  "who": "Pietro Murano",
+  "year": "2024",
+  "title": "ウェブページの、出したままの見出しと、隠れる見出しの使いやすさ",
+  "read": "数値を原典と照合",
+  "url": "https://doi.org/10.5220/0012554900003690"
  }
 }

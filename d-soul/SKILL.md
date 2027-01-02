@@ -3,7 +3,7 @@ name: d-soul
 description: 日本語の画面(アプリ、管理画面、業務システム、Webの画面)を作る、直す、見直す時に使う。前提から仕様を1つに決め、決まった骨格と部品で組み、機械で測って直す。「画面を作って」「UIを直して」「見た目が毎回変わる」「AIっぽい見た目をやめたい」と言われた時も使う。
 license: コードはMIT、文章はCC-BY-4.0。LICENSE.txt を見る
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # D-Soul
@@ -19,6 +19,7 @@ metadata:
 | `kit.css`、`starters/` | 手順4。部品と、骨格ごとのひな形 |
 | `glow.js` | AIが文や画像を作るのを、10秒以上待つ箱がある時だけ。4の章の「生成中の光」 |
 | `lens.js` | 写真の上に、短い言葉のボタンを1〜2個浮かせる時だけ。4の章の「曲がるガラス」 |
+| `move.js` | 一覧から開く、切り替える、並べ替える動きを、途中から向きを変えられる形にする時。4の章の「つながる動き」 |
 | `reference/rules.md` | 決まりの全文、値、使わない所。迷った決まりの番号で探す |
 | `reference/patterns.md` | 選んだ骨格と足す型の値。波と、つながる動きの作り方 |
 | `reference/values.md` | 色、大きさ、時間の値。自分の色に替える時 |
@@ -163,7 +164,7 @@ let decided=-1e9; /* 決めた時に decided=performance.now() */
 document.querySelector("main").addEventListener("click",e=>{if(performance.now()-decided<400&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 ```
 
-`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js` と `lens.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
+`kit.css` は、スキルのフォルダから直接読まず、画面の横へ写すか、`<style>` に入れる。`glow.js`、`lens.js`、`move.js` も同じで、使う時だけ、画面の横へ写すか `<script>` に入れる。
 
 そのまま動くひな形が `starters/F01.html` から `starters/F16.html` にある。文と数を入れ替えて使う。
 
@@ -196,6 +197,7 @@ document.querySelector("main").addEventListener("click",e=>{if(performance.now()
 | AIの生成を待つ箱の、縁の光 | `<div data-glow="run" data-v="62"><div class="card">…</div></div>`。使う条件は、下の「生成中の光」 |
 | ガラスの操作層 | `<div class="glass" data-glass-pane>`。操作だけを入れる。1画面に2枚まで。字が多い面は、こちら |
 | 写真の上に浮く、短い言葉のボタン | `<button type="button" class="btn" data-lens>次の写真</button>`。使う条件と包み方は、下の「曲がるガラス」 |
+| 押した札が広がって開く、切り替え、並べ替え、まとまる棒 | `data-move-open`、`data-move-tabs`、`data-move-list`、`data-move-bar`。付ける所と付けない所は、下の「つながる動き」 |
 | 最後の確認 | `<dialog data-dialog="confirm">`。取り消せない操作の前だけ。中は `<h2 tabindex="-1">`、1文、`pairs`、`choice data-danger`。F03の部品を使うが、画面は分けない |
 | 明暗の切り替え | `<button type="button" class="btn" data-theme-btn>明るい地</button>`。下のコードを足す |
 | 表 | `<div class="scroll"><table class="table">` |
@@ -291,6 +293,58 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 - スイッチも付く: `<button type="button" data-lens-switch role="switch" aria-checked="false">通知を出す</button>`。握る間だけ、つまみがガラスになる。切り替わると `change` が届く。すぐ効いて、すぐ戻せる設定だけに使う。スイッチのためだけに `lens.js` を入れない。
 - 検査では、ガラスの縁の光を枠と数えないので、`SHP-1` の注意が出る。字の対比も、後ろの写真までは測れない。縁と字が見えることを人が見て、残した理由を報告に書く。
 
+### つながる動き
+
+押した札が広がって開き、元の札へ戻る。切り替え、足す、消す、並べ替え、読み進めた時の上下の棒も、途中から向きを変えられる。`move.js` が動かす。コードは長いので、チャットに渡す1枚には入れていない。使う時だけ、ここから原文のまま取る。
+
+https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/move.js
+
+**1字も変えずに入れられる時だけ、使う。取れない、または長くて写し切れない時は、付けない。** 付けなくても、画面の仕事は終えられる。その時は、中身をすぐ入れ替える(MOV-1)。
+
+| 場面 | 付ける印 |
+|---|---|
+| 一覧の1件が、そのまま次の画面になる(A04) | 札に `data-move-card`、押す所に `data-move-open="#panel"`、題に `data-move-title` |
+| 画面や段の切り替え | 並びに `data-move-tabs`、面の親に `data-move-views` |
+| 一覧に足す、消す、並べ替える | `<ul>` に `data-move-list`。持って動かすなら、中のボタンに `data-move-grip` |
+| スマホで長く読む画面の、上下の棒(MOV-6) | 上の棒に `data-move-bar="top"`、下の棒に `data-move-bar="bottom"` |
+
+| 付けない所 | 代わり |
+|---|---|
+| 離れた用件へ飛ぶ移動 | すぐ入れ替える。つながりがうそになる |
+| 取り消せない操作の確認 | `<dialog data-dialog="confirm">` |
+| 1秒に何度も変わる数や一覧 | 動かさずに替える |
+| 進み具合や「止める」を載せた棒、選んでいる途中の棒 | まとめない。その間だけ `data-move-hold` を付ける |
+| 飾り | 動かさない |
+
+```html
+<ul data-move-list>
+ <li class="card" data-move-card><button type="button" class="btn" data-move-open="#panel"><b data-move-title>返信の下書き</b></button></li>
+</ul>
+
+<!-- 広がる面は、body のすぐ下。大きさと置き場は、自分のCSSで決める -->
+<section id="panel" class="card" data-move-panel hidden role="dialog" aria-modal="true" aria-labelledby="pt" style="position:fixed;inset:12px;overflow:auto">
+ <h1 id="pt" data-move-title>返信の下書き</h1>
+ <p>中身</p>
+ <div class="acts"><button type="button" class="btn" data-move-close>閉じる</button></div>
+</section>
+
+<div class="pick" role="tablist" data-move-tabs aria-label="面">
+ <button type="button" class="btn" role="tab" aria-controls="a" aria-selected="true">下書き</button>
+ <button type="button" class="btn" role="tab" aria-controls="b" aria-selected="false">根拠</button>
+</div>
+<div data-move-views>
+ <section id="a" role="tabpanel" aria-label="下書き">…</section>
+ <section id="b" role="tabpanel" aria-label="根拠" hidden>…</section>
+</div>
+```
+
+- 開くたびに中身を替える時は、面の `moveopen` で入れる。Esc、戻るボタン、外側を押す、指で下へ引く、でも閉じ、押した札へ戻る。
+- 足す、消す、並べ替えるは、ふつうにHTMLを変えるだけ。`data-move-grip` は上下のキーでも動き、終わると `movesort` が届く。見える字(「移動」など)を添える(ICO-1)。消した後の「元に戻す」は、自分で置く。
+- 棒がまとまるのは、幅640px以下か、高さ500px以下の画面だけ。下の棒は、今いる所の札だけが残る。`html` に `scroll-padding` を書き、キーボードの今の場所が棒に隠れないようにする。
+- 具合は `:root{--move-speed:1;--move-bounce:.3}` で変える。速さ0.5〜2、はずみ0〜1。時間は `--t-move` と `--t-out` から取る(MOV-2)。はずみと、棒が出入りする距離は仮の値。
+- 動きを減らす設定では、動かずに入れ替わり、棒も出たままになる(TIM-3)。画面の中の切り替えで止める時は `<html data-motion="reduce">`。
+- 検査では、まとまって隠れた札に `TCH-1` の「押せない」が出る。まとまる前の画面も測り、残した理由を報告に書く。
+
 ## 5. 手がかりの仕分け
 
 画面の部品を全部、この4つに分けた表を作る。「隠れた」と「偽の」が0になるまで直す。
@@ -305,9 +359,9 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 書き方: `部品の名前 | 押せるか | 押せる形か | 分け方 | 直した事`
 
 
-## 6. 決まり(86件)
+## 6. 決まり(87件)
 
-必ず19、原則53、試す14。「必ず」は下の表で全部守る。原則と試すは題だけを載せた。値と使わない所は `reference/rules.md` を番号で引く。
+必ず19、原則53、試す15。「必ず」は下の表で全部守る。原則と試すは題だけを載せた。値と使わない所は `reference/rules.md` を番号で引く。
 
 | 番号 | する事 | 割ったら不合格 |
 |---|---|---|
@@ -355,7 +409,7 @@ https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/lens.js
 
 **STA 状態と戻り道** STA-1 状態は、輪の形で見分ける、STA-2 取り消せる操作は、確認より「元に戻す」、STA-4 説明は、初めて開いた時の1行だけにする
 
-**MOV 動き** MOV-1 中身はすぐ入れ替え、動きは上に重ねる、MOV-2 動きの時間と緩急は、表から取る、MOV-3 動き続ける物は、1画面に1つ、MOV-5 待つ光は、静まりながら完成へつなげる
+**MOV 動き** MOV-1 中身はすぐ入れ替え、動きは上に重ねる、MOV-2 動きの時間と緩急は、表から取る、MOV-3 動き続ける物は、1画面に1つ、MOV-5 待つ光は、静まりながら完成へつなげる、MOV-6 読み進めて棒をまとめても、今いる場所と戻り方を残す
 
 **TIM 割り込みと待ち** TIM-2 待たせる間は、進み具合を言葉で見せる、TIM-3 動きは、減らせるようにする
 

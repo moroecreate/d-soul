@@ -1,6 +1,6 @@
 {
  "name": "D-Soul",
- "version": "1.2.0",
+ "version": "1.3.0",
  "date": "2027-01-02",
  "license": "CC-BY-4.0",
  "groups": [
@@ -2504,7 +2504,7 @@
    "title": "動きの時間と緩急は、表から取る",
    "level": "SHOULD",
    "evidence": "S",
-   "do": "時間は5つ、緩急は4つの決まった値だけを使い、その場で新しい秒数を作らない。",
+   "do": "時間は5つ、緩急は4つの決まった値だけを使い、その場で新しい秒数を作らない。ばねを使う時は、表の時間で99%まで届く強さにする。途中で押し直せる動きに使い、はずませるのは場所と形だけにする。",
    "values": [
     {
      "name": "押した反応",
@@ -2534,10 +2534,10 @@
    ],
    "use_when": "押した反応、行の開閉、画面の切り替え",
    "not_when": "進み具合の繰り返し(光の帯は2800ms)",
-   "pass_if": "秒数が表の5つのどれかである",
+   "pass_if": "秒数が表の5つのどれかである。ばねは、表の時間で99%まで届く",
    "check": "human",
    "why": "MicrosoftのWindowsアプリ指針と、GoogleのMaterial Design 3に公開されている値。最適な長さを決めた研究は、集めた範囲には無い。",
-   "decision": "根拠の無い秒数をその場で作らず、公開されている値にそろえた。",
+   "decision": "根拠の無い秒数をその場で作らず、公開されている値にそろえた。ばねは、途中で行き先を変えても、今の場所と速さからつながる。終わる時間は少しずれるので、表の時間を強さの目安にする。",
    "sources": [
     "S-MSA",
     "S-MTL"
@@ -2618,6 +2618,44 @@
    "decision": "字と数字が主で、光は添え物として扱う。",
    "sources": [
     "R047"
+   ]
+  },
+  {
+   "id": "MOV-6",
+   "title": "読み進めて棒をまとめても、今いる場所と戻り方を残す",
+   "level": "TEST",
+   "evidence": "S",
+   "do": "小さい画面で長く読む時だけ、下へ送ると上下の棒をまとめる。下の棒は消さず、今いる所の札を残す。少し戻す、端に着く、札を押す、のどれかで、すぐ元に戻す。",
+   "values": [
+    {
+     "name": "まとまり始め",
+     "value": "下へ24px",
+     "basis": "init"
+    },
+    {
+     "name": "戻り始め",
+     "value": "上へ8px",
+     "basis": "init"
+    },
+    {
+     "name": "まとめてよい画面",
+     "value": "幅640px以下か、高さ500px以下",
+     "basis": "init"
+    }
+   ],
+   "use_when": "記事、履歴、長い一覧など、読む事が主の画面",
+   "not_when": "広い画面。入力中、選んでいる途中、進み具合や止めるボタンを載せた棒。動きを減らす設定、キーボードで棒の中にいる時",
+   "pass_if": "まとまった状態で、今いる場所が言えて、1回の操作で棒が元に戻る",
+   "part": "move.js",
+   "check": "human",
+   "why": "Appleの公式の指針には、下へ送ると札の並びを小さくする形がある。並びを隠すと、アプリのどこにいるかが分からなくなる、ともある。Androidの公式の説明も、いつも出す形と、戻すと出る形を選べるようにしている。上の棒は、数px戻した所で、300〜400msで出すのが調査会社の勧め。画面が13インチのパソコンでは、出したままの方が速く(平均46.9秒と50.0秒)、75%が好んだ(24名)。スマホで、まとめる棒と出したままの棒を人に比べてもらった研究は、集めた範囲には無い。",
+   "decision": "広い画面では、まとめて広がる分が小さく、出したままの方が速かったので、まとめない。小さい画面でも消さずに、今いる所の札を残す。距離と幅は、見た目で決めた仮の値。キーボードの今の場所が棒に隠れないように、scroll-padding を書く。",
+   "sources": [
+    "S-HTB",
+    "S-AAB",
+    "S-2.4.11",
+    "R267",
+    "R268"
    ]
   },
   {
@@ -4835,6 +4873,13 @@
    "read": "公式ページ",
    "url": "https://www.w3.org/TR/WCAG22/"
   },
+  "S-AAB": {
+   "who": "規格・公式指針",
+   "year": "",
+   "title": "Android Developers: App bars。いつも出す、戻すと出る、上まで戻ると出る、の使い分け",
+   "read": "公式ページ",
+   "url": "https://developer.android.com/develop/ui/compose/components/app-bars"
+  },
   "S-AND": {
    "who": "規格・公式指針",
    "year": "",
@@ -4862,6 +4907,13 @@
    "title": "Apple Human Interface Guidelines:Buttons。44×44pt以上、目立つボタンは1画面に1〜2個",
    "read": "公式ページ",
    "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+  },
+  "S-HTB": {
+   "who": "規格・公式指針",
+   "year": "",
+   "title": "Apple Human Interface Guidelines:Tab bars。下へ送ると小さくなる形と、隠さない理由",
+   "read": "公式ページ",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
   },
   "S-MHLW": {
    "who": "規格・公式指針",
@@ -5828,6 +5880,20 @@
    "title": "ウェブページの構成: 左寄せと右寄せのサイトメニューの比較",
    "read": "数値を原典と照合",
    "url": "https://jodi-ojs-tdl.tdl.org/jodi/article/view/jodi-111/93"
+  },
+  "R267": {
+   "who": "Page Laubheimer",
+   "year": "2021",
+   "title": "固定する見出しの棒: 良くする5つの方法(Nielsen Norman Groupの解説)",
+   "read": "本文。実験の無い、調査会社の解説",
+   "url": "https://www.nngroup.com/articles/sticky-headers/"
+  },
+  "R268": {
+   "who": "Pietro Murano",
+   "year": "2024",
+   "title": "ウェブページの、出したままの見出しと、隠れる見出しの使いやすさ",
+   "read": "数値を原典と照合",
+   "url": "https://doi.org/10.5220/0012554900003690"
   }
  }
 }

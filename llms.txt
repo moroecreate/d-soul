@@ -13,6 +13,6 @@
 
 ## Optional
 
-- [決まりの全文](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/rules.md): 決まり86件の値、使わない所、根拠の強さ
-- [出典](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/sources.md): 元の資料164件
+- [決まりの全文](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/rules.md): 決まり87件の値、使わない所、根拠の強さ
+- [出典](https://raw.githubusercontent.com/moroecreate/d-soul/main/d-soul/reference/sources.md): 元の資料168件
 - [人間工学とのつながり](https://raw.githubusercontent.com/moroecreate/d-soul/main/docs/ergonomics.md): 目、手、記憶、注意と、決まりのつながり

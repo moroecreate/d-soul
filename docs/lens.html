@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- D-Soul 1.2.0 曲がるガラスの見本。MIT License, Copyright (c) 2027 もろえ。
+<!-- D-Soul 1.3.0 曲がるガラスの見本。MIT License, Copyright (c) 2027 もろえ。
      このファイルは src/build.py が作る。直す時は src/site/lens.html と src/kit/lens.js を直す。 -->
 <html lang="ja" data-audience="expert" data-device="phone" data-posture="seated" data-theme="dark">
 <head>
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>曲がるガラス | D-Soul</title>
 <meta name="description" content="写真の上に浮くボタンが、後ろの絵を縁で曲げて見せる。D-Soulの部品の見本。">
-<style>/* D-Soul 1.2.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
+<style>/* D-Soul 1.3.0 部品セット。MIT License, Copyright (c) 2027 もろえ。この1枚と、下の名前だけで組む。値はすべて先頭の変数から取る */
 :root{color-scheme:dark;
 --g0:#0B0F13;--g1:#131A20;--g2:#1B242C;--g3:#28343F;
 --ink:#DCE4EB;--sub:#A6B3BE;--gsub:#C6D0D9;--edge:#75848F;--hair:#2A353F;
@@ -257,7 +257,7 @@ summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
   <div class="acts"><button type="button" class="btn" id="copy">コードを写す</button></div>
   <details><summary>コードを見る</summary><pre id="code">&lt;style&gt;:root{<span class="vals">--lens-bend:1.25;--lens-width:0.8;--lens-flow:1</span>}&lt;/style&gt;
 &lt;script&gt;
-/* D-Soul 1.2.0 曲がるガラス。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+/* D-Soul 1.3.0 曲がるガラス。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
    写真の上に浮くボタンと、スイッチのつまみが、後ろの絵を縁で曲げて見せる。後ろの絵とガラスを、同じ1枚に同じコマで描く(WebGL)
    1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
    2. 写真とボタンを、同じ箱に入れる。後ろは img だけ。別のサイトの写真は読めず、ぼかしの面になる
@@ -439,7 +439,7 @@ return{update,scan,refresh,tune:()=&gt;each("tune"),recopy:()=&gt;{each("again")
  <p class="vh" role="status" id="live"></p>
 </main>
 <script>
-/* D-Soul 1.2.0 曲がるガラス。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
+/* D-Soul 1.3.0 曲がるガラス。MIT License, Copyright (c) 2027 もろえ。外の部品なし。この1枚だけで動く
    写真の上に浮くボタンと、スイッチのつまみが、後ろの絵を縁で曲げて見せる。後ろの絵とガラスを、同じ1枚に同じコマで描く(WebGL)
    1. この中身を、画面の終わりの script の中に、1字も変えずに入れる。ファイルのまま読み込んでもよい
    2. 写真とボタンを、同じ箱に入れる。後ろは img だけ。別のサイトの写真は読めず、ぼかしの面になる

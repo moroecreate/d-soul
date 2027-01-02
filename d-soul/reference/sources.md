@@ -313,7 +313,7 @@
   src: []
 - id: MOV-2
   why: "MicrosoftのWindowsアプリ指針と、GoogleのMaterial Design 3に公開されている値。最適な長さを決めた研究は、集めた範囲には無い。"
-  decision: "根拠の無い秒数をその場で作らず、公開されている値にそろえた。"
+  decision: "根拠の無い秒数をその場で作らず、公開されている値にそろえた。ばねは、途中で行き先を変えても、今の場所と速さからつながる。終わる時間は少しずれるので、表の時間を強さの目安にする。"
   src: [S-MSA, S-MTL]
 - id: MOV-3
   why: "動く物の数と作業の誤りを比べた研究は、集めた範囲には無い。"
@@ -327,6 +327,10 @@
   why: "光の静まりで待ち時間の感じ方が変わるかは、調べられていない。残り時間を出すと、待ちが短く感じられた実験はある(425名)。"
   decision: "字と数字が主で、光は添え物として扱う。"
   src: [R047]
+- id: MOV-6
+  why: "Appleの公式の指針には、下へ送ると札の並びを小さくする形がある。並びを隠すと、アプリのどこにいるかが分からなくなる、ともある。Androidの公式の説明も、いつも出す形と、戻すと出る形を選べるようにしている。上の棒は、数px戻した所で、300〜400msで出すのが調査会社の勧め。画面が13インチのパソコンでは、出したままの方が速く(平均46.9秒と50.0秒)、75%が好んだ(24名)。スマホで、まとめる棒と出したままの棒を人に比べてもらった研究は、集めた範囲には無い。"
+  decision: "広い画面では、まとめて広がる分が小さく、出したままの方が速かったので、まとめない。小さい画面でも消さずに、今いる所の札を残す。距離と幅は、見た目で決めた仮の値。キーボードの今の場所が棒に隠れないように、scroll-padding を書く。"
+  src: [S-HTB, S-AAB, S-2.4.11, R267, R268]
 - id: TIM-1
   why: "2〜4秒の短い割り込みだけで、手順の誤りが1.5%から7.3%に増え、反応は1.3秒から1.9秒に延びた(42名)。作業の真ん中が最も悪かった。"
   decision: "画面を覆う確認は、取り消せない操作だけに使う。取り消せるなら、実行してから「元に戻す」を出す。"
@@ -375,7 +379,7 @@
 | 読む文の大きさと幅 | 16〜18px、35〜40字 | スマホ17px、パソコン18px、幅35字まで | 試しで3つのAIが同じ所で迷った。1つの値にそろえた | TYP-1 TYP-3 |
 | 広い画面の並べ方 | スマホ版を引き伸ばす / 列を増やす | 幅640と1008で列の数を替える | 境目はMicrosoftの公式の指針。列の数は仮の値 | LAY-8 |
 
-## 出典 164件
+## 出典 168件
 
 | 番号 | 誰(筆頭の著者)、いつ | 題(日本語に訳した物) | 確かめた範囲 | 場所 |
 |---|---|---|---|---|
@@ -401,10 +405,12 @@
 | S-3.2.4 | 規格・公式指針  | WCAG 2.2 達成基準3.2.4 一貫した識別性(AA) | 公式ページ | https://www.w3.org/TR/WCAG22/ |
 | S-3.3.1 | 規格・公式指針  | WCAG 2.2 達成基準3.3.1 エラーの特定(A) | 公式ページ | https://www.w3.org/TR/WCAG22/ |
 | S-3.3.2 | 規格・公式指針  | WCAG 2.2 達成基準3.3.2 ラベル又は説明(A) | 公式ページ | https://www.w3.org/TR/WCAG22/ |
+| S-AAB | 規格・公式指針  | Android Developers: App bars。いつも出す、戻すと出る、上まで戻ると出る、の使い分け | 公式ページ | https://developer.android.com/develop/ui/compose/components/app-bars |
 | S-AND | 規格・公式指針  | Android ユーザー補助ヘルプ。タッチ領域48×48dp、間隔8dp以上 | 公式ページ | https://support.google.com/accessibility/android/answer/7101858 |
 | S-APG | 規格・公式指針  | Apple Human Interface Guidelines: Materials。ガラスは操作の層に使い、中身の層に使わない。控えめに使う。字が多い部品はぼかす方、写真の上はよく透ける方 | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/materials.md |
 | S-DADS | 規格・公式指針  | デジタル庁デザインシステム タイポグラフィ。16px標準、14px未満は不可、行の高さ1.5以上 | 公式ページ | https://design.digital.go.jp/dads/foundations/typography/ |
 | S-HIG | 規格・公式指針  | Apple Human Interface Guidelines:Buttons。44×44pt以上、目立つボタンは1画面に1〜2個 | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/buttons |
+| S-HTB | 規格・公式指針  | Apple Human Interface Guidelines:Tab bars。下へ送ると小さくなる形と、隠さない理由 | 公式ページ | https://developer.apple.com/design/human-interface-guidelines/tab-bars |
 | S-MHLW | 規格・公式指針  | 厚生労働省 情報機器作業における労働衛生管理のためのガイドライン。字の高さおおむね3mm以上、視距離おおむね40cm以上 | 公式ページ | https://www.mhlw.go.jp/content/000539604.pdf |
 | S-MSA | 規格・公式指針  | Microsoft Windowsアプリ: 動きの時間と緩急。83、167、250ms | 公式ページ | https://learn.microsoft.com/windows/uwp/design/motion/timing-and-easing |
 | S-MSB | 規格・公式指針  | Microsoft Windowsアプリ: 画面の大きさと境目。640と1007 | 公式ページ | https://learn.microsoft.com/windows/uwp/design/layout/screen-sizes-and-breakpoints-for-responsive-design |
@@ -543,3 +549,5 @@
 | R264 | Constantinos K. Coursaris 2012 | ウェブの美しさと使いやすさ: 余白の効果の実証研究 | 数値を要旨と照合 | https://doi.org/10.4018/jebr.2012010103 |
 | R265 | Lyn Bartram 2011 | 叫ばずささやく: グリッド線と透明度 | 数値を原典と照合 | https://doi.org/10.1109/TVCG.2010.237 |
 | R266 | James Kalbach 2003 | ウェブページの構成: 左寄せと右寄せのサイトメニューの比較 | 数値を原典と照合 | https://jodi-ojs-tdl.tdl.org/jodi/article/view/jodi-111/93 |
+| R267 | Page Laubheimer 2021 | 固定する見出しの棒: 良くする5つの方法(Nielsen Norman Groupの解説) | 本文。実験の無い、調査会社の解説 | https://www.nngroup.com/articles/sticky-headers/ |
+| R268 | Pietro Murano 2024 | ウェブページの、出したままの見出しと、隠れる見出しの使いやすさ | 数値を原典と照合 | https://doi.org/10.5220/0012554900003690 |

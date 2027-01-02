@@ -1,4 +1,4 @@
-# D-Soul 決まり86件
+# D-Soul 決まり87件
 
 - `level`: `MUST` 必ず、`SHOULD` 原則(外す時は理由を1行書く)、`TEST` 試して決める
 - `evidence`: S 規格と公式指針、A 強い研究、B 条件つきの研究、C 弱い研究、X 研究が見つからない
@@ -892,11 +892,11 @@
   title: "動きの時間と緩急は、表から取る"
   level: SHOULD
   evidence: S
-  do: "時間は5つ、緩急は4つの決まった値だけを使い、その場で新しい秒数を作らない。"
+  do: "時間は5つ、緩急は4つの決まった値だけを使い、その場で新しい秒数を作らない。ばねを使う時は、表の時間で99%まで届く強さにする。途中で押し直せる動きに使い、はずませるのは場所と形だけにする。"
   values: [{name: "押した反応", value: "83ms", basis: reference}, {name: "退く", value: "167ms", basis: reference}, {name: "色と濃さ", value: "200ms", basis: reference}, {name: "形と場所", value: "350ms", basis: reference}, {name: "大きな場面", value: "500ms", basis: reference}]
   use_when: "押した反応、行の開閉、画面の切り替え"
   not_when: "進み具合の繰り返し(光の帯は2800ms)"
-  pass_if: "秒数が表の5つのどれかである"
+  pass_if: "秒数が表の5つのどれかである。ばねは、表の時間で99%まで届く"
   check: human
 - id: MOV-3
   title: "動き続ける物は、1画面に1つ"
@@ -931,6 +931,17 @@
   pass_if: "動きを減らす設定でも、進みが数字で分かる"
   check: human
   part: glow.js
+- id: MOV-6
+  title: "読み進めて棒をまとめても、今いる場所と戻り方を残す"
+  level: TEST
+  evidence: S
+  do: "小さい画面で長く読む時だけ、下へ送ると上下の棒をまとめる。下の棒は消さず、今いる所の札を残す。少し戻す、端に着く、札を押す、のどれかで、すぐ元に戻す。"
+  values: [{name: "まとまり始め", value: "下へ24px", basis: init}, {name: "戻り始め", value: "上へ8px", basis: init}, {name: "まとめてよい画面", value: "幅640px以下か、高さ500px以下", basis: init}]
+  use_when: "記事、履歴、長い一覧など、読む事が主の画面"
+  not_when: "広い画面。入力中、選んでいる途中、進み具合や止めるボタンを載せた棒。動きを減らす設定、キーボードで棒の中にいる時"
+  pass_if: "まとまった状態で、今いる場所が言えて、1回の操作で棒が元に戻る"
+  check: human
+  part: move.js
 ```
 
 ## TIM 割り込みと待ち
