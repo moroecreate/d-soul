@@ -40,6 +40,10 @@ https://github.com/moroecreate/d-soul
 
 <p align="center"><sub>72秒の紹介ムービー。音が出て、速く切り替わる場面があります。</sub></p>
 
+<p align="center"><a href="https://moroecreate.github.io/d-soul/d-soul-1.3-film.mp4"><img src="docs/images/film-1.3.jpg" width="100%" alt="新機能のムービーの1場面。青とオレンジの光の帯が、「お気に入り」と書かれた透明なガラスの縁で曲がって見える。左下に「触れるあいだ」の字、下に再生の印"></a></p>
+
+<p align="center"><sub>38秒の新機能ムービー。生成中の光、曲がるガラス、つながる動き。音が出ます。</sub></p>
+
 ## どこから始めますか
 
 | あなたは | 最初にする事 | かかる手数 |
